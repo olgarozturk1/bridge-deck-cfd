@@ -16,7 +16,7 @@ The deck is 30 m wide and 1.4 m thick above two I-girders centred at x = ±9.5 m
 | top, bottom | symmetryPlane | symmetryPlane | symmetryPlane |
 | frontAndBack | empty | empty | empty |
 
-A graded band around the steel has 16 layers across 0.36 m. The first full cell thickness normal to the wall is 4 mm. The nominal tangential targets near the deck are 0.21 m horizontally and 0.18 m vertically. Use the patch names above for the turbulence fields as well. The repository currently stores the velocity and pressure files as `0/0:U` and `0/0:p`. The solver setup will need standard field paths `0/U` and `0/p`.
+A graded band around the steel has 16 layers across 0.36 m. The first full cell thickness normal to the wall is 4 mm. The nominal tangential targets near the deck are 0.21 m horizontally and 0.18 m vertically. Use the patch names above for the turbulence fields as well. The velocity and pressure fields are in `0/U` and `0/p`.
 
 ![Near-wall mesh around the upstream lower flange](figures/refined_mesh.png)
 
