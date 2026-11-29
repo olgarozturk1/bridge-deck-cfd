@@ -1,19 +1,19 @@
 Mesh Information
 ----------------
-  boundingBox: (-44 0 -12) (39 1 24.4)
-  nPoints: 77170
-  nCells: 37912
-  nFaces: 152321
-  nInternalFaces: 75151
+  boundingBox: (-150 0 -145.3) (300 1 154.7)
+  nPoints: 223078
+  nCells: 110572
+  nFaces: 443255
+  nInternalFaces: 220177
 ----------------
 Patches
 ----------------
-  patch 0 (start: 75151 size: 119) name: inlet
-  patch 1 (start: 75270 size: 119) name: outlet
-  patch 2 (start: 75389 size: 264) name: bottom
-  patch 3 (start: 75653 size: 264) name: top
-  patch 4 (start: 75917 size: 580) name: bridge
-  patch 5 (start: 76497 size: 75824) name: frontAndBack
+  patch 0 (start: 220177 size: 236) name: inlet
+  patch 1 (start: 220413 size: 236) name: outlet
+  patch 2 (start: 220649 size: 441) name: bottom
+  patch 3 (start: 221090 size: 441) name: top
+  patch 4 (start: 221531 size: 580) name: bridge
+  patch 5 (start: 222111 size: 221144) name: frontAndBack
 
 End
 

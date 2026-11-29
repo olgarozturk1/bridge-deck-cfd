@@ -1,13 +1,13 @@
 Mesh stats 
-    points:           77170
+    points:           223078
     internal points:  0
-    edges:            191579
-    internal edges:   37239
+    edges:            555761
+    internal edges:   109605
     internal edges using one boundary point:   0
-    internal edges using two boundary points:  37239
-    faces:            152321
-    internal faces:   75151
-    cells:            37912
+    internal edges using two boundary points:  109605
+    faces:            443255
+    internal faces:   220177
+    cells:            110572
     faces per cell:   6
     boundary patches: 6
     point zones:      0
@@ -15,7 +15,7 @@ Mesh stats
     cell zones:       0
 
 Overall number of cells of each type:
-    hexahedra:     37912
+    hexahedra:     110572
     prisms:        0
     wedges:        0
     pyramids:      0
@@ -36,13 +36,13 @@ Checking topology...
 
 Checking patch topology for multiply connected surfaces...
     Patch               Faces    Points     Surface topology  Bounding box
-    inlet               119      240      ok (non-closed singly connected)   (-44 0 -12) (-44 1 24.4)
-    outlet              119      240      ok (non-closed singly connected)   (39 0 -12) (39 1 24.4)
-    bottom              264      530      ok (non-closed singly connected)   (-44 0 -12) (39 1 -12)
-    top                 264      530      ok (non-closed singly connected)   (-44 0 24.4) (39 1 24.4)
+    inlet               236      474      ok (non-closed singly connected)   (-150 0 -145.3) (-150 1 154.7)
+    outlet              236      474      ok (non-closed singly connected)   (300 0 -145.3) (300 1 154.7)
+    bottom              441      884      ok (non-closed singly connected)   (-150 0 -145.3) (300 1 -145.3)
+    top                 441      884      ok (non-closed singly connected)   (-150 0 154.7) (300 1 154.7)
     bridge              580      1160     ok (non-closed singly connected)   (-15 0 0) (15 1 9.4)
-    frontAndBack        75824    77170    ok (non-closed singly connected)   (-44 0 -12) (39 1 24.4)
-    ".*"                77170    77170    ok (closed singly connected)       (-44 0 -12) (39 1 24.4)
+    frontAndBack        221144   223078   ok (non-closed singly connected)   (-150 0 -145.3) (300 1 154.7)
+    ".*"                223078   223078   ok (closed singly connected)       (-150 0 -145.3) (300 1 154.7)
 
 
 Checking faceZone topology for multiply connected surfaces...
@@ -55,31 +55,31 @@ Checking basic pointZone addressing...
     No pointZones found.
 
 Checking geometry...
-    Overall domain bounding box (-44 0 -12) (39 1 24.4)
+    Overall domain bounding box (-150 0 -145.3) (300 1 154.7)
     Mesh has 2 geometric (non-empty/wedge) directions (1 0 1)
     Mesh has 2 solution (non-empty) directions (1 0 1)
     All edges aligned with or perpendicular to non-empty directions.
-    Boundary openness (-4.81079e-18 -1.86965e-17 7.92366e-18) OK.
+    Boundary openness (-4.71085e-19 5.67097e-17 -3.82102e-18) OK.
     Max cell openness = 2.16643e-16 OK.
     Max aspect ratio = 56.1176 OK.
-    Minimum face area = 0.0003145. Maximum face area = 1.45594.  Face area magnitudes OK.
-    Min volume = 0.0003145. Max volume = 1.45594.  Total volume = 2964.47.  Cell volumes OK.
-    Mesh non-orthogonality Max: 45 average: 15.3522
+    Minimum face area = 0.0003145. Maximum face area = 15.6722.  Face area magnitudes OK.
+    Min volume = 0.0003145. Max volume = 15.6722.  Total volume = 134943.  Cell volumes OK.
+    Mesh non-orthogonality Max: 45 average: 8.95149
     Non-orthogonality check OK.
     Face pyramids OK.
     Max skewness = 2.49955 OK.
     Coupled point location match (average 0) OK.
     Face tets OK.
-    Min/max edge length = 0.004 1.34232 OK.
+    Min/max edge length = 0.004 3.9729 OK.
     All angles in faces OK.
     Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
     All face flatness OK.
-    Cell determinant (wellposedness) : minimum: 0.00338054 average: 0.316792
+    Cell determinant (wellposedness) : minimum: 0.00108746 average: 0.24178
     Cell determinant check OK.
     Concave cell check OK.
-    Face interpolation weight : minimum: 0.230896 average: 0.48666
+    Face interpolation weight : minimum: 0.230896 average: 0.491747
     Face interpolation weight check OK.
-    Face volume ratio : minimum: 0.290754 average: 0.951852
+    Face volume ratio : minimum: 0.290754 average: 0.969194
     Face volume ratio check OK.
 
 Mesh OK.

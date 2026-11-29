@@ -1,10 +1,10 @@
 # Original deck geometry and mesh
 
-This is the compact mesh used for the first laptop run. Wind enters along +x, z is vertical and y is the spanwise direction. All dimensions are in metres.
+The baseline domain is 450 m long and 300 m high. Wind enters along +x, z is vertical and y is the spanwise direction. All dimensions are in metres.
 
 ![Domain and boundaries](figures/domain_boundaries.png)
 
-The deck is 30 m wide and 1.4 m thick above two I-girders centred at x = ±9.5 m. The overall depth is 9.4 m. Each girder has 4 m wide, 0.625 m thick flanges and a 0.35 m web. The domain spans x = −44 to 39 and z = −12 to 24.4, with one cell across y = 0 to 1. The upstream and downstream clearances are 29 m and 24 m. Top and bottom clearances are 15 m and 12 m. The resulting blockage ratio is 25.8%. Use this baseline for initial runs. Domain sensitivity and mesh independence of the loads remain to be checked.
+The deck is 30 m wide and 1.4 m thick above two I-girders centred at x = ±9.5 m. The overall depth is 9.4 m. Each girder has 4 m wide, 0.625 m thick flanges and a 0.35 m web. The domain spans x = −150 to 300 and z = −145.3 to 154.7, with one cell across y = 0 to 1. The inlet and outlet lie 5 and 10 deck widths from x = 0. Measured from the deck edges, the upstream and downstream clearances are 135 m and 285 m. Top and bottom clearances are both 145.3 m. The projected blockage ratio at zero incidence is 9.4/300 = 3.13%. The added far-field blocks grade towards a target spacing of 4 m at the outer limits. Domain sensitivity and mesh independence of the loads remain to be checked.
 
 ## Handoff for field setup
 
@@ -34,4 +34,4 @@ blockMesh -case "$meshCase"
 checkMesh -case "$meshCase" -allTopology -allGeometry
 ```
 
-OpenFOAM v2606 generated 37,912 hexahedra. The extended check returned `Mesh OK.` with maximum non-orthogonality 45° and maximum skewness 2.50. See [blockMesh output](verification/blockMesh.txt) and [checkMesh output](verification/checkMesh.txt).
+OpenFOAM v2606 generated 110,572 hexahedra. The extended check returned `Mesh OK.` with maximum non-orthogonality 45° and maximum skewness 2.50. See [blockMesh output](verification/blockMesh.txt) and [checkMesh output](verification/checkMesh.txt).

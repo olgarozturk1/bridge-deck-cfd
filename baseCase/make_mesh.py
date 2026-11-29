@@ -56,8 +56,8 @@ def mesh():
         n = outward(wall[i-1], p)
         m = outward(p, wall[(i+1) % len(wall)])
         ring.append(tuple(round(v + RADIUS*(u+w), 8) for v,u,w in zip(p,n,m)))
-    x, nx, gx = axis([p[0] for p in ring], [-44,-23,-16,16,25,39], [1.4,.55,.21,.21,.35,.65])
-    z, nz, gz = axis([p[1] for p in ring], [-12,-4,-1,10,14,24.4], [1.2,.50,.18,.18,.32,1.1])
+    x, nx, gx = axis([p[0] for p in ring], [-150,-44,-23,-16,16,25,39,90,300], [4,1.4,.55,.21,.21,.35,.65,1.5,4])
+    z, nz, gz = axis([p[1] for p in ring], [-145.3,-12,-4,-1,10,14,24.4,154.7], [4,1.2,.50,.18,.18,.32,1.1,4])
     vertices, blocks, sides, ends = {}, [], {}, []
     def add(poly, n, k, g, h):
         a,b,c,d = poly
@@ -106,7 +106,7 @@ def mesh():
     patches={name: [] for name in ('inlet','outlet','bottom','top','bridge')}
     for face in sides.values():
         coords=[points[i] for i in face]
-        for name,dim,value in [('inlet',0,-44),('outlet',0,39),('bottom',2,-12),('top',2,24.4)]:
+        for name,dim,value in [('inlet',0,x[0]),('outlet',0,x[-1]),('bottom',2,z[0]),('top',2,z[-1])]:
             if all(p[dim]==value for p in coords):
                 break
         else:
