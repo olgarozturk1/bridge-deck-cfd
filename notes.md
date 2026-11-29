@@ -21,3 +21,10 @@ simulations in JTG/T 3360-01-2018 (Appendix D, Clause D.2.1). https://xxgk.mot.g
 
 - After we run the sim, we can observe at the downstream the shedding periods and its common practie to observe few 
 shedding cycles. (WE NEED TO CONFIRM THAT LATER )
+
+## 29 Nov — Baseline turbulence settings
+
+- **Model.** The base case uses $k$–$\omega$ SST to model near-wall flow and separation around the deck. The molecular kinematic viscosity of air is $\nu = 1.46 \times 10^{-5}$ m²/s. [OpenFOAM SST model](https://doc.openfoam.com/2606/tools/processing/models/turbulence/ras/linear-evm/rtm/kOmegaSST/)
+- **Inlet.** The specified mean wind speed is $U = 25$ m/s. We use $I = 5\%$ as a baseline: the Indian River Inlet Bridge deck-section wind-tunnel test measured approximately 5% longitudinal and 4% vertical turbulence intensity. We assume isotropy to estimate $k = 1.5(UI)^2 = 2.34375$ m²/s². [Case inlet](baseCase/MESH.md#handoff-for-field-setup) · [Wind-tunnel report, p. xiv (PDF p. 14)](https://deldot.gov/information/projects/indian_river_bridge/pdf/rfp/new_docs/Reference_Documents/Wind_Effects/final_report_wind_effects.pdf#page=14)
+- **Length scale.** The baseline assumes an inlet mixing length $L = 1.0$ m. With $C_\mu = 0.09$, this gives $\omega = \sqrt{k}/(C_\mu^{1/4}L) = 2.7951$ s⁻¹. The OpenFOAM reference supports the conversion. The value of $L$ remains a modelling assumption pending site or wind-tunnel data. [OpenFOAM inlet formula](https://api.openfoam.com/2306/classFoam_1_1turbulentMixingLengthFrequencyInletFvPatchScalarField.html)
+- **Eddy viscosity and walls.** The initial field uses `nut = 0` m²/s; SST updates it during the run. The deck uses `kqRWallFunction` for $k$, `omegaWallFunction` for $\omega$ and `nutkWallFunction` for eddy viscosity. [Field files](baseCase/0)
