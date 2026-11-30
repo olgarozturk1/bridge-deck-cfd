@@ -20,6 +20,12 @@ A graded band around the steel has 16 layers across 0.36 m. The first full cell 
 
 ![Near-wall mesh around the upstream lower flange](figures/refined_mesh.png)
 
+## Baseline mesh decision for #13
+
+Use Zach’s existing fixed grading for the first run. The mesh already concentrates cells around the deck edges, flanges and girder gap (A). Downstream of the deck (B), the cells gradually widen. The first run will use this spacing. The mesh-convergence study in [#8](https://github.com/olgarozturk1/bridge-deck-cfd/issues/8) will test how sensitive the load coefficients are to refinement.
+
+![Side view of the baseline mesh showing the girder gap (A) and the near wake (B)](figures/Bridge-deck-mesh.png)
+
 ## Reproduce the mesh check
 
 Run these commands from baseCase in an OpenFOAM shell. The temporary case keeps the mesh check separate from the team's solver settings. On Macs using the OpenFOAM launcher, prefix blockMesh and checkMesh with `openfoam`.
