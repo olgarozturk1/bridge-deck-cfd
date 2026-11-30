@@ -47,3 +47,10 @@ as `constant/turbulenceProperties` (lowercase initial, no space). `simulationTyp
 and `RASModel kOmegaSST;` selects the shear stress transport closure for `k` and `omega`. Keep `RAS` for URANS: `pimpleFoam` 
 with a transient time scheme advances the mean flow in physical time. `turbulence on;` enables the model, 
 and `printCoeffs on;` writes its coefficients to the solver log.
+
+29- Nov Mesh Refinment and general meshing
+
+- We prepared the baseline mesh for the 450 m × 300 m domain and agreed to use it as the coarse starting mesh for our first run. 
+It contains 110,572 hexahedral cells, with smaller cells around the deck and girders and gradually larger cells downstream. 
+The mesh passed OpenFOAM’s checkMesh checks. After the first run, we will check the near-wall \(y^+\) values. In #8, we will compare 
+lift and drag coefficients across three mesh resolutions to assess mesh sensitivity.
