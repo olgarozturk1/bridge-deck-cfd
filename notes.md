@@ -18,6 +18,7 @@ Can be found under baseCase/figures/Proposed_new_domain_jpeg
 - Blockage check is done and found that =  Height of the deck / z domain x 100 = 9.4 / 300 x 100 = 3.13%. 
 This blockage ratio is below the 5% maximum specified for bridge virtual wind-tunnel 
 simulations in JTG/T 3360-01-2018 (Appendix D, Clause D.2.1). https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020230330569591490998.pdf?utm_source=chatgpt.com
+Look at the lecture notes for the reference
 
 - After we run the sim, we can observe at the downstream the shedding periods and its common practie to observe few 
 shedding cycles. (WE NEED TO CONFIRM THAT LATER )
@@ -61,3 +62,24 @@ Use $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/wingMotion/wingMotion2D_pimple
 Its system/controlDict selects pimpleFoam and its constant/turbulenceProperties selects kOmegaSST.
  Use the numerical settings as a starting point for the stationary bridge. The wing-motion settings apply only to the tutorial.
  -FOR MORE DETAIL LOOK GITHUB BACKLOG #1 -
+
+ 30 Nov - To decide the timestep and full sim time and max Courant number
+
+ Under basecase/system you can find fvSchemes, fvSolutions and controlDict. We keep the first two as it is from the basecase/verification/mesh-only/system/
+ that we used to sim the mesh and apply. But we change the controlDict. The main parameters we look after are the total #1 timestep, #2 sim time 
+ and the #3 max Courant Number.  
+
+#1 
+To decide the time step we have simmed a startup case. We runed pimpleFoam for initial airflow calculations to see what is happening in the
+first few calculations. We have observed that for given fixed (adjustTimeStep no) time step deltaT = 0.0001s we have (3 steps) max Courant Number= 0.54
+and for deltaT being = 0.00009s we have max (just for 1 step) Caourant numebr = 0.49. 
+Therefore we employ deltaT = 0.00009s and max Courant Numer =0.5. For detailed calculations please find the obsidian note on 30Nov on groupchat.
+
+#2
+The deck is 30 m wide in the wind direction. At the inlet speed of 25 m/s, the time for air to travel one deck width is $B/U_\infty = 30/25 = 1.2$ s. 
+We chose five of these travel times as a first checkpoint, giving an initial run duration of $5 \times 1.2 = 6$ s.
+Five is a practical choice for the first inspection. It gives the flow several deck-width travel times to develop while keeping the initial run short.
+The number of vortex-shedding cycles in those 6 s must be determined from the lift-coefficient history. 
+At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations show consistent spacing and amplitude over several cycles.
+
+
