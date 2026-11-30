@@ -48,9 +48,16 @@ and `RASModel kOmegaSST;` selects the shear stress transport closure for `k` and
 with a transient time scheme advances the mean flow in physical time. `turbulence on;` enables the model, 
 and `printCoeffs on;` writes its coefficients to the solver log.
 
-29- Nov Mesh Refinment and general meshing
+29 Nov - Mesh Refinment and general meshing
 
 - We prepared the baseline mesh for the 450 m × 300 m domain and agreed to use it as the coarse starting mesh for our first run. 
 It contains 110,572 hexahedral cells, with smaller cells around the deck and girders and gradually larger cells downstream. 
 The mesh passed OpenFOAM’s checkMesh checks. After the first run, we will check the near-wall \(y^+\) values. In #8, we will compare 
 lift and drag coefficients across three mesh resolutions to assess mesh sensitivity.
+
+30 Nov - brief question "5. For your chosen solver, find an example simulation from within the $FOAM_TUTORIALS folder."
+
+Use $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/wingMotion/wingMotion2D_pimpleFoam from OpenFOAM v2606. 
+Its system/controlDict selects pimpleFoam and its constant/turbulenceProperties selects kOmegaSST.
+ Use the numerical settings as a starting point for the stationary bridge. The wing-motion settings apply only to the tutorial.
+ -FOR MORE DETAIL LOOK GITHUB BACKLOG #1 -
