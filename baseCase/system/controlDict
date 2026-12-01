@@ -11,5 +11,41 @@ maxCo           0.5;
 maxDeltaT       0.001;
 
 writeControl    adjustableRunTime;
-writeInterval   0.01;
+writeInterval   0.1;
 
+functions
+{
+    forces
+    {
+        type            forces;
+        libs            (forces);
+        patches         (bridge);
+
+        rho             rhoInf;
+        rhoInf          1.23;
+        CofR            (0 0 0);
+
+        writeControl    runTime;
+        writeInterval   0.01;
+    }
+
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        patches         (bridge);
+
+        rho             rhoInf;
+        rhoInf          1.23;
+        CofR            (0 0 0);
+
+        dragDir         (1 0 0);
+        liftDir         (0 0 1);
+        magUInf         25;
+        lRef            9.4;
+        Aref            9.4;
+
+        writeControl    runTime;
+        writeInterval   0.01;
+    }
+}

@@ -82,4 +82,4 @@ Five is a practical choice for the first inspection. It gives the flow several d
 The number of vortex-shedding cycles in those 6 s must be determined from the lift-coefficient history. 
 At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations show consistent spacing and amplitude over several cycles.
 
-
+1 Dec - 
