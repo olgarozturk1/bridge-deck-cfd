@@ -82,7 +82,12 @@ Five is a practical choice for the first inspection. It gives the flow several d
 The number of vortex-shedding cycles in those 6 s must be determined from the lift-coefficient history. 
 At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations show consistent spacing and amplitude over several cycles.
 
-1 Dec -
+1 Dec - Changed write intervals (how we save the sim both for the plots and general)
+
+So we have add under baseCase/system/controlDict two main interval writers:
+
+#1 The outer writeInterval = 0.1 to save the full flow fields every 0.1s. That gives 60 Snapshot for paraview and down from 600 from the old one we choose 0.01
+#2 The writeInterval 0.01 inside the both functions are write a row of force and coefficent values about every 0.01s. That gives about 600 readings for each history.
 
 ### 2 Dec — Revised inlet turbulence and initial fields
 
