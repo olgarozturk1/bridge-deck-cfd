@@ -7,21 +7,21 @@ FoamFile
 }
 
 dimensions [0 0 -1 0 0 0 0];
-internalField uniform 5.5902;
+internalField uniform 18.6339;
 
 boundaryField
 {
     inlet
     {
-        type fixedValue; value uniform 5.5902;
+        type fixedValue; value uniform 18.6339;
     }
     outlet
     {
-        type inletOutlet; inletValue uniform 5.5902; value uniform 5.5902;
+        type inletOutlet; inletValue uniform 18.6339; value uniform 18.6339;
     }
     bridge
     {
-        type omegaWallFunction; value uniform 5.5902;
+        type omegaWallFunction; value uniform 18.6339;
     }
     top
     {
