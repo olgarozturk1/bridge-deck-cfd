@@ -82,4 +82,16 @@ Five is a practical choice for the first inspection. It gives the flow several d
 The number of vortex-shedding cycles in those 6 s must be determined from the lift-coefficient history. 
 At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations show consistent spacing and amplitude over several cycles.
 
-1 Dec - 
+1 Dec -
+
+### 2 Dec — Revised inlet turbulence and initial fields
+
+Following feedback that the 29 Nov inlet turbulence intensity was too low, we increased it from 5% to 10% for the base case. At the design wind speed of 25 m/s this corresponds to a streamwise RMS velocity fluctuation of 2.5 m/s. The 10% value is prescribed at the inlet. The turbulence intensity reaching the deck can be checked separately in the upstream flow.
+
+| Field | 29 Nov value | Revised value | Where it applies |
+| --- | ---: | ---: | --- |
+| [k](baseCase/0/k) | 2.34375 m²/s² | 9.375 m²/s² | Initial field and inlet |
+| [omega](baseCase/0/omega) | 2.7951 s⁻¹ | 5.5902 s⁻¹ | Initial field and inlet |
+| [nut](baseCase/0/nut) | 0 m²/s | 1.6770 m²/s | Initial internal field |
+
+Assuming isotropic inlet turbulence, we used `k = 1.5 (U I)²` with `I = 0.10`. With mixing length `L = 1 m` and `Cμ = 0.09`, `ω = √k / (Cμ^(1/4) L)`. We initialized the internal eddy viscosity using `νt = k/ω = 9.375/5.5902 ≈ 1.6770 m²/s`. During the run, the SST model updates the eddy viscosity and the bridge patch uses `nutkWallFunction`.
