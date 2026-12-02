@@ -1,9 +1,9 @@
-26 Nov - Zach - First Mesh and domain #11
+### 26 Nov - Zach - First Mesh and domain #11
 
 First Mesh is proposed. See baseCase/MESH.md for the dimensions, boundry names and names
 
 
-27 Nov - Olgar and Adrien - review on First Mesh and domain #11
+### 27 Nov - Olgar and Adrien - review on First Mesh and domain #11
 
 - We need to use adaptive meshing? around the obstacle since the geometry is not uniform, the meshing
 SimpleGrading doesnt work we think.
@@ -23,7 +23,7 @@ Look at the lecture notes for the reference
 - After we run the sim, we can observe at the downstream the shedding periods and its common practie to observe few 
 shedding cycles. (WE NEED TO CONFIRM THAT LATER )
 
-29 Nov — Baseline turbulence settings
+### 29 Nov — Baseline turbulence settings
 
 - **Model.** The base case uses $k$–$\omega$ SST to model near-wall flow and separation around the deck. 
 The molecular kinematic viscosity of air is $\nu = 1.46 \times 10^{-5}$ m²/s. 
@@ -41,7 +41,7 @@ We assume isotropy to estimate $k = 1.5(UI)^2 = 2.34375$ m²/s². [Case inlet](b
 - **Eddy viscosity and walls.** The initial field uses `nut = 0` m²/s; SST updates it during the run.
 The deck uses `kqRWallFunction` for $k$, `omegaWallFunction` for $\omega$ and `nutkWallFunction` for eddy viscosity. [Field files](baseCase/0)
 
-### OpenFOAM turbulenceProperties and URANS
+ OpenFOAM turbulenceProperties and URANS
 
 For OpenFOAM v2606, save the [model dictionary](baseCase/constant/Turbulence%20properties) 
 as `constant/turbulenceProperties` (lowercase initial, no space). `simulationType RAS;` selects Reynolds-averaged modelling, 
@@ -49,21 +49,21 @@ and `RASModel kOmegaSST;` selects the shear stress transport closure for `k` and
 with a transient time scheme advances the mean flow in physical time. `turbulence on;` enables the model, 
 and `printCoeffs on;` writes its coefficients to the solver log.
 
-29 Nov - Mesh Refinment and general meshing
+### 29 Nov - Mesh Refinment and general meshing
 
 - We prepared the baseline mesh for the 450 m × 300 m domain and agreed to use it as the coarse starting mesh for our first run. 
 It contains 110,572 hexahedral cells, with smaller cells around the deck and girders and gradually larger cells downstream. 
 The mesh passed OpenFOAM’s checkMesh checks. After the first run, we will check the near-wall \(y^+\) values. In #8, we will compare 
 lift and drag coefficients across three mesh resolutions to assess mesh sensitivity.
 
-30 Nov - brief question "5. For your chosen solver, find an example simulation from within the $FOAM_TUTORIALS folder."
+### 30 Nov - brief question "5. For your chosen solver, find an example simulation from within the $FOAM_TUTORIALS folder."
 
 Use $FOAM_TUTORIALS/incompressible/pimpleFoam/RAS/wingMotion/wingMotion2D_pimpleFoam from OpenFOAM v2606. 
 Its system/controlDict selects pimpleFoam and its constant/turbulenceProperties selects kOmegaSST.
  Use the numerical settings as a starting point for the stationary bridge. The wing-motion settings apply only to the tutorial.
  -FOR MORE DETAIL LOOK GITHUB BACKLOG #1 -
 
- 30 Nov - To decide the timestep and full sim time and max Courant number
+ ### 30 Nov - To decide the timestep and full sim time and max Courant number
 
  Under basecase/system you can find fvSchemes, fvSolutions and controlDict. We keep the first two as it is from the basecase/verification/mesh-only/system/
  that we used to sim the mesh and apply. But we change the controlDict. The main parameters we look after are the total #1 timestep, #2 sim time 
@@ -82,7 +82,7 @@ Five is a practical choice for the first inspection. It gives the flow several d
 The number of vortex-shedding cycles in those 6 s must be determined from the lift-coefficient history. 
 At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations show consistent spacing and amplitude over several cycles.
 
-1 Dec - Changed write intervals (how we save the sim both for the plots and general)
+### 1 Dec - Changed write intervals (how we save the sim both for the plots and general)
 
 So we have add under baseCase/system/controlDict two main interval writers:
 

@@ -51,6 +51,26 @@ def read(root, names, coefficients=False):
     cols = ['Cd','Cl'] if coefficients else ['Drag_N','Lift_N','PressureDrag_N','PressureLift_N','ViscousDrag_N','ViscousLift_N','PorousDrag_N','PorousLift_N']
     return pd.DataFrame.from_dict(rows,orient='index',columns=cols).sort_index().rename_axis('Time_s')
 
+def estimate_shedding(times, fluctuations, height, speed):
+    """Estimate the period between rising crossings of the window mean Cl."""
+    crossings = []
+    for t0, t1, y0, y1 in zip(times, times[1:], fluctuations, fluctuations[1:]):
+        if y0 < 0 <= y1:
+            crossings.append(t0 - y0 * (t1 - t0) / (y1 - y0))
+
+    cycles = max(0, len(crossings) - 1)
+    result = dict(complete_cycles=cycles, period_s=None, frequency_hz=None, St_H=None)
+    if (max(fluctuations) - min(fluctuations)) / 2 < 0.001:
+        result['status'] = 'Lift amplitude below P05 screening threshold (0.001)'
+    elif cycles < 2:
+        result['status'] = 'Fewer than two complete cycles in the selected window'
+    else:
+        period = float((crossings[-1] - crossings[0]) / cycles)
+        result.update(status='Estimate', period_s=period, frequency_hz=1 / period,
+                      St_H=height / (speed * period))
+    return result
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('case',type=Path); p.add_argument('--start',type=float); p.add_argument('--end',type=float)
@@ -76,12 +96,20 @@ def main():
         for col in cols:
             t=df.index.to_numpy(); y=df[col].to_numpy(); x=np.r_[start,t[(t>start)&(t<end)],end]; z=np.interp(x,t,y); dt=np.diff(x)
             mean=np.sum(dt*(z[:-1]+z[1:])/2)/(end-start); w=z-mean
+            if col == 'Cl':
+                shedding = estimate_shedding(x, w, a.height, a.speed)
+                if shedding['St_H'] is None:
+                    print(f"Strouhal number unavailable: {shedding['status']}")
+                else:
+                    print(f"St_H = {shedding['St_H']:.5g}, f = {shedding['frequency_hz']:.5g} Hz "
+                          f"over {shedding['complete_cycles']} complete cycles")
             rms=np.sqrt(np.sum(dt*(w[:-1]**2+w[:-1]*w[1:]+w[1:]**2)/3)/(end-start))
             stats.append(dict(case=a.case.name,quantity=col,unit='N' if col.endswith('_N') else '1',start_s=start,end_s=end,mean=mean,rms_fluctuation=rms,minimum=z.min(),maximum=z.max(),mean_full_span_N=mean*a.span/a.depth if col.endswith('_N') else None,preliminary=preliminary))
             fig,ax=plt.subplots(figsize=(9,4)); ax.plot(t,y,label=LABELS[col]); ax.axvspan(start,end,alpha=.15,label='Averaging window'); ax.hlines(mean,start,end,linestyles='--',label=f'Mean = {mean:.4g}'); ax.set(xlabel='Simulation time (s)',ylabel=LABELS[col],title=a.case.name); ax.grid(alpha=.25); ax.legend(); fig.tight_layout(); fig.savefig(a.out/f'{col}.png',dpi=300); plt.close(fig)
     f.to_csv(a.out/'forces.csv'); c.to_csv(a.out/'coefficients.csv'); pd.DataFrame(stats).to_csv(a.out/'summary.csv',index=False)
     pd.DataFrame(checks).to_csv(a.out/'validation.csv',index=False)
     metadata=dict(case=str(a.case),command=shlex.join([sys.executable,*sys.argv]),rho=a.rho,speed=a.speed,area=a.area,height=a.height,depth=a.depth,span=a.span,qA=qA,start_s=start,end_s=end,preliminary=preliminary,full_span_assumption='Uniform loading along span',atol=a.atol,rtol=a.rtol)
+    metadata['shedding'] = shedding
     for name,df in [('force',f),('coefficient',c)]:
         d=np.diff(df.index); metadata[name+'_sampling_dt_s']={'min':float(d.min()),'median':float(np.median(d)),'max':float(d.max())} if len(d) else None
     (a.out/'metadata.json').write_text(json.dumps(metadata,indent=2))
