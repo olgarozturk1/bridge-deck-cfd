@@ -1,0 +1,1 @@
+10 % intensity: k = 9.375, L = 0.075 m (omega 74.5356, nut/nu = 8,615), decayControl on, linearUpwind k/omega

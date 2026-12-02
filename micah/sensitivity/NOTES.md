@@ -72,7 +72,55 @@ linearUpwind for k and ω; **only L differs**. Averaged over 25–150 s (about 3
 0.1 m agree, L = 0.1 m can be used with confidence; if not, the inflow turbulence has to be justified from
 site / atmospheric data.
 
-Results: *(to be added after the runs finish)*
+### Results (25–150 s; ± = batch-mean uncertainty; St from the shedding peak, 0.08 < St < 0.4)
+
+| L [m] | inlet ν_t/ν | Cd | Cl | rms Cl | St | Flow behaviour (see sweep_timehistory.png) |
+|---|---|---|---|---|---|---|
+| 1 | 57,433 | 1.291 ± 0.000 | 1.218 ± 0.008 | 0.056 ± 0.006 | 0.123 | almost steady – shedding suppressed |
+| 0.3 | 17,230 | 1.312 ± 0.003 | 1.773 ± 0.007 | 0.388 ± 0.005 | 0.159 | clean, regular vortex shedding |
+| 0.1 | 5,743 | 1.039 ± 0.009 | 2.245 ± 0.200 | 1.455 ± 0.123 | 0.162 | shedding + slow switching (period ≈ 25 s) |
+| 0.03 | 1,723 | 0.783 ± 0.032 | 1.510 ± 0.150 | 1.364 ± 0.055 | 0.168 | irregular, broadband + slow switching (≈ 31 s) |
+
+Averaging over 50–150 s instead gives the same values within their ± (Cd 1.291 / 1.315 / 1.046 / 0.793,
+St 0.124 / 0.162 / 0.162 / 0.165), so the windows are long enough.
+For comparison, the laminar icoFoam run gave Cd 0.77, rms Cl ≈ 1.0, St 0.18.
+
+### What the sweep shows
+- **The results do NOT become independent of L.** As L shrinks the inflow carries less turbulent
+  viscosity, and the solution moves steadily from "nearly steady" (L = 1 m) towards the laminar solution
+  (L = 0.03 m: Cd 0.78 vs laminar 0.77).
+- **The shedding frequency does settle:** St = 0.159, 0.162, 0.165–0.168 for L = 0.3, 0.1, 0.03 m
+  (within about 5 %). Only L = 1 m is clearly different (0.123), because the shedding is suppressed there.
+- **Drag and lift do not settle:** Cd 1.31 → 1.04 → 0.78. Below L ≈ 0.3 m a slow switching of the lift
+  between a high and a low state (period 25–33 s, about 10 shedding cycles) appears and grows; it drives the
+  changes in Cd and mean Cl and makes mean Cl uncertain (± 10–13 %).
+- So **L is a modelling choice that sets the flow regime**, not a numerical setting that can be converged
+  away. It has to be chosen and justified, and reported as the main source of uncertainty of the 2D SST
+  results.
+
+### Options for the main runs
+1. **L = 0.3 m** – regular shedding, St already within ~5 % of its small-L value, very small statistical
+   uncertainty (Cd ± 0.2 %, rms Cl ± 1 %) so concept differences can be resolved with 150 s runs. Drag is
+   close to the L = 1 m value.
+2. **L = 0.1 m** – closer to the low-turbulence limit, but the slow switching makes Cl uncertain (± 10 %)
+   and would need much longer runs to compare concepts on lift.
+
+Whichever is chosen, re-run one or two concepts at the other L to show that the **ranking** of the concepts
+(not the absolute values) does not depend on it.
+
+## Batch 3: 10 % inlet intensity (planned, 2 Dec evening)
+The lecturer said 5 % intensity was a bit small, and the group's base case now uses 10 % (with L = 1 m,
+no decay control). Two points from the sweep for the group:
+- the inlet turbulent viscosity is k/ω ∝ I × L, so 10 % with L = 1 m has **twice** the ν_t of lsw_L1, which
+  already suppressed the shedding – expect an almost steady flow;
+- without decay control, k decays to about 24 % on the way to the deck (ω = 5.59, 5.4 s travel time), so the
+  deck sees about **5 %**, not 10 %.
+
+Runs (coarse mesh, decayControl, linearUpwind, 100 s): I = 10 % with L = 0.3, 0.15 and 0.075 m.
+i10_L015 has the same inlet ν_t as lsw_L03 – it shows whether ν_t alone sets the regime (then 10 % with
+L = 0.15 m behaves like the chosen 5 % / 0.3 m setting), or whether the higher k matters as well.
+
+Results: *(to be added)*
 
 ## Mesh (first look, old settings)
 Coarse vs medium mesh (R = 1.4), 20–30 s, L = 1 m: Cd 1.278 → 1.264 (−1.1 %), Cl 1.388 → 1.392 (+0.3 %).
@@ -85,6 +133,7 @@ because a strongly unsteady flow is usually more mesh-sensitive.
   only settings were varied, never the solver.
 
 ## Next steps
-1. Finish batch 2 → choose L.
+1. Choose L (group decision – the group's baseline also uses L = 1 m, flagged in their notes as an
+   assumption pending data).
 2. Base-case mesh study (R = 1, 1.4, 1.96) with the final settings, 150 s → GCI on Cd, St, rms Cl.
 3. All six concepts at the chosen mesh level; spot-check A++ and C one level finer.

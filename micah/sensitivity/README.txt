@@ -98,3 +98,21 @@ linearUpwind for k and omega (both adopted from batch 1); only L differs. Run to
 
 3. Back on the Mac, after copying the four lsw_*/postProcessing folders back (as for batch 1):
      python3 compare_sensitivity.py sweep     -> table + sweep_results.png (Cd, rms Cl, St against L)
+
+
+BATCH 3 - 10 % INLET INTENSITY
+==============================
+The lecturer said 5 % was a bit small; the group's base case now uses 10 %. Three coarse runs at 10 %
+(k = 9.375) with decayControl + linearUpwind, to 100 s, average 25-100 s:
+
+  case        L [m]   omega     inlet nut/nu
+  i10_L03     0.3     18.6339   34,460
+  i10_L015    0.15    37.2678   17,230     <- same nut as lsw_L03 (nut ~ I x L)
+  i10_L0075   0.075   74.5356    8,615
+
+1. Mac:  cd ~/openfoam/CW/sensitivity && python3 make_sensitivity.py sweep10
+         cd .. && zip -r i10.zip sensitivity/i10_* sensitivity/*.sh -x "*.DS_Store"    -> Upload file to the PC
+2. PC:   cd ~ && unzip -o /mnt/c/Users/<your Windows name>/Downloads/i10.zip
+         cd ~/sensitivity && bash run_all.sh i10_L03 i10_L015 i10_L0075            (about 6 hours, 6 cores)
+3. Mac, after copying the i10_*/postProcessing folders back:
+         python3 compare_sensitivity.py sweep10      -> table vs lsw_L03 + sweep10_results.png
