@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  OpenFOAM v2606 | bridge deck, pimpleFoam + k-omega SST (URANS)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// k = 1.5 (U I)^2 with U = 25 m/s, I = 5 %  (group notes, 29 Nov)
+kInlet          2.34375;
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $kInlet;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform $kInlet;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform $kInlet;
+        value           uniform $kInlet;
+    }
+    bridge
+    {
+        type            kqRWallFunction;
+        value           uniform $kInlet;
+    }
+    top
+    {
+        type            symmetryPlane;
+    }
+    bottom
+    {
+        type            symmetryPlane;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

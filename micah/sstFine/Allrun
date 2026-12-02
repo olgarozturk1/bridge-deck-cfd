@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Build the group's mesh and run pimpleFoam (k-omega SST) in parallel.
+#   bash Allrun          (uses NP cores, default 6)
+#   NP=4 bash Allrun
+cd "$(dirname "$0")" || exit 1
+NP=${NP:-6}
+
+blockMesh  > log.blockMesh  2>&1 || { echo "blockMesh failed, see log.blockMesh"; exit 1; }
+checkMesh  > log.checkMesh  2>&1
+grep -E "cells:|Mesh OK|Failed" log.checkMesh
+
+foamDictionary -entry numberOfSubdomains -set "$NP" system/decomposeParDict > /dev/null
+decomposePar -force > log.decomposePar 2>&1
+echo "Running pimpleFoam on $NP cores - watch with:  tail -f log.pimpleFoam"
+mpirun -np "$NP" pimpleFoam -parallel > log.pimpleFoam 2>&1
+reconstructPar -newTimes > log.reconstructPar 2>&1
+touch case.foam

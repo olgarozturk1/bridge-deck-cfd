@@ -1,0 +1,88 @@
+Mesh stats 
+    points:           223078
+    internal points:  0
+    edges:            555761
+    internal edges:   109605
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  109605
+    faces:            443255
+    internal faces:   220177
+    cells:            110572
+    faces per cell:   6
+    boundary patches: 6
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     110572
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    inlet               236      474      ok (non-closed singly connected)   (-150 0 -145.3) (-150 1 154.7)
+    outlet              236      474      ok (non-closed singly connected)   (300 0 -145.3) (300 1 154.7)
+    bottom              441      884      ok (non-closed singly connected)   (-150 0 -145.3) (300 1 -145.3)
+    top                 441      884      ok (non-closed singly connected)   (-150 0 154.7) (300 1 154.7)
+    bridge              580      1160     ok (non-closed singly connected)   (-15 0 0) (15 1 9.4)
+    frontAndBack        221144   223078   ok (non-closed singly connected)   (-150 0 -145.3) (300 1 154.7)
+    ".*"                223078   223078   ok (closed singly connected)       (-150 0 -145.3) (300 1 154.7)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-150 0 -145.3) (300 1 154.7)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 0 1)
+    Mesh has 2 solution (non-empty) directions (1 0 1)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (-4.71085e-19 5.67097e-17 -3.82102e-18) OK.
+    Max cell openness = 2.16643e-16 OK.
+    Max aspect ratio = 56.1176 OK.
+    Minimum face area = 0.0003145. Maximum face area = 15.6722.  Face area magnitudes OK.
+    Min volume = 0.0003145. Max volume = 15.6722.  Total volume = 134943.  Cell volumes OK.
+    Mesh non-orthogonality Max: 45 average: 8.95149
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.49955 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.004 3.9729 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.00108746 average: 0.24178
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.230896 average: 0.491747
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.290754 average: 0.969194
+    Face volume ratio check OK.
+
+Mesh OK.
+
+End
+

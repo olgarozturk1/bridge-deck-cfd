@@ -1,0 +1,90 @@
+# Sensitivity study: why each run was done and what it showed
+
+Micah, 1–2 December 2026. Base case only (no concepts yet), k-ω SST with pimpleFoam, group coarse mesh
+(110,572 cells), U = 25 m/s, D = 9.4 m.
+
+## Why do a sensitivity study at all?
+A CFD result has three kinds of error:
+- **numerical**: mesh size, time step, discretisation schemes;
+- **modelling**: the turbulence model and the inputs it needs (inflow turbulence);
+- **statistical**: averaging an unsteady signal over a finite time.
+
+The mesh study (coarse / medium / fine) only covers the first. These runs check the rest on the cheap
+coarse mesh, **one setting at a time**, so that any change in the forces can be traced to that setting.
+Settings that matter are then fixed **before** the mesh study and the concept runs, so those do not have
+to be repeated.
+
+## Reference
+`sstCase` (group coarse mesh), extended from 60 s to 80 s. Inlet: 5 % turbulence intensity
+(k = 2.34375 m²/s²), length scale L = 1 m (ω = 2.7951 1/s), maximum Courant number 2, first-order
+upwind for k and ω. All runs averaged over **25–80 s** (about 7 shedding cycles at St ≈ 0.12).
+
+## Batch 1: one change each (2 cores each on the PC, 80 s)
+
+| Run | What was changed | Why it was tested | What it affects |
+|---|---|---|---|
+| `sens_decay` | SST `decayControl` on (kInf, ωInf = inlet values) | In SST the inlet turbulence decays on the way to the deck (decay time ≈ 1/(0.09 ω) ≈ 4 s vs ≈ 5.4 s travel time), so the deck may see much less turbulence than specified | Turbulence level reaching the deck → shear-layer mixing, separation, vortex shedding |
+| `sens_L01` | Inflow length scale 0.1 m instead of 1 m (ω = 27.95), with decayControl | L sets the turbulent viscosity of the incoming wind (ν_t/ν ≈ 57,000 at L = 1 m vs 5,700 at 0.1 m). Large ν_t smooths the flow and damps vortex shedding | Strength of vortex shedding, Strouhal number, mean drag and lift |
+| `sens_schemes` | linearUpwind (2nd order) for k and ω instead of upwind (1st order) | 1st-order schemes add numerical diffusion to the turbulence fields | Accuracy of k and ω near the deck and in the wake → turbulent viscosity → forces |
+| `sens_Co1` | Maximum Courant number 1 instead of 2 (half the time step) | Checks that the time step is small enough (time-step independence, like a mesh study in time) | Resolution of the shedding cycle → St, fluctuating lift |
+
+### Results (25–80 s; ± = batch-mean uncertainty, 5 batches)
+
+| Run | Cd | Cl | rms Cl | St |
+|---|---|---|---|---|
+| reference | 1.284 ± 0.001 | 1.278 ± 0.021 | 0.075 ± 0.014 | 0.123 |
+| sens_decay | 1.281 | 1.264 | 0.075 | 0.130 |
+| sens_schemes | 1.302 | 1.244 | 0.091 | 0.130 |
+| sens_Co1 | 1.283 | 1.275 | 0.074 | 0.123 |
+| **sens_L01** | **1.034 ± 0.008** | **2.29 ± 0.52** | **1.54 ± 0.14** | **0.164** |
+
+St can only be resolved to about ± 0.003 and in steps of ≈ 0.007 over a 55 s window, so 0.123 vs 0.130 is
+one step and not significant. A change only counts if it is larger than its ± value.
+
+### What we concluded
+- **Time step (sens_Co1): no effect** (all within 0.3 %). maxCo = 2 is kept – it halves the run time.
+- **Decay control (sens_decay): no effect at L = 1 m.** Kept on anyway: at small L the inlet turbulence
+  would otherwise vanish within ~0.4 s, long before reaching the deck.
+- **Turbulence schemes (sens_schemes): small but real** (Cd +1.4 %, larger than its ± 0.1 %). Adopted:
+  linearUpwind for k and ω (more accurate, no extra cost).
+- **Inflow length scale (sens_L01): dominant.** At L = 1 m the vortex shedding dies away during the run
+  (lift swing shrinks from ±0.3 at 20 s to almost nothing by 80 s) – the model's turbulent viscosity smooths
+  the flow towards a steady state. At L = 0.1 m the flow stays strongly unsteady: Cd −19 %, rms Cl × 20,
+  St 0.164 – much closer to the laminar run (Cd 0.77, rms Cl ≈ 1.0, St 0.18) and to the known behaviour of
+  bluff I-girder decks (they do shed vortices – the reason for vortex-induced vibration).
+  The lift also switches slowly between two states (Cl ≈ 3.5–4.5 and ≈ 0–1, every 15–25 s), so mean Cl
+  needs a much longer average.
+- **Statistics:** Cd is well determined (± 0.1–0.8 %); rms Cl and mean Cl are not (± 14–23 %). Longer runs
+  are needed for lift quantities.
+
+## Batch 2: inflow length-scale sweep (2 cores each on the PC, 150 s)
+Because L dominates, it has to be chosen and justified. All four runs have decayControl on and
+linearUpwind for k and ω; **only L differs**. Averaged over 25–150 s (about 30 cycles).
+
+| Run | L [m] | ω [1/s] | inlet ν_t/ν |
+|---|---|---|---|
+| lsw_L1 | 1 | 2.7951 | 57,433 |
+| lsw_L03 | 0.3 | 9.3169 | 17,230 |
+| lsw_L01 | 0.1 | 27.951 | 5,743 |
+| lsw_L003 | 0.03 | 93.169 | 1,723 |
+
+**Question it answers:** do the forces stop depending on L once L is small enough? If L = 0.03 m and
+0.1 m agree, L = 0.1 m can be used with confidence; if not, the inflow turbulence has to be justified from
+site / atmospheric data.
+
+Results: *(to be added after the runs finish)*
+
+## Mesh (first look, old settings)
+Coarse vs medium mesh (R = 1.4), 20–30 s, L = 1 m: Cd 1.278 → 1.264 (−1.1 %), Cl 1.388 → 1.392 (+0.3 %).
+This was with the damped, nearly steady flow at L = 1 m; the mesh study is repeated with the final settings
+because a strongly unsteady flow is usually more mesh-sensitive.
+
+## Constraints from the brief
+- Wind at 0° angle of attack only → no angle-of-attack runs (galloping only discussed qualitatively).
+- Solver from an OpenFOAM tutorial → pimpleFoam (k-ω SST) and icoFoam (laminar), both tutorial solvers;
+  only settings were varied, never the solver.
+
+## Next steps
+1. Finish batch 2 → choose L.
+2. Base-case mesh study (R = 1, 1.4, 1.96) with the final settings, 150 s → GCI on Cd, St, rms Cl.
+3. All six concepts at the chosen mesh level; spot-check A++ and C one level finer.

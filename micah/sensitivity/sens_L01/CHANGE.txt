@@ -1,0 +1,1 @@
+decayControl on + inflow length scale 0.1 m (omega 27.951)

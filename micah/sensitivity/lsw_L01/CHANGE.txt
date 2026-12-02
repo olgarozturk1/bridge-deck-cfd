@@ -1,0 +1,1 @@
+length-scale sweep: L = 0.1 m (omega 27.9508, nut/nu = 5,743), decayControl on, linearUpwind k/omega
