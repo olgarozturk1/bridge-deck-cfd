@@ -108,7 +108,7 @@ For comparison, the laminar icoFoam run gave Cd 0.77, rms Cl ≈ 1.0, St 0.18.
 Whichever is chosen, re-run one or two concepts at the other L to show that the **ranking** of the concepts
 (not the absolute values) does not depend on it.
 
-## Batch 3: 10 % inlet intensity (planned, 2 Dec evening)
+## Batch 3: 10 % inlet intensity (2 Dec)
 The lecturer said 5 % intensity was a bit small, and the group's base case now uses 10 % (with L = 1 m,
 no decay control). Two points from the sweep for the group:
 - the inlet turbulent viscosity is k/ω ∝ I × L, so 10 % with L = 1 m has **twice** the ν_t of lsw_L1, which
@@ -117,10 +117,35 @@ no decay control). Two points from the sweep for the group:
   deck sees about **5 %**, not 10 %.
 
 Runs (coarse mesh, decayControl, linearUpwind, 100 s): I = 10 % with L = 0.3, 0.15 and 0.075 m.
-i10_L015 has the same inlet ν_t as lsw_L03 – it shows whether ν_t alone sets the regime (then 10 % with
-L = 0.15 m behaves like the chosen 5 % / 0.3 m setting), or whether the higher k matters as well.
+i10_L015 has the same inlet ν_t as lsw_L03, to test whether ν_t alone sets the flow regime.
 
-Results: *(to be added)*
+### Results (25–100 s; ± = batch-mean uncertainty)
+
+| Run | I | L [m] | inlet ν_t/ν | Cd | Cl | rms Cl | St | Flow behaviour |
+|---|---|---|---|---|---|---|---|---|
+| lsw_L03 | 5 % | 0.3 | 17,230 | 1.309 ± 0.004 | 1.770 ± 0.017 | 0.391 ± 0.006 | 0.160 | regular shedding |
+| **i10_L03** | **10 %** | **0.3** | 34,460 | **1.306 ± 0.005** | **1.741 ± 0.009** | **0.455 ± 0.003** | **0.155** | **regular shedding** |
+| i10_L015 | 10 % | 0.15 | 17,230 | 1.125 ± 0.012 | 2.61 ± 0.11 | 1.17 ± 0.05 | 0.160 | irregular + switching |
+| i10_L0075 | 10 % | 0.075 | 8,615 | 1.07 ± 0.08 | 3.4 ± 0.7 | 2.4 ± 0.4 | 0.165 | strongly irregular |
+
+Averaging over 50–100 s gives the same values within their ± (i10_L03: Cd 1.312, rms Cl 0.455, St 0.158).
+
+### What batch 3 shows
+- **ν_t alone does not set the regime.** i10_L015 has the same inlet ν_t as lsw_L03 but behaves very
+  differently (Cd −14 %, rms Cl × 3, irregular). The regime follows the **length scale L** much more closely
+  than ν_t: at L = 0.3 m both intensities give regular shedding; at smaller L both become irregular.
+- **At L = 0.3 m the result hardly depends on the intensity:** doubling I from 5 % to 10 % changes
+  Cd by −0.2 %, mean Cl by −1.7 %, St by −3 % (one frequency step) and rms Cl by +16 %. The drag and the
+  shedding frequency are therefore robust to the uncertain inlet intensity.
+
+### Final inflow setting
+**I = 10 % (lecturer), L = 0.3 m** (k = 9.375 m²/s², ω = 18.6339 1/s), decayControl on (kInf, ωInf = inlet
+values), linearUpwind for k and ω, maxCo 2, inlet ramp over 2 s. Coarse-mesh result: Cd 1.306, Cl 1.74,
+rms Cl 0.455, St 0.155–0.158, regular shedding with very small averaging uncertainty (Cd ± 0.4 %).
+Reasons: regular, well-resolved shedding; small statistical uncertainty, so concept differences can be
+measured in 100 s runs; and Cd / St almost unchanged between 5 % and 10 % at this L.
+The length scale remains the main modelling uncertainty of the 2D SST results (see batch 2) and is reported
+as such.
 
 ## Mesh (first look, old settings)
 Coarse vs medium mesh (R = 1.4), 20–30 s, L = 1 m: Cd 1.278 → 1.264 (−1.1 %), Cl 1.388 → 1.392 (+0.3 %).
@@ -133,7 +158,8 @@ because a strongly unsteady flow is usually more mesh-sensitive.
   only settings were varied, never the solver.
 
 ## Next steps
-1. Choose L (group decision – the group's baseline also uses L = 1 m, flagged in their notes as an
-   assumption pending data).
-2. Base-case mesh study (R = 1, 1.4, 1.96) with the final settings, 150 s → GCI on Cd, St, rms Cl.
+1. Share the inflow findings with the group (their 10 % / L = 1 m, no decay control suppresses the shedding,
+   and only ~5 % reaches the deck).
+2. Base-case mesh study (R = 1, 1.4, 1.96) with the final settings (10 %, L = 0.3 m), 100 s → GCI on Cd,
+   St, rms Cl; the coarse level is i10_L03.
 3. All six concepts at the chosen mesh level; spot-check A++ and C one level finer.

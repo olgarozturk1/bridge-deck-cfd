@@ -3,10 +3,8 @@ BASE-CASE MESH STUDY (final settings)
 
 Settings: k-omega SST, pimpleFoam, decayControl on, linearUpwind for U / k / omega, maxCo 2, inlet ramp
 over 2 s (chosen from ../sensitivity, see NOTES.md there). Inlet turbulence: INTENSITY and LENGTH at the
-top of make_meshstudy.py - default I = 10 % (lecturer), L = 0.15 m; set them from the batch-3 result, or
-give them on the command line:  python3 make_meshstudy.py 0.10 0.3
-The COARSE level must be the sensitivity run with the same inflow (e.g. i10_L015 for 10 % / 0.15 m):
-  python3 gci.py 25 100 i10_L015
+top of make_meshstudy.py - final choice I = 10 % (lecturer), L = 0.3 m (k 9.375, omega 18.6339).
+The COARSE level is the sensitivity run with the same inflow: ../sensitivity/i10_L03 (gci.py default).
 
   level   case                       cells     h = sqrt(A/N)   run
   coarse  ../sensitivity/<matching>  110,572   1.105 m         done (batch 2 or 3)
@@ -37,6 +35,6 @@ sstFine.
 4. MAC - GCI
    cd ~/openfoam/CW/meshstudy
    unzip -o ~/Downloads/ms_results.zip
-   python3 gci.py 25 100 i10_L015  -> table + gci_results.png   (coarse run with the same inflow)
+   python3 gci.py                  -> table + gci_results.png   (coarse level = i10_L03)
 
 The GCI follows Celik et al. (2008), J. Fluids Eng. 130(7):078001.
