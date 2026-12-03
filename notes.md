@@ -115,6 +115,9 @@ We agreed with Micah to compare our multiple runs for the course meshsses consid
 
 So from the independent runs that Micah have done, we have concluded that L=1 is too high for the turbulent lenght scale. Therefore we change L=0.3 that Micah have confirmed that he obseerved converged when L<3 so that we can use use that i nthis case. Therefore with the turbulence itnenstiy being 10 percent we are having k equal to 9.375 m^2/s^2 omega equal to 18.6339 1/s
 
+### 3 Dec - We finished the first run for 6 second and deciided to run for more 6 second 
+
+So we finished 6second to extend 6 second more to 12 second so that the results can converge and will update here with the results
 
 
 
