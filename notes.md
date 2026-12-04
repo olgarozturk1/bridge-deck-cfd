@@ -119,5 +119,13 @@ So from the independent runs that Micah have done, we have concluded that L=1 is
 
 So we finished 6second to extend 6 second more to 12 second so that the results can converge and will update here with the results
 
+### 4 Dec - The run became total 62 seconds.... 
+
+We run the first sim for the course mesh for our base case and it first we tried 6s periods for example 6-12 and then 12-18 and go on but we started to observe converge around 30th seconds and go on so the analysis is for later to do, but the residuals were looking fine. 
+
+On the write interval we changed it during the 12th second of the simulation becuase to observe more smooth parview animation but it doesnt work like that so next time I think we might use the write interval stay at 0.5s.
+
+Therefore the simulation time I think needs to be min 30s. Thats what we observed. 
+
 
 
