@@ -129,3 +129,8 @@ Therefore the simulation time I think needs to be min 30s. Thats what we observe
 
 
 
+
+
+### 4 Dec — Coarse baseline compared with Micah’s selected case
+
+Over 33.00–60.56 s, the 62 s base run gave 1.8% higher mean drag, 16.0% lower mean lift and 47.5% lower RMS lift fluctuations than Micah’s `i10_L03` run. [Comparison table and case settings](results/comparison/)

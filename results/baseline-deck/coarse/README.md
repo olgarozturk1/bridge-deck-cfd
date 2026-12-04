@@ -22,3 +22,5 @@ Mean drag differed by about 0.2% between windows. Lift fluctuation RMS increased
 ![First initial residual per time step](residuals-0-to-62.png)
 
 Dashed lines mark restarts at 6, 12, 24 and 48 s. Each curve shows the initial residual from the first solve for that field at each time step. The load statistics above measure repeatability across physical cycles.
+
+[Compare this run with Micah’s selected case](../../comparison/)

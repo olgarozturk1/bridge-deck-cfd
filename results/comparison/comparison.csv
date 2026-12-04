@@ -1,0 +1,20 @@
+Metric,62 s base case,Micah i10_L03,Base vs Micah (%)
+Run duration (s),62,100,
+Common analysis window (s),33.00-60.56,33.00-60.56,
+Mesh (cells),110572,110572,
+Wind speed (m/s),25,25,
+Turbulence intensity (%),10,10,
+Inlet length scale (m),0.3,0.3,
+Inlet startup,Fixed,2 s ramp,
+k and omega convection,upwind,linearUpwind,
+Maximum Co setting,0.5,2,
+Mean Cd,1.33711,1.31354,1.79
+Mean Cl,1.45293,1.72961,-16.0
+RMS fluctuating Cl,0.2377,0.45261,-47.48
+"Mean Cm,y",1.84596,1.90693,-3.2
+Mean drag (kN per 1 m span),4.83115,4.74599,1.79
+Mean lift (kN per 1 m span),5.2496,6.24931,-16.0
+Mean pitch moment (kN m per 1 m span),62.69491,64.76585,-3.2
+Mean lift period (s),2.756,2.405,14.59
+Shedding frequency (Hz),0.36284,0.4158,-12.74
+Strouhal number,0.13643,0.15634,-12.74
