@@ -1,3 +1,5 @@
+[Current baseline settings and mesh choice for deck comparisons](#agreed-baseline-settings-for-deck-comparisons)
+
 ### 26 Nov - Zach - First Mesh and domain #11
 
 First Mesh is proposed. See baseCase/MESH.md for the dimensions, boundry names and names
@@ -113,7 +115,7 @@ We added also plot_residuals.py to observe residiual history from the lecture p0
 
 We agreed with Micah to compare our multiple runs for the course meshsses considering what are similar and what are different. 
 
-So from the independent runs that Micah have done, we have concluded that L=1 is too high for the turbulent lenght scale. Therefore we change L=0.3 that Micah have confirmed that he obseerved converged when L<3 so that we can use use that i nthis case. Therefore with the turbulence itnenstiy being 10 percent we are having k equal to 9.375 m^2/s^2 omega equal to 18.6339 1/s
+We selected an inlet length scale of 0.30 m for the first coarse run. At 10% turbulence intensity and 25 m/s this gives k = 9.375 m²/s² and ω = 18.6339 s⁻¹. The 5 Dec review of Micah’s sweep below records how the loads changed at smaller length scales. [Length-scale evidence](#agreed-baseline-settings-for-deck-comparisons)
 
 ### 3 Dec - We finished the first run for 6 second and deciided to run for more 6 second 
 
@@ -155,3 +157,23 @@ We selected `maxCo = 2` with adaptive time stepping for subsequent bridge-deck s
 The higher limit reproduced both the strength and frequency of lift oscillations while allowing larger time steps. The common window contained 45,552 coefficient records at `maxCo = 2`, compared with 88,628 at `maxCo = 1`. For this baseline, the smaller time step offered little benefit for the quantities used to rank deck designs. Keeping the same Courant limit across cases lets us focus computational effort on mesh sensitivity and sampling enough shedding cycles.
 
 [120 s baseline run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/01096c1/baseCase_results_/coarse-Co1-0-to-120s) · [Micah’s reference run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/90730c4/micah/sensitivity/i10_L03)
+
+#### Agreed baseline settings for deck comparisons
+
+Use Micah’s `i10_L03` as the reference for a new case. The top-level `baseCase/` records the earlier setup used for the 62 s study. Olgar’s published 120 s run used the same coarse mesh, initial and boundary fields, turbulence model, `fvSchemes` and `fvSolution` as `i10_L03`. The three changed inputs were `maxCo` (2 → 1), `endTime` (100 → 120 s) and the number of Scotch subdomains (2 → 4). [Micah’s reference dictionaries](https://github.com/olgarozturk1/bridge-deck-cfd/tree/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/sensitivity/i10_L03) · [Olgar’s archived settings](baseCase_results_/coarse-Co1-0-to-120s/settings)
+
+| Setting | Agreed value and change from the 62 s run |
+| --- | --- |
+| Deck, domain and air | Retain the fixed 2D deck at 0° incidence, 30 m wide and 9.4 m deep. The same 450 × 300 m domain has one cell across the 1 m model span and 3.13% blockage. Air has ν = 1.46 × 10⁻⁵ m²/s and reference density 1.23 kg/m³. |
+| Inlet and boundaries | Adopt Micah’s startup from rest. Ramp inlet velocity from 0 to 25 m/s in +x over 2 s, then hold it there. The earlier run started at 25 m/s throughout. Retain no slip on the deck, symmetry at top and bottom, empty front and back, and zero gauge pressure with `pressureInletOutletVelocity` at the outlet. |
+| Turbulence and walls | Retain `pimpleFoam` with unsteady k–ω SST, inlet intensity 10% and length scale 0.30 m. Enable `decayControl` with `kInf = 9.375` m²/s² and `omegaInf = 18.6339` s⁻¹, matching the inlet values, to sustain upstream free-stream turbulence. Initialise `nut` to zero and let SST update it. Retain `kqRWallFunction`, `omegaWallFunction` and `nutkWallFunction` on the deck. |
+| Discretisation | Retain second-order `backward` time integration and `Gauss linearUpwind grad(U)` for velocity. Change the convection of k and ω from first-order `upwind` to `Gauss linearUpwind grad(k)` and `Gauss linearUpwind grad(omega)`. Retain corrected Laplacian and surface-normal gradient schemes. |
+| Pressure and velocity coupling | Use PIMPLE with the momentum predictor on, 2 outer correctors and 2 pressure correctors. Increase non-orthogonal correctors from 0 to 1. Tighten the U/k/ω absolute solver tolerance from 10⁻⁵ to 10⁻⁶ and retain 10⁻⁷ for pressure. |
+| Time step | Use `adjustTimeStep yes`, initial `deltaT = 0.0001 s`, `maxDeltaT = 0.005 s` and `maxCo = 2`. The original limits were `maxCo = 0.5` and `maxDeltaT = 0.001 s`. The Co 1 check above supports the higher limit for this baseline. |
+| Outputs and reference quantities | Save forces and coefficients on the `bridge` patch every solver time step. The reference run writes binary fields, vorticity and y⁺ every 5 s of simulated time and records solver information for U, p, k and ω. Drag is +x, lift +z and pitch about +y through (0, 0, 0). Use Uref = 25 m/s, lRef = 9.4 m and Aref = 9.4 m² for the 1 m model span. Use deck depth for St = fH/Uref. |
+
+**Why keep L = 0.30 m?** At 10% inlet intensity, Micah measured RMS fluctuating lift coefficients of 0.455, 1.17 and 2.4 for L = 0.30, 0.15 and 0.075 m, respectively, over 25–100 s. The 0.30 m case gave regular shedding. The smaller scales produced increasingly irregular lift. Use 0.30 m consistently across designs and report the physical inflow length scale as a modelling uncertainty. [Micah’s inlet and numerical sensitivity sweeps](https://github.com/olgarozturk1/bridge-deck-cfd/blob/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/sensitivity/NOTES.md)
+
+**Which mesh and sampling window?** Use the 110,572-cell coarse grid for sensitivity checks. Micah’s completed grid study selected the 214,223-cell medium grid for comparing deck concepts. Across the common 25–80 s window, refining from medium to 413,240 cells changed mean Cd by −1.4%, mean Cl by −3.9% and RMS fluctuating Cl by +5.8%. St rounded to 0.157 on all three grids. The drag refinement steps had yet to reach the asymptotic range for GCI. Retain those differences when interpreting small design effects, especially in fluctuating lift. [Mesh study and GCI results](https://github.com/olgarozturk1/bridge-deck-cfd/blob/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/meshstudy/README.txt)
+
+The Courant comparison above uses **25–100 s**, the shared interval of the 100 s Co 2 and 120 s Co 1 runs. For a new geometry, inspect its lift and drag histories for startup drift and compare statistics across later windows covering several complete shedding cycles before choosing a common averaging interval. Report time-weighted mean coefficients and RMS fluctuations about each window mean.
