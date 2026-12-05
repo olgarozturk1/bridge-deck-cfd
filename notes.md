@@ -134,3 +134,24 @@ Therefore the simulation time I think needs to be min 30s. Thats what we observe
 ### 4 Dec — Coarse baseline compared with Micah’s selected case
 
 Over 33.00–60.56 s, the 62 s base run gave 1.8% higher mean drag, 16.0% lower mean lift and 47.5% lower RMS lift fluctuations than Micah’s `i10_L03` run. [Comparison table and case settings](results/comparison/)
+
+
+### 5 Dec — Mesh and Courant-number sensitivity
+
+The team's sensitivity tests showed that lift and the lift coefficient were sensitive to mesh resolution. Varying the maximum Courant number (`maxCo`) over the tested range had little effect on the aerodynamic coefficients. We will therefore keep `maxCo` fixed across mesh comparisons to isolate the effect of grid resolution, and compare mean lift coefficient and RMS lift fluctuations over the same sampling window.
+
+#### Selected Courant limit for subsequent cases
+
+We selected `maxCo = 2` with adaptive time stepping for subsequent bridge-deck simulations. We compared the 120 s run at `maxCo = 1` with Micah’s 100 s run at `maxCo = 2` using the same coarse mesh, inlet conditions and numerical schemes. Both histories were evaluated over 25–100 s.
+
+| Quantity | maxCo = 1 | maxCo = 2 | Change relative to maxCo = 1 |
+|---|---:|---:|---:|
+| Mean drag coefficient | 1.306425 | 1.306422 | <0.001% |
+| Mean lift coefficient | 1.73855 | 1.74083 | +0.13% |
+| RMS lift fluctuation coefficient | 0.45473 | 0.45490 | +0.04% |
+| Mean pitching-moment coefficient | 1.89908 | 1.90099 | +0.10% |
+| Shedding frequency from lift-peak spacing (Hz) | 0.41589 | 0.41619 | +0.07% |
+
+The higher limit reproduced both the strength and frequency of lift oscillations while allowing larger time steps. The common window contained 45,552 coefficient records at `maxCo = 2`, compared with 88,628 at `maxCo = 1`. For this baseline, the smaller time step offered little benefit for the quantities used to rank deck designs. Keeping the same Courant limit across cases lets us focus computational effort on mesh sensitivity and sampling enough shedding cycles.
+
+[120 s baseline run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/01096c1/baseCase_results_/coarse-Co1-0-to-120s) · [Micah’s reference run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/90730c4/micah/sensitivity/i10_L03)
