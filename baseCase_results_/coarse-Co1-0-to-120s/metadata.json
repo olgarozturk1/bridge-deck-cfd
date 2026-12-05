@@ -1,0 +1,34 @@
+{
+  "case": "/home/olgar/bridge-coarse-Co1-120s-QRDl94",
+  "command": "/usr/bin/python3 bridge_postprocess_updated.py /home/olgar/bridge-coarse-Co1-120s-QRDl94 --start 25 --end 100 --out baseCase_results_/coarse-Co1-0-to-120s",
+  "rho": 1.23,
+  "speed": 25,
+  "area": 9.4,
+  "height": 9.4,
+  "depth": 1,
+  "span": 700,
+  "qA": 3613.125,
+  "start_s": 25.0,
+  "end_s": 100.0,
+  "preliminary": false,
+  "full_span_assumption": "Uniform loading along span",
+  "atol": 0.0001,
+  "rtol": 0.001,
+  "shedding": {
+    "complete_cycles": 30,
+    "period_s": 2.401836479062342,
+    "frequency_hz": 0.4163480772805949,
+    "St_H": 0.1565468770575037,
+    "status": "Estimate"
+  },
+  "force_sampling_dt_s": {
+    "min": 0.00014399746999999998,
+    "median": 0.0008359999999996148,
+    "max": 0.004998004
+  },
+  "coefficient_sampling_dt_s": {
+    "min": 0.00014399746999999998,
+    "median": 0.0008359999999996148,
+    "max": 0.004998004
+  }
+}
