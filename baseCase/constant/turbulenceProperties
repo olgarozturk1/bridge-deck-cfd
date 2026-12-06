@@ -12,4 +12,11 @@ RAS
     RASModel kOmegaSST;
     turbulence on;
     printCoeffs on;
+
+    kOmegaSSTCoeffs
+    {
+        decayControl    yes;
+        kInf            9.375;
+        omegaInf        18.6339;
+    }
 }

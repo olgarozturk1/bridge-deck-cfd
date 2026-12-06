@@ -16,7 +16,7 @@ The deck is 30 m wide and 1.4 m thick above two I-girders centred at x = ±9.5 m
 
 | Patch name | Mesh type | Velocity U | Kinematic pressure p |
 |---|---|---|---|
-| inlet | patch | fixedValue (25 0 0) | zeroGradient |
+| inlet | patch | uniformFixedValue, ramp from rest to (25 0 0) m/s over 2 s | zeroGradient |
 | outlet | patch | pressureInletOutletVelocity | fixedValue 0 |
 | bridge | wall | noSlip | zeroGradient |
 | top, bottom | symmetryPlane | symmetryPlane | symmetryPlane |
