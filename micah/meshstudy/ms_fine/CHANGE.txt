@@ -1,0 +1,1 @@
+mesh study: I = 10 %, L = 0.3 m on the fine mesh, 413,240 cells, 6 cores

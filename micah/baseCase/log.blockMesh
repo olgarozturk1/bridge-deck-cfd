@@ -1,0 +1,296 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094fdf3-20260618 OPENFOAM=2606 version=v2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : blockMesh
+Date   : Nov 30 2026
+Time   : 07:21:21
+Host   : Micahs-MacBook-Neo.local
+PID    : 22821
+I/O    : uncollated
+Case   : /Users/micah/openfoam/CW/baseCase
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Creating block mesh from "system/blockMeshDict"
+--> FOAM IOWarning :
+    Found [v1012] 'convertToMeters' entry instead of 'scale' in dictionary "system/blockMeshDict"
+
+    This keyword is 186 months old.
+
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+
+Creating topology patches - from boundary section
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 49
+		Number of boundary faces : 160
+		Number of defined boundary faces : 160
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list (topological search)...
+
+Creating polyMesh from blockMesh
+Creating points with scale (1 1 1)
+    Block 0 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 1 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 2 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 3 cell size :
+        i : 0.175 .. 0.175
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 4 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 5 cell size :
+        i : 0.3 .. 0.3
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 6 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 7 cell size :
+        i : 0.175 .. 0.175
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 8 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 9 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 10 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 3.97237 .. 0.290163
+
+    Block 11 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 12 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 13 cell size :
+        i : 0.3 .. 0.3
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 14 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 15 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 16 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 17 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 18 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 19 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 20 cell size :
+        i : 0.3 .. 0.3
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 21 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 22 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 23 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 24 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 0.293478 .. 0.293478
+
+    Block 25 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 26 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 27 cell size :
+        i : 0.3 .. 0.3
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 28 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 29 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 0.208333 .. 0.208333
+
+    Block 30 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 0.28 .. 0.28
+
+    Block 31 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 0.28 .. 0.28
+
+    Block 32 cell size :
+        i : 4.71802 .. 0.295464
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 33 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 34 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 35 cell size :
+        i : 0.175 .. 0.175
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 36 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 37 cell size :
+        i : 0.3 .. 0.3
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 38 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 39 cell size :
+        i : 0.175 .. 0.175
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 40 cell size :
+        i : 0.260714 .. 0.260714
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 41 cell size :
+        i : 0.291667 .. 0.291667
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+    Block 42 cell size :
+        i : 0.286789 .. 9.15443
+        j : 1 .. 1
+        k : 0.293646 .. 4.02004
+
+Creating cells
+Creating patches
+No patch pairs to merge
+
+Writing polyMesh with 0 cellZones
+----------------
+Mesh Information
+----------------
+  boundingBox: (-60 0 -50) (150 1 60)
+  nPoints: 38664
+  nCells: 18842
+  nFaces: 75858
+  nInternalFaces: 37194
+----------------
+Patches
+----------------
+  patch 0 (start: 37194 size: 104) name: inlet
+  patch 1 (start: 37298 size: 104) name: outlet
+  patch 2 (start: 37402 size: 189) name: top
+  patch 3 (start: 37591 size: 189) name: bottom
+  patch 4 (start: 37780 size: 394) name: bridge
+  patch 5 (start: 38174 size: 37684) name: frontAndBack
+
+End
+
