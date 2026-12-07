@@ -303,26 +303,3 @@ The floor/ceiling use slip velocity conditions, so their reported y+ should not 
 
 The simulation completed and settled, but successful experimental validation has not been demonstrated. Preserve this result. Extending the same settled run is not expected to remove systematic disagreement. Priorities are checking inflow at the relevant location, wall treatment/mesh distribution, and controlled spatial/time-discretisation sensitivity. The supplied logs do not provide a strong reason to tighten already-small solver residual tolerances first. No new simulation settings are adopted by this note.
 
-#### Tutorial questions — decisions to obtain
-
-1. Is the medium grid a defensible design-screening choice given medium-to-fine changes of 1.4% in mean drag, 3.9% in mean lift and 5.8% in lift RMS, and non-asymptotic drag GCI?
-2. How should we establish comparable near-wall and wake resolution across different geometries when Concept B needs 338,516 cells and the baseline has 214,223?
-3. For Zach's sharp nose, how should we locate the time-step-limiting cells and adjust grading without changing the intended geometry or losing separation accuracy?
-4. Does the baseline Co 1/Co 2 comparison sufficiently support concept runs at Co 2, or which focused time-step check is necessary for the new geometries?
-5. What wall treatment/y+ strategy is appropriate for these separated sharp-edge flows, and how should we interpret Chen's 0.14–227 range rather than its average alone?
-6. Should incoming turbulence be matched at the deck location using an empty-domain test? How should we justify decay control and the conversion from measured integral length to SST mixing length?
-7. For Chen, are 2D URANS assumptions adequate for this benchmark, and which mismatch should we investigate first given ~20% drag and ~23% lift discrepancies?
-8. Should we align Chen's Euler/upwind settings with the project's backward/linearUpwind settings before using it to assess the main method, and what is the smallest useful controlled test?
-9. How should we report the unsuccessful validation agreement and what claims about relative design rankings remain defensible?
-10. How many settled cycles / which window-stability checks are expected, and how should we balance more averaging against further mesh or time-step refinement?
-11. Can the group obtain departmental HPC access, and what run size and parallel benchmark would be appropriate before moving the cases?
-12. Confirm the authoritative geometry revision and angle definition for B/C/C+ before spending further run time on the wrong variant.
-
-#### Sources and evidence
-
-- Olgar’s Obsidian exports: “6 Dec - concept b run.pdf” (4 pages) and “6 Dec - Mesh sensitivity analysis and notes.pdf” (1 page), supplied and read on 7 December 2026.
-- [Project notes and agreed settings](https://github.com/olgarozturk1/bridge-deck-cfd/blob/main/notes.md), read 7 December 2026.
-- [Micah's mesh study](https://github.com/olgarozturk1/bridge-deck-cfd/blob/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/meshstudy/README.txt), as recorded in the project notes.
-- [Chen et al. (2019), experimental paper](https://flore.unifi.it/bitstream/2158/1175463/1/WtG2019_Full-text_CongChen_TU-Braunschweig.pdf), uploaded and visually checked, especially Table 1 and Figure 8.
-- Supplied Chen coefficient history, settings, mesh and final-field archives; posted reconstruction, final-time and yPlus output.
-- Olgar's posted Concept B mesh-check/solver output and Zach/Micah's quoted group messages. These are historical reports, not a live audit of their machines or current branches.
