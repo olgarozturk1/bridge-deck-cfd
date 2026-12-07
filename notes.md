@@ -180,3 +180,149 @@ The Courant comparison above uses **25–100 s**, the shared interval of the 100
 
 ### 6 Dec - Base case updated
 We have updated the base case with the all the settings that above we have changed but the base case represents the course mesh so we need to see the sensivity analysis that Micah runned to start our sims for concepts
+
+### 6–7 Dec — Concept runs, mesh repairs, runtime and validation review
+Updated 7 December 2026. Consolidated from Olgar's two 6 December Obsidian notes, the shared discussion, supplied logs/files and the current GitHub notes. Reported run status below is the last status shared, not a live process check.
+
+#### Working baseline and mesh choice
+
+The agreed design-comparison template is the 214,223-cell medium baseline, not the 110,572-cell coarse mesh. The coarse mesh was used for preliminary sensitivity tests. Micah's reported medium-to-fine changes over 25–80 s were −1.4% in mean Cd, −3.9% in mean Cl and +5.8% in RMS lift fluctuations. St rounded to 0.157 on all three grids. This supports a practical medium-grid choice, but does not establish complete mesh independence; the drag sequence was not in the asymptotic range for GCI.
+
+The 6 December mesh-sensitivity note reports the following rounded results over 25–80 s:
+
+| Baseline grid | Cells | Mean Cd | Mean Cl | RMS Cl fluctuation | St |
+|---|---:|---:|---:|---:|---:|
+| Coarse | 110,572 | 1.306 | 1.731 | 0.454 | 0.157 |
+| Medium | 214,223 | 1.290 | 1.718 | 0.465 | 0.157 |
+| Fine | 413,240 | 1.272 | 1.651 | 0.492 | 0.157 |
+
+These rounded values use a different window from the 25–100 s Courant comparison and should not be mixed with that table.
+
+The current repository notes record pimpleFoam, k–omega SST, a 0–25 m/s inlet ramp over 2 s, 10% inlet intensity, L = 0.30 m, decay control, backward time integration and linearUpwind convection for U, k and omega. Time stepping is adaptive: initial deltaT = 0.0001 s, maxCo = 2 and maxDeltaT = 0.005 s. PIMPLE uses 2 outer correctors, 2 pressure correctors and 1 non-orthogonal corrector.
+
+The completed coarse Co 1/Co 2 comparison over 25–100 s showed very small differences: <0.001% in mean Cd, +0.13% in mean Cl, +0.04% in RMS Cl and +0.07% in shedding frequency. This supports Co 2 for that tested baseline. It does not establish time-step independence for every new geometry. Holding maxCo constant also does not hold deltaT constant across meshes.
+
+The length scale remains a physical modelling assumption. Regular force histories alone do not prove that L = 0.30 m represents the intended wind.
+
+#### Individual concept runs and reproducibility
+
+| Person | Concept | Last reported status / qualification |
+|---|---|---|
+| Olgar | B | Running on the locally modified 338,516-cell mesh; geometry version needs confirmation |
+| Zach | A | Running; initially reported no mesh-quality issue, later reported a severe time-step reduction |
+| Micah | C and C+ | Reported running; later identified an intended 50-degree geometry revision |
+| Adrien | G | Reported running; no completed-result audit supplied here |
+
+Concepts share the medium baseline as a starting point, but geometry-specific meshing can change the cell count. Archive each actual run's geometry, generator, generated mesh dictionary, boundary fields, numerical dictionaries, mesh-check log, solver log, coefficients and averaging window. A template or an older GitHub geometry is not sufficient to reproduce a locally changed run.
+
+#### Concept B: mesh-quality problem and refinement
+
+1. The original 208,284-cell geometry-specific mesh reportedly had 154 flagged cells around the lower sloping fairings.
+2. Finer rows around the fairings removed those local flags, but the structured rows extended to the far boundaries. This intermediate mesh had 279,331 cells. Its flagged-cell export contained 364 cells: 182 touching the inlet and 182 touching the outlet, with zero in the tested deck x-range (−20 to +20 m).
+3. The generator's end-region spacing entries were reduced from 4 to 1.4, shortening streamwise cells at both ends while retaining the fairing refinement.
+4. The resulting mesh contained 338,516 cells. The supplied checkMesh -allTopology -allGeometry output reported minimum determinant 0.0013419312, “Cell determinant check OK” and “Mesh OK”.
+
+The mesh-quality repair did not intentionally change the bridge shape. It increased the original cell count by about 63%; runtime also depends on time step, equation iterations and hardware, so the runtime increase is not necessarily 63%.
+
+The trial/run directory is ~/bridge-concept-b-endcells-z9az3H. Its mesh differs from the earlier 208,284-cell version. Publishing the exact local generator, dictionary and checkMesh log remains necessary unless already done subsequently.
+
+Mesh quality and aerodynamic resolution are separate checks. The passing quality check does not establish grid-independent lift, drag or shedding. Comparison with the medium baseline is useful for screening if near-body/wake resolution, wall treatment, physical conditions and averaging are comparable. Baseline grid uncertainty does not automatically transfer to Concept B.
+
+#### Geometry version concern
+
+Micah reported that the intended B, C and C+ geometry uses a 50-degree angle and that an earlier document/geometry contained a placeholder. This is a reported version discrepancy, not a completed coordinate comparison of Olgar's running mesh against the revised design.
+
+Confirm the angle definition, dimensions and exact geometry revision before presenting the run as the final Concept B. A run of a different shape can be retained as an earlier variant, but should not be relabelled as the revised concept. Passing checkMesh cannot confirm design intent.
+
+#### Zach's Concept A: very small time steps
+
+Zach reported approximately 214k cells on 7 processes, maxCo = 2, and deltaT decreasing from roughly 1.4e−3 s at startup to 6e−5 s by simulated time 2 s. He suspected small cells at the sharp nose and proposed local coarsening or smoothing.
+
+This remains a suspected cause until the local Courant-number field and cell geometry are inspected. A low domain-average Co with a high maximum means a small region may control the global time step; it does not by itself prove poor mesh quality.
+
+At fixed flow speed, a smaller local cell dimension can restrict the time step even when the cell passes quality checks. This is different from Concept B's determinant failure. Higher local speed can also matter. More processes can reduce wall time per step, but do not directly relax the Courant restriction or improve spatial accuracy.
+
+Preserve the intended sharp geometry while investigating grading and cell-size distribution first. Rounding the nose changes the design. Local coarsening may increase allowable deltaT but can also affect separation and loads, so it needs a sensitivity check rather than an assumption that it is harmless.
+
+#### Runtime and saving decisions
+
+Olgar's Concept B log reached about 33.15 simulated seconds after 52,316 s wall time (~14 h 32 min), with deltaT about 6.20e−4 s and maximum Co about 2. The provided pressure residuals and continuity errors were small. This supports successful numerical progression at that point, not validation or statistical convergence.
+
+maxCo = 2 is an adaptive upper target, not a fixed time step. A tiny overshoot around 2 does not by itself indicate failure. Initial deltaT controls startup; it does not set the whole run's step size.
+
+Full-field write interval, force-history sampling and solver deltaT are separate. Saving fields more often makes animation smoother but increases disk/I/O cost; it does not improve the integration accuracy. At the same duration, 0.02 s field output produces 25 times as many snapshots as 0.5 s. The currently active Concept B write interval was not verified in this audit.
+
+Use comparable settled windows containing complete shedding cycles. Check means, fluctuation RMS and frequency across later windows. A periodic URANS history need not become flat. Low initial residuals alone do not establish physical accuracy; final residuals, continuity, load stationarity and sensitivity checks answer different questions.
+
+#### Chen experimental validation: completed run, unresolved disagreement
+
+This is a separate Mac case: ~/OpenFOAM/chen-validation/chen-4proc-MxyExs. It ran on 4 processes to t = 1 s in 52,346 s (~14 h 32 min). MPI reported an abnormal rank exit after “End / Finalising parallel run”. Final U, p, k, omega and nut existed on all four processors, and reconstruction at t = 1 completed. The shutdown warning's cause is unresolved; it did not prevent the checked final fields being read.
+
+The audited mesh has 269,382 cells, a 120 mm wide / 60 mm deep deck, 10 mm computational span and a 1.2 m high domain (5% blockage). Main geometry dimensions agree with the paper; this does not establish equivalence of every experimental detail or the 3D tunnel/end-plate arrangement.
+
+The validation uses U = 15 m/s, nu = 1.5e−5 m²/s (Re = 60,000), reference depth 0.06 m and reference area 0.0006 m². It differs from the agreed bridge numerics: Euler time integration, upwind k/omega convection, maxCo = 0.8, maxDeltaT = 2e−5 s, and decayControl false. Therefore it is not a direct validation of every main-project setting.
+
+Over 13 complete lift cycles (~0.50926–0.98796 s):
+
+| Quantity | Computed result |
+|---|---:|
+| Mean Cd | 1.5253 |
+| Mean Cl | 1.0235 |
+| RMS lift fluctuations | 0.1226 |
+| Shedding frequency | 27.16 Hz |
+| St based on deck depth | 0.1086 |
+
+The load history is repeatable in that sampled interval. This is not proof of experimental accuracy.
+
+##### Correct experimental comparison
+
+Chen et al. (2019), Figure 8(a–b), page 11: 0-degree incidence, Re = 60,000, GridX74 / Iu = 10.5%, cross markers.
+
+| Quantity | Experiment, approximately read from plotted markers | CFD | Difference |
+|---|---:|---:|---:|
+| Mean Cd | 1.27 | 1.5253 | +20% |
+| Mean Cl | 1.33 | 1.0235 | −23% |
+
+These are approximate discrepancies against the intended reference condition, not isolated turbulence-model errors. The earlier comparison against smooth-flow Cd = 1.62 / Cl = 1.41 was not matched to this run and must not be used as its validation error. Figure 8(c–d) uses Re = 20,000; its St and shedding-force RMS are not direct matched-condition benchmarks for this Re = 60,000 run. The paper's shedding RMS is also band-integrated, not automatically identical to total fluctuation RMS.
+
+##### Turbulence audit
+
+The inlet k = 2.99163375 m²/s² was calculated using Chen's Iu = 10.5%, Iv/Iu = 0.82 and Iw/Iu = 0.86. omega = 85.5790022 s⁻¹ uses L = 0.0369 m in the usual k–omega length-scale conversion. Interpreting measured integral length as the model mixing length is an assumption; scalar k does not independently reproduce the experimental component anisotropy or spectrum.
+
+At the final snapshot, centreline k fell to approximately 2.238 m²/s² at x = −0.30 m, four depths ahead of the leading edge: about 25% below the inlet value. The deck already affects the velocity there. Nearer the nose, slowing and turbulence production affect the local ratio used to estimate intensity. This does not establish the undisturbed turbulence at the model location.
+
+Chen measured incoming conditions without the model present. A separate empty-domain test is proposed to evaluate those conditions at the intended deck position. It has not been run. Do not enable decay control or tune inlet values merely to force agreement in loads.
+
+##### Wall treatment check
+
+Post-processing at t = 1 reported deck y+ minimum 0.1375, maximum 227.226 and average 36.9413. The average alone cannot establish wall-treatment suitability. The spatial distribution and surface coverage of different ranges remain to be inspected; the requested yPlus archive has not yet been received.
+
+The floor/ceiling use slip velocity conditions, so their reported y+ should not be interpreted as ordinary no-slip wall-resolution targets. Low local y+ is not automatically an invalidity for the implemented nutkWallFunction, but mixed resolution does not guarantee accuracy in separated flow.
+
+##### Current assessment
+
+The simulation completed and settled, but successful experimental validation has not been demonstrated. Preserve this result. Extending the same settled run is not expected to remove systematic disagreement. Priorities are checking inflow at the relevant location, wall treatment/mesh distribution, and controlled spatial/time-discretisation sensitivity. The supplied logs do not provide a strong reason to tighten already-small solver residual tolerances first. No new simulation settings are adopted by this note.
+
+#### Tutorial questions — decisions to obtain
+
+1. Is the medium grid a defensible design-screening choice given medium-to-fine changes of 1.4% in mean drag, 3.9% in mean lift and 5.8% in lift RMS, and non-asymptotic drag GCI?
+2. How should we establish comparable near-wall and wake resolution across different geometries when Concept B needs 338,516 cells and the baseline has 214,223?
+3. For Zach's sharp nose, how should we locate the time-step-limiting cells and adjust grading without changing the intended geometry or losing separation accuracy?
+4. Does the baseline Co 1/Co 2 comparison sufficiently support concept runs at Co 2, or which focused time-step check is necessary for the new geometries?
+5. What wall treatment/y+ strategy is appropriate for these separated sharp-edge flows, and how should we interpret Chen's 0.14–227 range rather than its average alone?
+6. Should incoming turbulence be matched at the deck location using an empty-domain test? How should we justify decay control and the conversion from measured integral length to SST mixing length?
+7. For Chen, are 2D URANS assumptions adequate for this benchmark, and which mismatch should we investigate first given ~20% drag and ~23% lift discrepancies?
+8. Should we align Chen's Euler/upwind settings with the project's backward/linearUpwind settings before using it to assess the main method, and what is the smallest useful controlled test?
+9. How should we report the unsuccessful validation agreement and what claims about relative design rankings remain defensible?
+10. How many settled cycles / which window-stability checks are expected, and how should we balance more averaging against further mesh or time-step refinement?
+11. Can the group obtain departmental HPC access, and what run size and parallel benchmark would be appropriate before moving the cases?
+12. Confirm the authoritative geometry revision and angle definition for B/C/C+ before spending further run time on the wrong variant.
+
+#### Sources and evidence
+
+- Olgar’s Obsidian exports: “6 Dec - concept b run.pdf” (4 pages) and “6 Dec - Mesh sensitivity analysis and notes.pdf” (1 page), supplied and read on 7 December 2026.
+- [Project notes and agreed settings](https://github.com/olgarozturk1/bridge-deck-cfd/blob/main/notes.md), read 7 December 2026.
+- [Micah's mesh study](https://github.com/olgarozturk1/bridge-deck-cfd/blob/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/meshstudy/README.txt), as recorded in the project notes.
+- [Chen et al. (2019), experimental paper](https://flore.unifi.it/bitstream/2158/1175463/1/WtG2019_Full-text_CongChen_TU-Braunschweig.pdf), uploaded and visually checked, especially Table 1 and Figure 8.
+- Supplied Chen coefficient history, settings, mesh and final-field archives; posted reconstruction, final-time and yPlus output.
+- Olgar's posted Concept B mesh-check/solver output and Zach/Micah's quoted group messages. These are historical reports, not a live audit of their machines or current branches.
