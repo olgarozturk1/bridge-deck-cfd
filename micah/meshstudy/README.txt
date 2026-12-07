@@ -73,9 +73,17 @@ Interpretation
   the scheme's formal order 2): the meshes are not yet in the asymptotic range, so the GCI values are
   conservative upper bounds and quoting the observed medium->fine change alongside them is more honest.
   The GCI of Cd is also sensitive to the window (3.6 % for 45-80 s), for the same reason.
-- One likely contributor: the first cell is refined with the mesh (4.0 / 2.9 / 2.0 mm), so y+ falls by
-  ~2x from coarse to fine and the wall function works at a different y+ on each mesh; this is a model
-  change, not only a discretisation change. (Check: postProcessing/yPlus of the three runs.)
+- y+ on the deck (yPlus function object, 40-80 s; min / max / area-average over the bridge patch):
+      coarse  first cell 4.0 mm   y+ min 43-46   max 260-271   average 73
+      medium  first cell 2.9 mm   y+ min 28-29   max 185-191   average 49
+      fine    first cell 2.0 mm   y+ min 18-18   max 132-137   average 33
+  The first cell is refined with the mesh, so y+ drops ~1.5x per level. Coarse and medium are (almost)
+  entirely inside the log-law range of the wall function (30 < y+ < 300); on the fine mesh the average is
+  only 33 and the minimum 18, so a large part of the deck sits in the buffer layer where nutkWallFunction
+  is least accurate. The fine level therefore changes the wall model as well as the discretisation: the
+  coarse->medium step is the cleaner measure of discretisation error, and this explains why the steps do
+  not shrink (low apparent order p). A refinement at fixed first-cell height (constant y+) would isolate
+  the discretisation error; not done here.
 - Mean Cl: mesh effect is within the averaging noise.
 - The averaging window for every later case (concepts, medium baseline) must start after its own
   transient: use 40-100 s, and check the block means of each run.

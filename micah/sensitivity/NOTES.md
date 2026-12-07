@@ -17,7 +17,12 @@ to be repeated.
 ## Reference
 `sstCase` (group coarse mesh), extended from 60 s to 80 s. Inlet: 5 % turbulence intensity
 (k = 2.34375 m²/s²), length scale L = 1 m (ω = 2.7951 1/s), maximum Courant number 2, first-order
-upwind for k and ω. All runs averaged over **25–80 s** (about 7 shedding cycles at St ≈ 0.12).
+upwind for k and ω. All runs averaged over **40–80 s** (about 5 shedding cycles at St ≈ 0.13).
+
+> **Correction (7 Dec):** these notes first averaged from 25 s. The 10 s block means show the runs are
+> still settling until ~30–40 s, so every window now starts at **40 s**. St is now the mean period between
+> upward zero crossings of the band-passed C_L (0.08 < St < 0.4) instead of the FFT peak, whose bin width
+> (≈ 0.007–0.009) hid real differences. Tables and plots below are the corrected values.
 
 ## Batch 1: one change each (2 cores each on the PC, 80 s)
 
@@ -28,29 +33,30 @@ upwind for k and ω. All runs averaged over **25–80 s** (about 7 shedding cycl
 | `sens_schemes` | linearUpwind (2nd order) for k and ω instead of upwind (1st order) | 1st-order schemes add numerical diffusion to the turbulence fields | Accuracy of k and ω near the deck and in the wake → turbulent viscosity → forces |
 | `sens_Co1` | Maximum Courant number 1 instead of 2 (half the time step) | Checks that the time step is small enough (time-step independence, like a mesh study in time) | Resolution of the shedding cycle → St, fluctuating lift |
 
-### Results (25–80 s; ± = batch-mean uncertainty, 5 batches)
+### Results (40–80 s; ± = batch-mean uncertainty, 5 batches)
 
 | Run | Cd | Cl | rms Cl | St |
 |---|---|---|---|---|
-| reference | 1.284 ± 0.001 | 1.278 ± 0.021 | 0.075 ± 0.014 | 0.123 |
-| sens_decay | 1.281 | 1.264 | 0.075 | 0.130 |
-| sens_schemes | 1.302 | 1.244 | 0.091 | 0.130 |
-| sens_Co1 | 1.283 | 1.275 | 0.074 | 0.123 |
-| **sens_L01** | **1.034 ± 0.008** | **2.29 ± 0.52** | **1.54 ± 0.14** | **0.164** |
+| reference | 1.284 ± 0.001 | 1.254 ± 0.008 | 0.043 ± 0.005 | 0.129 ± 0.040 |
+| sens_decay | 1.282 | 1.252 | 0.062 | 0.128 |
+| sens_schemes | 1.301 | 1.214 | 0.052 | 0.131 |
+| sens_Co1 | 1.283 | 1.252 | 0.044 | 0.129 |
+| **sens_L01** | **1.042 ± 0.022** | **2.51 ± 0.48** | **1.40 ± 0.09** | **0.161 ± 0.004** |
 
-St can only be resolved to about ± 0.003 and in steps of ≈ 0.007 over a 55 s window, so 0.123 vs 0.130 is
-one step and not significant. A change only counts if it is larger than its ± value.
+At L = 1 m the shedding is dying away (rms Cl only ≈ 0.04), so its St is poorly defined (± 0.04) and its rms Cl
+depends on the window. A change only counts if it is larger than its ± value.
 
 ### What we concluded
-- **Time step (sens_Co1): no effect** (all within 0.3 %). maxCo = 2 is kept – it halves the run time.
-- **Decay control (sens_decay): no effect at L = 1 m.** Kept on anyway: at small L the inlet turbulence
+- **Time step (sens_Co1): no effect** (Cd, Cl, St within 0.2 %; rms Cl +0.7 %). maxCo = 2 is kept – it halves the run time.
+- **Decay control (sens_decay): no effect on Cd, Cl, St at L = 1 m** (the remaining shedding dies away a little
+  more slowly: rms Cl 0.062 vs 0.043, both tiny). Kept on anyway: at small L the inlet turbulence
   would otherwise vanish within ~0.4 s, long before reaching the deck.
-- **Turbulence schemes (sens_schemes): small but real** (Cd +1.4 %, larger than its ± 0.1 %). Adopted:
+- **Turbulence schemes (sens_schemes): small but real** (Cd +1.3 %, larger than its ± 0.1 %). Adopted:
   linearUpwind for k and ω (more accurate, no extra cost).
 - **Inflow length scale (sens_L01): dominant.** At L = 1 m the vortex shedding dies away during the run
   (lift swing shrinks from ±0.3 at 20 s to almost nothing by 80 s) – the model's turbulent viscosity smooths
-  the flow towards a steady state. At L = 0.1 m the flow stays strongly unsteady: Cd −19 %, rms Cl × 20,
-  St 0.164 – much closer to the laminar run (Cd 0.77, rms Cl ≈ 1.0, St 0.18) and to the known behaviour of
+  the flow towards a steady state. At L = 0.1 m the flow stays strongly unsteady: Cd −19 %, rms Cl × 30,
+  St 0.161 – much closer to the laminar run (Cd 0.77, rms Cl ≈ 1.0, St 0.19) and to the known behaviour of
   bluff I-girder decks (they do shed vortices – the reason for vortex-induced vibration).
   The lift also switches slowly between two states (Cl ≈ 3.5–4.5 and ≈ 0–1, every 15–25 s), so mean Cl
   needs a much longer average.
@@ -59,7 +65,7 @@ one step and not significant. A change only counts if it is larger than its ± v
 
 ## Batch 2: inflow length-scale sweep (2 cores each on the PC, 150 s)
 Because L dominates, it has to be chosen and justified. All four runs have decayControl on and
-linearUpwind for k and ω; **only L differs**. Averaged over 25–150 s (about 30 cycles).
+linearUpwind for k and ω; **only L differs**. Averaged over 40–150 s (about 45 cycles).
 
 | Run | L [m] | ω [1/s] | inlet ν_t/ν |
 |---|---|---|---|
@@ -72,26 +78,26 @@ linearUpwind for k and ω; **only L differs**. Averaged over 25–150 s (about 3
 0.1 m agree, L = 0.1 m can be used with confidence; if not, the inflow turbulence has to be justified from
 site / atmospheric data.
 
-### Results (25–150 s; ± = batch-mean uncertainty; St from the shedding peak, 0.08 < St < 0.4)
+### Results (40–150 s; ± = batch-mean uncertainty; St from zero crossings, band 0.08 < St < 0.4)
 
 | L [m] | inlet ν_t/ν | Cd | Cl | rms Cl | St | Flow behaviour (see sweep_timehistory.png) |
 |---|---|---|---|---|---|---|
-| 1 | 57,433 | 1.291 ± 0.000 | 1.218 ± 0.008 | 0.056 ± 0.006 | 0.123 | almost steady – shedding suppressed |
-| 0.3 | 17,230 | 1.312 ± 0.003 | 1.773 ± 0.007 | 0.388 ± 0.005 | 0.159 | clean, regular vortex shedding |
-| 0.1 | 5,743 | 1.039 ± 0.009 | 2.245 ± 0.200 | 1.455 ± 0.123 | 0.162 | shedding + slow switching (period ≈ 25 s) |
-| 0.03 | 1,723 | 0.783 ± 0.032 | 1.510 ± 0.150 | 1.364 ± 0.055 | 0.168 | irregular, broadband + slow switching (≈ 31 s) |
+| 1 | 57,433 | 1.291 ± 0.000 | 1.212 ± 0.004 | 0.049 ± 0.002 | 0.124 | almost steady – shedding suppressed |
+| 0.3 | 17,230 | 1.314 ± 0.001 | 1.781 ± 0.006 | 0.384 ± 0.001 | 0.160 | clean, regular vortex shedding |
+| 0.1 | 5,743 | 1.040 ± 0.008 | 2.198 ± 0.125 | 1.457 ± 0.135 | 0.163 | shedding + slow switching (period ≈ 25 s) |
+| 0.03 | 1,723 | 0.798 ± 0.030 | 1.459 ± 0.264 | 1.401 ± 0.109 | 0.175 | irregular, broadband + slow switching (≈ 31 s) |
 
-Averaging over 50–150 s instead gives the same values within their ± (Cd 1.291 / 1.315 / 1.046 / 0.793,
-St 0.124 / 0.162 / 0.162 / 0.165), so the windows are long enough.
-For comparison, the laminar icoFoam run gave Cd 0.77, rms Cl ≈ 1.0, St 0.18.
+The 10 s block means show L = 1 m and 0.3 m settled from ~30–40 s; L ≤ 0.1 m never become steady (slow
+switching), so their means carry the larger ± values.
+For comparison, the laminar icoFoam run gave Cd 0.77, rms Cl ≈ 1.0, St 0.19.
 
 ### What the sweep shows
 - **The results do NOT become independent of L.** As L shrinks the inflow carries less turbulent
   viscosity, and the solution moves steadily from "nearly steady" (L = 1 m) towards the laminar solution
-  (L = 0.03 m: Cd 0.78 vs laminar 0.77).
-- **The shedding frequency does settle:** St = 0.159, 0.162, 0.165–0.168 for L = 0.3, 0.1, 0.03 m
-  (within about 5 %). Only L = 1 m is clearly different (0.123), because the shedding is suppressed there.
-- **Drag and lift do not settle:** Cd 1.31 → 1.04 → 0.78. Below L ≈ 0.3 m a slow switching of the lift
+  (L = 0.03 m: Cd 0.80 vs laminar 0.77).
+- **The shedding frequency does settle:** St = 0.160, 0.163, 0.175 for L = 0.3, 0.1, 0.03 m
+  (within about 9 %). Only L = 1 m is clearly different (0.124), because the shedding is suppressed there.
+- **Drag and lift do not settle:** Cd 1.31 → 1.04 → 0.80. Below L ≈ 0.3 m a slow switching of the lift
   between a high and a low state (period 25–33 s, about 10 shedding cycles) appears and grows; it drives the
   changes in Cd and mean Cl and makes mean Cl uncertain (± 10–13 %).
 - So **L is a modelling choice that sets the flow regime**, not a numerical setting that can be converged
@@ -119,35 +125,36 @@ no decay control). Two points from the sweep for the group:
 Runs (coarse mesh, decayControl, linearUpwind, 100 s): I = 10 % with L = 0.3, 0.15 and 0.075 m.
 i10_L015 has the same inlet ν_t as lsw_L03, to test whether ν_t alone sets the flow regime.
 
-### Results (25–100 s; ± = batch-mean uncertainty)
+### Results (40–100 s; ± = batch-mean uncertainty)
 
 | Run | I | L [m] | inlet ν_t/ν | Cd | Cl | rms Cl | St | Flow behaviour |
 |---|---|---|---|---|---|---|---|---|
-| lsw_L03 | 5 % | 0.3 | 17,230 | 1.309 ± 0.004 | 1.770 ± 0.017 | 0.391 ± 0.006 | 0.160 | regular shedding |
-| **i10_L03** | **10 %** | **0.3** | 34,460 | **1.306 ± 0.005** | **1.741 ± 0.009** | **0.455 ± 0.003** | **0.155** | **regular shedding** |
-| i10_L015 | 10 % | 0.15 | 17,230 | 1.125 ± 0.012 | 2.61 ± 0.11 | 1.17 ± 0.05 | 0.160 | irregular + switching |
-| i10_L0075 | 10 % | 0.075 | 8,615 | 1.07 ± 0.08 | 3.4 ± 0.7 | 2.4 ± 0.4 | 0.165 | strongly irregular |
+| lsw_L03 | 5 % | 0.3 | 17,230 | 1.313 ± 0.001 | 1.785 ± 0.003 | 0.384 ± 0.002 | 0.161 | regular shedding |
+| **i10_L03** | **10 %** | **0.3** | 34,460 | **1.311 ± 0.000** | **1.746 ± 0.001** | **0.454 ± 0.000** | **0.156** | **regular shedding** |
+| i10_L015 | 10 % | 0.15 | 17,230 | 1.129 ± 0.020 | 2.54 ± 0.18 | 1.21 ± 0.10 | 0.158 | irregular + switching |
+| i10_L0075 | 10 % | 0.075 | 8,615 | 1.10 ± 0.05 | 3.2 ± 0.6 | 2.6 ± 0.5 | 0.170 | strongly irregular |
 
-Averaging over 50–100 s gives the same values within their ± (i10_L03: Cd 1.312, rms Cl 0.455, St 0.158).
+i10_L03 is settled from ~35 s (10 s block means: Cd 1.310–1.319, rms Cl 0.45–0.46 from 40 s on).
 
 ### What batch 3 shows
 - **ν_t alone does not set the regime.** i10_L015 has the same inlet ν_t as lsw_L03 but behaves very
   differently (Cd −14 %, rms Cl × 3, irregular). The regime follows the **length scale L** much more closely
   than ν_t: at L = 0.3 m both intensities give regular shedding; at smaller L both become irregular.
 - **At L = 0.3 m the result hardly depends on the intensity:** doubling I from 5 % to 10 % changes
-  Cd by −0.2 %, mean Cl by −1.7 %, St by −3 % (one frequency step) and rms Cl by +16 %. The drag and the
+  Cd by −0.1 %, mean Cl by −2.2 %, St by −3 % and rms Cl by +18 %. The drag and the
   shedding frequency are therefore robust to the uncertain inlet intensity.
 
 ### Final inflow setting
 **I = 10 % (lecturer), L = 0.3 m** (k = 9.375 m²/s², ω = 18.6339 1/s), decayControl on (kInf, ωInf = inlet
-values), linearUpwind for k and ω, maxCo 2, inlet ramp over 2 s. Coarse-mesh result: Cd 1.306, Cl 1.74,
-rms Cl 0.455, St 0.155–0.158, regular shedding with very small averaging uncertainty (Cd ± 0.4 %).
+values), linearUpwind for k and ω, maxCo 2, inlet ramp over 2 s. Coarse-mesh result (40–100 s): Cd 1.311,
+Cl 1.75, rms Cl 0.454, St 0.156, regular shedding with very small averaging uncertainty (Cd ± 0.1 %).
 Reasons: regular, well-resolved shedding; small statistical uncertainty, so concept differences can be
 measured in 100 s runs; and Cd / St almost unchanged between 5 % and 10 % at this L.
 The length scale remains the main modelling uncertainty of the 2D SST results (see batch 2) and is reported
 as such.
 
 ## Mesh (first look, old settings)
+(Superseded by ../meshstudy; this early check used a 20–30 s window, still inside the start-up.)
 Coarse vs medium mesh (R = 1.4), 20–30 s, L = 1 m: Cd 1.278 → 1.264 (−1.1 %), Cl 1.388 → 1.392 (+0.3 %).
 This was with the damped, nearly steady flow at L = 1 m; the mesh study is repeated with the final settings
 because a strongly unsteady flow is usually more mesh-sensitive.
