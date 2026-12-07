@@ -1,0 +1,40 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// Wall-pressure sampling on the bridge patch, used for the surface Cp plot.
+//
+// p is the kinematic pressure (m^2/s^2, outlet reference = 0), so
+//     Cp = (p - pInf) / (0.5 * UInf^2),  pInf = 0,  UInf = 25 m/s
+// is computed in postprocess/plot_cp.py (rho cancels).
+//
+// Not used by the solver unless it is included in controlDict. Run it after
+// (or during) the simulation, for example:
+//     mpirun -np 4 postProcess -parallel -func bridgeCp -time '60:100'
+// or, on a reconstructed case:
+//     postProcess -func bridgeCp -time '60:100'
+// Output: postProcessing/bridgeCp/<time>/*.raw  (columns: x y z p)
+// To record it live instead, add to the functions block of controlDict:
+//     #includeFunc bridgeCp
+
+type            surfaces;
+libs            (sampling);
+
+writeControl    writeTime;
+surfaceFormat   raw;
+fields          (p);
+
+surfaces
+(
+    bridge
+    {
+        type        patch;
+        patches     (bridge);
+        interpolate false;      // face-centre values straight from the wall patch
+    }
+);
+
+// ************************************************************************* //
