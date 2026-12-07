@@ -63,15 +63,19 @@ fine     413,240  0.572   1.288 +/-0.005   1.708 +/-0.023   0.472 +/-0.002   0.1
 quantity  medium->fine  coarse->fine  order p  extrapolated  GCI fine
 Cd           -0.9 %        -1.9 %       0.40     1.204         8.2 %
 Cl           -1.7 %        -1.6 %        -         -            -     (spread < 2x averaging noise)
-rms Cl       +2.6 %        +4.5 %       1.05     0.501         7.6 %
-St           +0.9 %        +1.4 %       1.39     0.161         1.9 %
+rms Cl       +2.6 %        +4.5 %        -         -            -     NOT converging (R = 1.40)
+St           +0.9 %        +1.4 %        -         -            -     NOT converging (R = 1.57)
+Convergence ratio R = e21/e32 (medium->fine change / coarse->medium change; Stern et al. 2001):
+0 < R < 1 converging, R > 1 the change grows with refinement. Cd: R = 0.87 (converging, slowly);
+rms Cl and St: R > 1, so no valid GCI (the earlier 7.6 % / 1.9 % used |ln| and hid the divergence).
 (25-80 s gave -1.4 % / -3.9 % / +5.8 % / 0 % from medium to fine: the start-up overstated the mesh effect.)
 
 Interpretation
 - All changes from medium to fine are below ~3 %; the medium mesh (R = 1.4) is used for the concepts.
-- Cd, rms Cl and St change monotonically, but the steps do not shrink (apparent order p = 0.4-1.4, below
-  the scheme's formal order 2): the meshes are not yet in the asymptotic range, so the GCI values are
-  conservative upper bounds and quoting the observed medium->fine change alongside them is more honest.
+- The criterion for grid convergence is that the medium->fine change is smaller than the coarse->medium
+  change. Cd just meets it (R = 0.87, apparent order p = 0.4, far below the formal order 2); rms Cl and St do
+  NOT (their change grows, R = 1.4-1.6), although all medium->fine changes are small (< 3 %). The meshes are
+  not in the asymptotic range, so the Cd GCI is only a rough upper bound and there is no GCI for rms Cl / St.
   The GCI of Cd is also sensitive to the window (3.6 % for 45-80 s), for the same reason.
 - y+ on the deck (yPlus function object, 40-80 s; min / max / area-average over the bridge patch):
       coarse  first cell 4.0 mm   y+ min 43-46   max 260-271   average 73

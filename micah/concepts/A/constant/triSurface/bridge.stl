@@ -44,29 +44,43 @@ solid bridge
   facet normal 0 0 0
     outer loop
       vertex -15.000000 -1.000000 8.000000
-      vertex -17.000000 -1.000000 8.700000
-      vertex -17.000000 4.000000 8.700000
+      vertex -16.857100 -1.000000 8.650000
+      vertex -16.857100 4.000000 8.650000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
       vertex -15.000000 -1.000000 8.000000
-      vertex -17.000000 4.000000 8.700000
+      vertex -16.857100 4.000000 8.650000
       vertex -15.000000 4.000000 8.000000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -17.000000 -1.000000 8.700000
+      vertex -16.857100 -1.000000 8.650000
+      vertex -16.857100 -1.000000 8.750000
+      vertex -16.857100 4.000000 8.750000
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex -16.857100 -1.000000 8.650000
+      vertex -16.857100 4.000000 8.750000
+      vertex -16.857100 4.000000 8.650000
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex -16.857100 -1.000000 8.750000
       vertex -15.000000 -1.000000 9.400000
       vertex -15.000000 4.000000 9.400000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -17.000000 -1.000000 8.700000
+      vertex -16.857100 -1.000000 8.750000
       vertex -15.000000 4.000000 9.400000
-      vertex -17.000000 4.000000 8.700000
+      vertex -16.857100 4.000000 8.750000
     endloop
   endfacet
   facet normal 0 0 0
@@ -86,29 +100,43 @@ solid bridge
   facet normal 0 0 0
     outer loop
       vertex 15.000000 -1.000000 9.400000
-      vertex 17.000000 -1.000000 8.700000
-      vertex 17.000000 4.000000 8.700000
+      vertex 16.857100 -1.000000 8.750000
+      vertex 16.857100 4.000000 8.750000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
       vertex 15.000000 -1.000000 9.400000
-      vertex 17.000000 4.000000 8.700000
+      vertex 16.857100 4.000000 8.750000
       vertex 15.000000 4.000000 9.400000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 17.000000 -1.000000 8.700000
+      vertex 16.857100 -1.000000 8.750000
+      vertex 16.857100 -1.000000 8.650000
+      vertex 16.857100 4.000000 8.650000
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 16.857100 -1.000000 8.750000
+      vertex 16.857100 4.000000 8.650000
+      vertex 16.857100 4.000000 8.750000
+    endloop
+  endfacet
+  facet normal 0 0 0
+    outer loop
+      vertex 16.857100 -1.000000 8.650000
       vertex 15.000000 -1.000000 8.000000
       vertex 15.000000 4.000000 8.000000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 17.000000 -1.000000 8.700000
+      vertex 16.857100 -1.000000 8.650000
       vertex 15.000000 4.000000 8.000000
-      vertex 17.000000 4.000000 8.700000
+      vertex 16.857100 4.000000 8.650000
     endloop
   endfacet
   facet normal 0 0 0
@@ -421,86 +449,86 @@ solid bridge
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.000000 -1.000000 9.029182
-      vertex -15.940519 -1.000000 8.700000
-      vertex -15.940519 4.000000 8.700000
+      vertex -15.000000 -1.000000 9.029181
+      vertex -15.940495 -1.000000 8.700000
+      vertex -15.940495 4.000000 8.700000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.000000 -1.000000 9.029182
-      vertex -15.940519 4.000000 8.700000
-      vertex -15.000000 4.000000 9.029182
+      vertex -15.000000 -1.000000 9.029181
+      vertex -15.940495 4.000000 8.700000
+      vertex -15.000000 4.000000 9.029181
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.940519 -1.000000 8.700000
-      vertex -15.000000 -1.000000 8.370818
-      vertex -15.000000 4.000000 8.370818
+      vertex -15.940495 -1.000000 8.700000
+      vertex -15.000000 -1.000000 8.370819
+      vertex -15.000000 4.000000 8.370819
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.940519 -1.000000 8.700000
-      vertex -15.000000 4.000000 8.370818
-      vertex -15.940519 4.000000 8.700000
+      vertex -15.940495 -1.000000 8.700000
+      vertex -15.000000 4.000000 8.370819
+      vertex -15.940495 4.000000 8.700000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.000000 -1.000000 8.370818
-      vertex -15.000000 -1.000000 9.029182
-      vertex -15.000000 4.000000 9.029182
+      vertex -15.000000 -1.000000 8.370819
+      vertex -15.000000 -1.000000 9.029181
+      vertex -15.000000 4.000000 9.029181
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex -15.000000 -1.000000 8.370818
-      vertex -15.000000 4.000000 9.029182
-      vertex -15.000000 4.000000 8.370818
+      vertex -15.000000 -1.000000 8.370819
+      vertex -15.000000 4.000000 9.029181
+      vertex -15.000000 4.000000 8.370819
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.000000 -1.000000 8.370818
-      vertex 15.940519 -1.000000 8.700000
-      vertex 15.940519 4.000000 8.700000
+      vertex 15.000000 -1.000000 8.370819
+      vertex 15.940495 -1.000000 8.700000
+      vertex 15.940495 4.000000 8.700000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.000000 -1.000000 8.370818
-      vertex 15.940519 4.000000 8.700000
-      vertex 15.000000 4.000000 8.370818
+      vertex 15.000000 -1.000000 8.370819
+      vertex 15.940495 4.000000 8.700000
+      vertex 15.000000 4.000000 8.370819
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.940519 -1.000000 8.700000
-      vertex 15.000000 -1.000000 9.029182
-      vertex 15.000000 4.000000 9.029182
+      vertex 15.940495 -1.000000 8.700000
+      vertex 15.000000 -1.000000 9.029181
+      vertex 15.000000 4.000000 9.029181
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.940519 -1.000000 8.700000
-      vertex 15.000000 4.000000 9.029182
-      vertex 15.940519 4.000000 8.700000
+      vertex 15.940495 -1.000000 8.700000
+      vertex 15.000000 4.000000 9.029181
+      vertex 15.940495 4.000000 8.700000
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.000000 -1.000000 9.029182
-      vertex 15.000000 -1.000000 8.370818
-      vertex 15.000000 4.000000 8.370818
+      vertex 15.000000 -1.000000 9.029181
+      vertex 15.000000 -1.000000 8.370819
+      vertex 15.000000 4.000000 8.370819
     endloop
   endfacet
   facet normal 0 0 0
     outer loop
-      vertex 15.000000 -1.000000 9.029182
-      vertex 15.000000 4.000000 8.370818
-      vertex 15.000000 4.000000 9.029182
+      vertex 15.000000 -1.000000 9.029181
+      vertex 15.000000 4.000000 8.370819
+      vertex 15.000000 4.000000 9.029181
     endloop
   endfacet
 endsolid bridge
