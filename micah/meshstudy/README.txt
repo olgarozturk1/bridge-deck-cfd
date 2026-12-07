@@ -41,29 +41,43 @@ sstFine.
 The GCI follows Celik et al. (2008), J. Fluids Eng. 130(7):078001.
 
 
-RESULTS (python3 gci.py 25 80, 3 Dec 2026)
-===========================================
-level      cells  h [m]   Cd             Cl             rms Cl         St
-coarse   110,572  1.105   1.306 +/-0.007 1.731 +/-0.019 0.454 +/-0.002 0.157 +/-0.003
-medium   214,223  0.794   1.290 +/-0.007 1.718 +/-0.033 0.465 +/-0.004 0.157 +/-0.003
-fine     413,240  0.572   1.272 +/-0.014 1.651 +/-0.063 0.492 +/-0.006 0.157 +/-0.003
-(+/- = batch-mean uncertainty of the time average)
+RESULTS (python3 gci.py 40 80, corrected 7 Dec 2026)
+====================================================
+Correction: the first analysis averaged over 25-80 s. The 10 s block means show that the fine mesh is
+still in its start-up transient until ~40 s (Cd still rising, mean Cl 0.81 over 20-30 s), so the window
+now starts at 40 s (16 shedding cycles). St is now taken from the mean period between upward zero
+crossings of C_L; the earlier FFT value could only resolve St in steps of ~0.009 and so showed 0.157
+on all three meshes, hiding a real ~1 % change.
+
+10 s block means (Cd / Cl)
+  coarse  30-40: 1.300/1.76  40-50: 1.310/1.74  50-60: 1.317/1.72  60-70: 1.319/1.72  70-80: 1.313/1.74
+  medium  30-40: 1.283/1.73  40-50: 1.303/1.71  50-60: 1.307/1.71  60-70: 1.299/1.74  70-80: 1.296/1.76
+  fine    20-30: 1.214/0.81  30-40: 1.245/1.66  40-50: 1.288/1.68  50-60: 1.299/1.68  60-70: 1.289/1.71
+
+level      cells  h [m]   Cd               Cl               rms Cl           St
+coarse   110,572  1.105   1.313 +/-0.003   1.736 +/-0.016   0.452 +/-0.002   0.1562
+medium   214,223  0.794   1.300 +/-0.005   1.737 +/-0.020   0.461 +/-0.003   0.1570
+fine     413,240  0.572   1.288 +/-0.005   1.708 +/-0.023   0.472 +/-0.002   0.1584
+(+/- = batch-mean uncertainty of the time average, 5 batches; St to +/-0.0001)
 
 quantity  medium->fine  coarse->fine  order p  extrapolated  GCI fine
-Cd           -1.4 %        -2.6 %       0.50     1.169        10.1 %
-Cl           -3.9 %        -4.6 %       4.91     1.635         1.3 %   (change ~ averaging noise)
-rms Cl       +5.8 %        +8.4 %       3.02     0.509         4.2 %
-St            0 %           0 %          -         -             -     (mesh-independent)
+Cd           -0.9 %        -1.9 %       0.40     1.204         8.2 %
+Cl           -1.7 %        -1.6 %        -         -            -     (spread < 2x averaging noise)
+rms Cl       +2.6 %        +4.5 %       1.05     0.501         7.6 %
+St           +0.9 %        +1.4 %       1.39     0.161         1.9 %
+(25-80 s gave -1.4 % / -3.9 % / +5.8 % / 0 % from medium to fine: the start-up overstated the mesh effect.)
 
 Interpretation
-- St is mesh-independent (0.157 on all three meshes).
-- Cd falls by about 1.2-1.4 % per refinement level. The steps do not shrink, so the solution is not yet
-  in the asymptotic range; the apparent order p = 0.5 is well below the scheme's formal order 2, which
-  inflates the GCI to 10 %. The GCI is therefore a conservative upper bound; the observed change from
-  medium to fine is 1.4 %.
-- Mean Cl: the medium->fine change is about the size of the fine run's averaging noise (+/-0.063).
-- rms Cl is the least converged output (+5.8 % medium->fine): finer meshes resolve stronger fluctuations.
-- Decision: the medium mesh (R = 1.4) is used for the concept comparison. Every concept carries the
-  same mesh error, which largely cancels in the comparison; concept differences above ~3 % in Cd are
-  larger than the mesh effect.
-- Time step: maxCo 1 vs 2 changed the coefficients by < 0.3 % (../sensitivity, sens_Co1), so maxCo 2 is kept.
+- All changes from medium to fine are below ~3 %; the medium mesh (R = 1.4) is used for the concepts.
+- Cd, rms Cl and St change monotonically, but the steps do not shrink (apparent order p = 0.4-1.4, below
+  the scheme's formal order 2): the meshes are not yet in the asymptotic range, so the GCI values are
+  conservative upper bounds and quoting the observed medium->fine change alongside them is more honest.
+  The GCI of Cd is also sensitive to the window (3.6 % for 45-80 s), for the same reason.
+- One likely contributor: the first cell is refined with the mesh (4.0 / 2.9 / 2.0 mm), so y+ falls by
+  ~2x from coarse to fine and the wall function works at a different y+ on each mesh; this is a model
+  change, not only a discretisation change. (Check: postProcessing/yPlus of the three runs.)
+- Mean Cl: mesh effect is within the averaging noise.
+- The averaging window for every later case (concepts, medium baseline) must start after its own
+  transient: use 40-100 s, and check the block means of each run.
+- Time step: maxCo 1 vs 2 at these settings (Olgar's 120 s coarse run vs i10_L03, same window) changed
+  Cd, Cl, rms Cl by <= 0.13 %, so the temporal error is negligible next to the mesh effect.
