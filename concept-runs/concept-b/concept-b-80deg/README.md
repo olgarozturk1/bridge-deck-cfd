@@ -8,6 +8,10 @@ The available coefficient history contains 110,897 samples through 67.494777 s, 
 
 [Download the 80° coefficient files](results/forceCoeffs.tar.gz) · [Compare both geometries over 25–65 s](../#post-processing-results)
 
+## Wake animation
+
+[Watch the 80° fairing velocity animation (MP4)](figures/concept-b-80-degree-velocity.mp4). The clip shows 18 snapshots of velocity magnitude around the deck, from startup to approximately 82 s of simulated time.
+
 ## Mesh views
 
 ![Full computational domain for the 80° fairing](figures/mesh-domain.png)
