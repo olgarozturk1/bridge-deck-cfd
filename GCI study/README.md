@@ -2,6 +2,16 @@
 
 Micah set the nominal wall-normal first-cell thickness to 2.857 mm on the coarse and fine grids, matching the existing medium grid. The three meshes have 110,572, 214,223 and 413,240 cells respectively.
 
+## Figures
+
+- [Drag and lift histories](figures/coarse-fine-load-history.png) show the instantaneous coefficients and cycle means for both meshes. The shaded intervals mark the nine cycles used for GCI.
+- [Grid convergence](figures/three-mesh-grid-convergence.png) compares mean drag, mean lift, RMS lift fluctuation and Strouhal number across all three meshes.
+- [Coarse-mesh residuals](figures/coarse-solver-residuals.png) and [fine-mesh residuals](figures/fine-solver-residuals.png) show the initial residual from the first solve and the final residual from the last solve of each time step.
+
+The side-by-side comparison uses the same vertical scale for each equation on both meshes.
+
+![Coarse and fine solver residuals through 80 seconds](figures/coarse-fine-solver-residuals.png)
+
 ## Run data
 
 The coarse folder contains the original coefficient, force and moment histories through 80 s, the mesh and solver logs, and the coarse settings template distributed in Micah’s mesh-study ZIP. The fine folder contains both original histories from the fine-run export through 80 s and the settings packaged for the 56-rank Slurm run. In the fine settings, CHANGE.txt describes the original four-rank template. Allrun and decomposeParDict give the 56-rank configuration. The raw files retain all columns. Large CSV and DAT files use lossless gzip compression. The CSVs expose the full drag and lift histories for plotting.
