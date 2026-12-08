@@ -4,6 +4,10 @@ We set the nominal wall-normal first-cell thickness to 2.857 mm on the coarse an
 
 ## Figures
 
+![Coarse, medium and fine meshes around the bridge deck, with a close-up of the lower girder flange on each mesh](figures/bridge-deck-mesh-comparison.png)
+
+The orange boxes mark the lower-flange corner enlarged in the bottom row. All three views use the same scale, so the change in cell spacing can be compared directly.
+
 - [Drag and lift histories](figures/coarse-fine-load-history.png) show the instantaneous coefficients and cycle means for both meshes. The shaded intervals mark the nine cycles used for GCI.
 - [Grid convergence](figures/three-mesh-grid-convergence.png) compares mean drag, mean lift, RMS lift fluctuation and Strouhal number across all three meshes.
 - [Coarse-mesh residuals](figures/coarse-solver-residuals.png) and [fine-mesh residuals](figures/fine-solver-residuals.png) show the initial residual from the first solve and the final residual from the last solve of each time step.
