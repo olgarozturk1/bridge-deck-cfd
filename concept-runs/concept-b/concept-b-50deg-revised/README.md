@@ -56,7 +56,7 @@ Frequency is the number of complete lift cycles divided by the time between the 
 
 ### Wake animation
 
-[View the revised 50° fairing wake animation (MP4)](figures/bridge-wake.mp4). The 12 velocity-magnitude snapshots span 25–80 s at 5 s intervals. The lift oscillation period is about 1.27 s, so nearly four cycles elapse between frames.
+[View the revised 50° fairing wake animation (MP4)](figures/bridge-wake.mp4). The 17 velocity-magnitude snapshots span 0–80 s at 5 s intervals. The lift oscillation period is about 1.27 s, so nearly four cycles elapse between frames.
 
 ## Case setup
 
