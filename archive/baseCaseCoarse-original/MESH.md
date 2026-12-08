@@ -34,7 +34,7 @@ Use Zach’s existing fixed grading for the first run. The mesh already concentr
 
 ## Reproduce the mesh check
 
-Run these commands from baseCaseCoarse in an OpenFOAM shell. The temporary case keeps the mesh check separate from the team's solver settings. On Macs using the OpenFOAM launcher, prefix blockMesh and checkMesh with `openfoam`.
+Run these commands from this folder in an OpenFOAM shell. The temporary case keeps the mesh check separate from the team's solver settings. On Macs using the OpenFOAM launcher, prefix blockMesh and checkMesh with `openfoam`.
 
 ```sh
 python3 make_mesh.py
