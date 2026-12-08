@@ -15,16 +15,16 @@ band as the baseline mesh), collapsed-hex fans round the sharp corners. Every ad
 `-allGeometry` it also flags a few cells at the fairing apex (the tip cells of the fan, small next to their
 neighbours) and a thin far-field column 140 m below it: expected for collapsed-hex fans, not an error.
 
-**Settings.** `0/`, `constant/` and `system/` (apart from `blockMeshDict`) are copied unchanged from
-[baseCaseMedium-selected](../../baseCaseMedium-selected/): k–ω SST, I = 10 %, L = 0.3 m, decayControl,
-linearUpwind for U, k and ω, maxCo 2, 2 s inlet ramp, endTime 100 s, Aref = lRef = 9.4 m.
-`decomposeParDict` is set to 4 subdomains.
+## HPC run and results
 
-**Run** (OpenFOAM v2606, from this folder):
-```
-blockMesh > log.blockMesh
-checkMesh -allTopology -allGeometry > log.checkMesh
-decomposePar > log.decomposePar
-mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
-```
-Average the force coefficients over the same window as the medium baseline (25–100 s).
+The Concept B run used 56 MPI ranks on the 267,422-cell mesh. The coefficient file contains 56,671 samples from 0.00012 s to 80.0 s. It uses a 25 m/s reference velocity, a 9.4 m reference length and a 9.4 m² reference area.
+
+![Concept B drag and lift coefficients over 80 seconds](figures/force-history.png)
+
+[Download the full OpenFOAM coefficient history](results/coefficient.dat.gz). The gzip file preserves all 13 columns and every recorded time step, including the pitching moment.
+
+## Case setup
+
+The initial fields, turbulence model and numerical schemes match the [selected medium baseline](../../baseCaseMedium-selected/). This case uses k–ω SST and an adjustable time step with a maximum Courant number of 2. The [run controls](system/controlDict) specify an 80 s end time and [domain decomposition](system/decomposeParDict) uses 56 subdomains.
+
+To reproduce the run with OpenFOAM v2606, submit [Allrun](Allrun) through the FlowThermoLab Slurm Launcher from a fresh copy of this folder with 56 tasks. The script generates the mesh, checks it, decomposes it and runs `pimpleFoam` in parallel.

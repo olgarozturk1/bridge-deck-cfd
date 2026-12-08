@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+: "${SLURM_JOB_ID:?Submit through FTL Launcher}"
+test "${SLURM_NTASKS:-56}" = 56
+if [[ -e log.blockMesh || -d processor0 ]]; then echo "Case already started"; exit 1; fi
+blockMesh > log.blockMesh 2>&1
+checkMesh > log.checkMesh 2>&1
+grep -F 'Mesh OK.' log.checkMesh
+decomposePar > log.decomposePar 2>&1
+mpirun -np 56 pimpleFoam -parallel > log.pimpleFoam 2>&1
