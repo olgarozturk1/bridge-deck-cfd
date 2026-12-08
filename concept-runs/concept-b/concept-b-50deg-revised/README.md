@@ -54,6 +54,10 @@ Frequency is the number of complete lift cycles divided by the time between the 
 
 [Download the full OpenFOAM coefficient history](results/coefficient.dat.gz). The gzip file preserves all 13 columns and every recorded time step, including the pitching moment.
 
+### Wake animation
+
+[View the revised 50° fairing wake animation (MP4)](figures/bridge-wake.mp4). The 12 velocity-magnitude snapshots span 25–80 s at 5 s intervals. The lift oscillation period is about 1.27 s, so nearly four cycles elapse between frames.
+
 ## Case setup
 
 The initial fields, turbulence model and numerical schemes match the [selected medium baseline](../../../baseCaseMedium-selected/). This case uses k–ω SST and an adjustable time step with a maximum Courant number of 2. The [run controls](system/controlDict) specify an 80 s end time and [domain decomposition](system/decomposeParDict) uses 56 subdomains.
