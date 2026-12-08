@@ -19,6 +19,23 @@ neighbours) and a thin far-field column 140 m below it: expected for collapsed-h
 
 The Concept B run used 56 MPI ranks on the 267,422-cell mesh. The coefficient file contains 56,671 samples from 0.00012 s to 80.0 s. It uses a 25 m/s reference velocity, a 9.4 m reference length and a 9.4 m² reference area.
 
+### Post-processing results
+
+The reporting window starts at 25 s to exclude startup and ends at the last recorded sample, 80 s. The second column of results checks how much the values change when only the final 25 s are used.
+
+| Quantity | 25–80 s | 55–80 s |
+| --- | ---: | ---: |
+| Mean drag coefficient, Cd | 0.33834 | 0.33830 |
+| Mean lift coefficient, Cl | −1.98930 | −1.98945 |
+| Mean pitching moment coefficient, CmPitch | −0.78375 | −0.78410 |
+| RMS lift fluctuation about the window mean | 0.10034 | 0.10023 |
+| Lift oscillation frequency (Hz) | 0.78951 | 0.78944 |
+| Strouhal number (based on deck depth) | 0.29686 | 0.29683 |
+
+The negative mean lift acts downward (+z is up). Means and RMS use trapezoidal time integration of the total coefficients, with interpolation at the window boundaries to account for the variable time step.
+
+Frequency is the number of complete lift cycles divided by the time between the first and last peaks in each window (43 and 19 cycles, respectively). Peaks were located on a 0.002 s grid with minimum prominence 0.1 in Cl, minimum separation 0.8 s and quadratic refinement of peak times. The Strouhal number uses the 9.4 m deck depth and 25 m/s reference speed.
+
 ![Concept B drag and lift coefficients over 80 seconds](figures/force-history.png)
 
 [Download the full OpenFOAM coefficient history](results/coefficient.dat.gz). The gzip file preserves all 13 columns and every recorded time step, including the pitching moment.
