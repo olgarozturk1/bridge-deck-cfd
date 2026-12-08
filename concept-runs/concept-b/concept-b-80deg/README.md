@@ -1,5 +1,7 @@
 # Concept B · 80° fairing
 
+![Concept B design drawing showing the full-depth side fairings in red and the open gap between the lower flanges](figures/fairing-design.png)
+
 This was the first Concept B design. Its upper and lower fairing faces form an included angle of 80.28°, rounded to 80° in the figures. The study used the [revised 50° fairing](../concept-b-50deg-revised/).
 
 The available coefficient history contains 110,897 samples through 67.494777 s, in two OpenFOAM output directories (`0` and `67.44526636`). The solver reached 82.55 s, beyond the available coefficient record.
