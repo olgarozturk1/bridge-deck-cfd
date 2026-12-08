@@ -1,6 +1,6 @@
 # GCI study
 
-Micah set the nominal wall-normal first-cell thickness to 2.857 mm on the coarse and fine grids, matching the existing medium grid. The three meshes have 110,572, 214,223 and 413,240 cells respectively.
+We set the nominal wall-normal first-cell thickness to 2.857 mm on the coarse and fine grids, matching the existing medium grid. The three meshes have 110,572, 214,223 and 413,240 cells respectively.
 
 ## Figures
 
