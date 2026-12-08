@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+: "${SLURM_JOB_ID:?Submit through FTL Launcher}"
+test "${SLURM_NTASKS:-4}" = 4
+test ! -e processor0
+blockMesh > log.blockMesh 2>&1
+checkMesh > log.checkMesh 2>&1
+grep -F 'Mesh OK.' log.checkMesh
+decomposePar > log.decomposePar 2>&1
+mpirun -np 4 pimpleFoam -parallel > log.pimpleFoam 2>&1
