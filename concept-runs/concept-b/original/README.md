@@ -1,7 +1,7 @@
-# Original Concept B · Windows run
+# Concept B · Original geometry
 
-This Windows/WSL run used the original Concept B geometry. The available force-coefficient export has 110,897 samples through 67.494777 s, in two consecutive OpenFOAM output directories (`0` and `67.44526636`). The Windows solver was observed advancing to 82.55 s. The later coefficient history is still pending.
+This was the first Concept B geometry tested. The [revised geometry](../concept-b-revisedgeom/) was subsequently selected for the study.
 
-[Download the original Windows coefficient files](results/windows-forceCoeffs.tar.gz).
+The available coefficient history contains 110,897 samples through 67.494777 s, in two OpenFOAM output directories (`0` and `67.44526636`). The solver reached 82.55 s, beyond the available coefficient record.
 
-[Compare both runs over 25–65 s](../#post-processing-results).
+[Download the original coefficient files](results/forceCoeffs.tar.gz) · [Compare both geometries over 25–65 s](../#post-processing-results)

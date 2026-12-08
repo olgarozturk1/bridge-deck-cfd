@@ -1,6 +1,6 @@
-# Revised Concept B · HPC run
+# Concept B · Revised geometry
 
-[Compare with the original Windows run](../#post-processing-results).
+This is the geometry selected for the study after the original Concept B run. [Compare both geometries](../#post-processing-results).
 
 ![Concept B](B.png)
 
@@ -17,9 +17,9 @@ band as the baseline mesh), collapsed-hex fans round the sharp corners. Every ad
 `-allGeometry` it also flags a few cells at the fairing apex (the tip cells of the fan, small next to their
 neighbours) and a thin far-field column 140 m below it: expected for collapsed-hex fans, not an error.
 
-## HPC run and results
+## Run and results
 
-The Concept B run used 56 MPI ranks on the 267,422-cell mesh. The coefficient file contains 56,671 samples from 0.00012 s to 80.0 s. It uses a 25 m/s reference velocity, a 9.4 m reference length and a 9.4 m² reference area.
+The revised case used 56 MPI ranks on the 267,422-cell mesh. The coefficient file contains 56,671 samples from 0.00012 s to 80.0 s. It uses a 25 m/s reference velocity, a 9.4 m reference length and a 9.4 m² reference area.
 
 ### Post-processing results
 
@@ -46,4 +46,4 @@ Frequency is the number of complete lift cycles divided by the time between the 
 
 The initial fields, turbulence model and numerical schemes match the [selected medium baseline](../../../baseCaseMedium-selected/). This case uses k–ω SST and an adjustable time step with a maximum Courant number of 2. The [run controls](system/controlDict) specify an 80 s end time and [domain decomposition](system/decomposeParDict) uses 56 subdomains.
 
-To reproduce the run with OpenFOAM v2606, submit [Allrun](Allrun) through the FlowThermoLab Slurm Launcher from a fresh copy of this folder with 56 tasks. The script generates the mesh, checks it, decomposes it and runs `pimpleFoam` in parallel.
+To reproduce the run with OpenFOAM v2606, submit [Allrun](Allrun) from a fresh copy of this folder as a 56-task Slurm job. The script generates the mesh, checks it, decomposes it and runs `pimpleFoam` in parallel.
