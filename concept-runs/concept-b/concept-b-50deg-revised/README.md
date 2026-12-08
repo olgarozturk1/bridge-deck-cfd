@@ -1,6 +1,6 @@
-# Concept B · Revised geometry
+# Concept B · 50° fairing (revised)
 
-This is the geometry selected for the study after the original Concept B run. [Compare both geometries](../#post-processing-results).
+The study used this 50° fairing after testing the [80° design](../concept-b-80deg/). [Compare both geometries](../#post-processing-results).
 
 ![Concept B](B.png)
 
@@ -16,6 +16,18 @@ band as the baseline mesh), collapsed-hex fans round the sharp corners. Every ad
 `bridge` patch, so the forces include the fairings. `checkMesh` reports *Mesh OK*. With
 `-allGeometry` it also flags a few cells at the fairing apex (the tip cells of the fan, small next to their
 neighbours) and a thin far-field column 140 m below it: expected for collapsed-hex fans, not an error.
+
+## Mesh views
+
+![Full computational domain for the 50° fairing](figures/mesh-domain.png)
+
+![Deck, girder gap and near-wake mesh for the 50° fairing](figures/mesh-deck.png)
+
+![Mesh grading downstream of the 50° fairing](figures/mesh-wake.png)
+
+![Near-wall cells at the upwind fairing tip and lower flange for the 50° fairing](figures/mesh-wall-detail.png)
+
+The views use the 267,422-cell [mesh definition](system/blockMeshDict) from the selected run.
 
 ## Run and results
 
