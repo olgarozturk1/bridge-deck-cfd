@@ -16,6 +16,20 @@ We built the **cross section in panel (b)** at tunnel scale. It is 120 mm wide a
 
 The Chen domain extends from −0.96 to +1.86 m streamwise and from −0.57 to +0.63 m vertically. The deck centreline is at x = 0. Its depth occupies 5% of the 1.20 m tunnel height. One 10 mm cell spans the third direction, with OpenFOAM `empty` front and back boundaries. The floor and ceiling use slip velocity conditions. Both Chen runs use these outer dimensions.
 
+### Domain size relative to the main bridge
+
+B is the **deck width** in each case. Distances below are measured from the centre of the section to the boundary. Use this same origin when comparing inlet and wake lengths.
+
+| Distance or ratio | Main bridge baseline (B = 30 m) | Chen tunnel (B = 0.12 m) |
+| --- | ---: | ---: |
+| Centre to upstream inlet | 150 m = 5B | 0.96 m = 8B |
+| Centre to downstream outlet | 300 m = 10B | 1.86 m = 15.5B |
+| Centre to top / to bottom | 150 m / 150 m = 5B each | 0.60 m / 0.60 m = 5B each |
+| Deck depth / domain height (blockage) | 9.4 / 300 = 3.13% | 0.060 / 1.20 = 5.00% |
+
+Both sections are vertically centred in domains 10B high. Chen’s section is deeper relative to its width, so it occupies more of the tunnel height. The longer upstream and downstream distances in Chen’s mesh do not enter the blockage calculation. Both Chen deck meshes and the empty-tunnel check share the same outer boundaries. [Selected main bridge baseline](../baseCaseMedium-selected/)
+
+
 ## 2. First run · put the deck in the flow and record its loads
 
 ![Chen Figure 4. Incoming velocity points right, drag is downstream and positive lift points up](figures/chen-fig4-force-directions.png)
@@ -88,7 +102,7 @@ There is **no universal percentage allowance for using 2D CFD**. A formal accura
 ### Recommended next check
 
 1. **Inspect the existing deck-wall resolution.** The run notes report final deck y⁺ from 0.14 to 227 (mean 36.9). Map it along the flange tips, inclined walls and base to locate the extremes. Record the wall functions and first-cell heights used there.
-2. **Run one systematically finer Chen deck mesh.** Resolve the flanges, cavity and near wake more finely while keeping geometry, inflow, wall-treatment strategy and force definitions fixed. Compare both means over equivalent settled windows and check time-step sensitivity separately. This tests whether the loads depend on resolution. A finer mesh can move either coefficient towards or away from experiment. Use three systematically related deck meshes if a grid-convergence uncertainty estimate is needed.
+2. **Run one systematically finer Chen deck mesh.** The [fine-mesh run folder](fine-mesh/) contains the prepared 1.5 s case and comparison procedure. Resolve the flanges, cavity and near wake more finely while keeping geometry, inflow, wall-treatment strategy and force definitions fixed. Compare both means over equivalent settled windows and check time-step sensitivity separately. This tests whether the loads depend on resolution. A finer mesh can move either coefficient towards or away from experiment. Use three systematically related deck meshes if a grid-convergence uncertainty estimate is needed.
 3. **Use the result to choose the next expense.** If the means still change appreciably with refinement, establish numerical convergence first. If they stabilise and lift remains low, check the inflow length scale and corner geometry. A controlled 3D spanwise sensitivity study can then test how much the 2D assumption affects lift. To reproduce the initially intended GridX74 specifically, first recover its target turbulence at the deck position in an empty tunnel, then rerun the deck with those verified inlet conditions.
 
 ## Reproduce the comparison
