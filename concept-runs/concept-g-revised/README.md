@@ -21,6 +21,10 @@ Means are time-weighted and RMS measures fluctuations about each window’s mean
 
 [Window statistics](results/window-statistics.csv) · [Individual lift cycles](results/complete-lift-cycles.csv) · [Full drag and lift history, 55,017 samples (CSV, gzip)](results/drag-lift-history.csv.gz)
 
+## Animation
+
+[Download the revised Concept G animation, 80–160 s (AVI)](animations/revised-g-80to160-animation.avi?raw=true)
+
 ## Geometry and mesh
 
 ![Concept G section dimensions, fairing coordinates and enclosed steel](figures/geometry.png)
