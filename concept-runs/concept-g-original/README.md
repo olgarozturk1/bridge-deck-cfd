@@ -15,6 +15,8 @@ The original 418,288-cell run reached 100 s. The table uses the settled **65–1
 | Mean pitching moment coefficient, CmPitch | 0.1331 |
 | Strouhal number, St | Undetermined |
 
+![Original Concept G drag and lift coefficients through 100 s, including the 65–100 s averaging window](figures/force_history.png)
+
 The lift settled to nearly constant downforce. The force history showed no identifiable periodic shedding frequency from which to calculate St. The revised medium-mesh run produced oscillating lift for the same geometry. [Revised G results](../concept-g-revised/#force-results-through-160-s)
 
 [Detailed results](RESULTS.md) · [Coefficient history sampled every 0.5 s (CSV)](results/forceCoeffs_every_0.5s.csv)
