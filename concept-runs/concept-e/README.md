@@ -27,6 +27,18 @@ checkMesh -allTopology -allGeometry > log.checkMesh
 decomposePar > log.decomposePar
 mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
 ```
+## Mesh views
+
+These side views reconstruct the 236,771-cell medium mesh from this case’s [blockMeshDict](system/blockMeshDict), including the specified cell counts and edge grading. Wind flows from left to right. The deck view marks the inclined plate where it meets the deck and the lower flange for the close-ups.
+
+![Concept E full domain and wake-view outline](figures/mesh-domain.png)
+
+![Concept E deck mesh and locations of the wall details](figures/mesh-deck.png)
+
+![Concept E downstream wake mesh](figures/mesh-wake.png)
+
+![Concept E wall layers at the inclined plate where it meets the deck and the lower flange](figures/mesh-wall-detail.png)
+
 ## Run results
 
 The case inputs and section drawing are available. Micah’s [comparison archive](../micah-comparison/) includes the geometry and cost information for E. No coefficient history, residual history or production solver log for E was located in the reviewed repository branches. If the case has been run, the files to archive are the complete `postProcessing/` directory (including all restart segments), `log.checkMesh` and `log.pimpleFoam` or the equivalent solver output. Separate drag and lift histories can then be plotted directly from the recorded coefficients.

@@ -27,6 +27,18 @@ checkMesh -allTopology -allGeometry > log.checkMesh
 decomposePar > log.decomposePar
 mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
 ```
+## Mesh views
+
+These side views reconstruct the 252,868-cell medium mesh from this case’s [blockMeshDict](system/blockMeshDict), including the specified cell counts and edge grading. Wind flows from left to right. The deck view marks the upwind fairing tip and the underside junction for the close-ups.
+
+![Concept C full domain and wake-view outline](figures/mesh-domain.png)
+
+![Concept C deck mesh and locations of the wall details](figures/mesh-deck.png)
+
+![Concept C downstream wake mesh](figures/mesh-wake.png)
+
+![Concept C wall layers at the upwind fairing tip and the underside junction](figures/mesh-wall-detail.png)
+
 ## Recorded drag and lift
 
 The [original coefficient file](results/postProcessing/forceCoeffs/0/coefficient_0.dat) contains 66,354 time steps through 100 s. The archived [OpenFOAM outputs](results/postProcessing/) also include dimensional forces, moments, solver residuals and wall y⁺. The case inputs match those in [Micah’s source case](https://github.com/olgarozturk1/bridge-deck-cfd/tree/59c90176392c0c361a0de108a5bafad3f96147c7/micah/concept-runs/concept-c).
