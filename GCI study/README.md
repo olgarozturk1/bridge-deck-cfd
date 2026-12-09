@@ -2,6 +2,19 @@
 
 We set the nominal wall-normal first-cell thickness to 2.857 mm on the coarse and fine grids, matching the existing medium grid. The three meshes have 110,572, 214,223 and 413,240 cells respectively.
 
+## Grid sizes and refinement ratios
+
+| Baseline mesh | Coarse | Medium | Fine |
+| --- | ---: | ---: | ---: |
+| Fluid cells, $N$ | 110,572 | 214,223 | 413,240 |
+| Effective grid size for GCI, $h$ (m) | 1.105 | 0.794 | 0.571 |
+| Target streamwise spacing near the deck, outside the wall layers (m) | 0.210 | 0.150 | 0.107 |
+| First-cell thickness normal to the deck (mm) | 2.857 | 2.857 | 2.857 |
+
+The mesh has one cell through the span, so we calculate $h$ in the two-dimensional cross-section. Subtracting the deck and girder area (56.725 m²) from the 450 m × 300 m domain gives a fluid area of 134,943.275 m². Dividing that area by $N$ gives the mean cell area. Its square root, $h = \sqrt{A_\mathrm{fluid}/N}$, is the side length of a square with that area. The graded mesh has smaller cells near the deck, as the local spacings above show. [Mesh geometry and spacing targets](../baseCaseMedium-selected/make_mesh.py)
+
+The refinement ratio is the coarser effective grid size divided by the finer one. Using unrounded values gives $r_{32} = h_\mathrm{coarse}/h_\mathrm{medium} = \sqrt{214223/110572} = 1.3919$ and $r_{21} = h_\mathrm{medium}/h_\mathrm{fine} = \sqrt{413240/214223} = 1.3889$. Both steps therefore use an effective refinement ratio of about **1.39**.
+
 ## Figures
 
 ![Coarse, medium and fine meshes around the bridge deck, with a close-up of the lower girder flange on each mesh](figures/bridge-deck-mesh-comparison.png)
