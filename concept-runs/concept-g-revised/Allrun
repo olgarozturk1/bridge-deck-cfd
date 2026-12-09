@@ -20,7 +20,7 @@ if [[ ! -d constant/polyMesh ]]; then
 fi
 checkMesh -allTopology -allGeometry > log.checkMesh 2>&1 || die "See log.checkMesh."
 grep -qF 'Mesh OK.' log.checkMesh || die "Mesh check failed. See log.checkMesh."
-grep -Eq '^[[:space:]]*cells:[[:space:]]+224578([[:space:]]|$)' log.checkMesh || die "Expected the 224578-cell revised G mesh."
+grep -Eq '^[[:space:]]*cells:[[:space:]]+221650([[:space:]]|$)' log.checkMesh || die "Expected the 221650-cell revised G mesh."
 grep -Eq '2 geometric .*directions[[:space:]]*\(1 0 1\)' log.checkMesh || die "Expected a 2D x-z mesh."
 foamDictionary system/decomposeParDict -entry numberOfSubdomains -set "$ranks" >/dev/null
 decomposePar > log.decomposePar 2>&1 || die "See log.decomposePar."

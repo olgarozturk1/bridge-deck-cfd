@@ -10,7 +10,7 @@ The 30 m deck and its two girders sit inside a closed outer skin. On the right, 
 
 | Mesh property | Earlier Concept G | Revised Concept G | Selected medium baseline |
 | --- | ---: | ---: | ---: |
-| Cells | 418,288 | 224,578 | 214,223 |
+| Cells | 418,288 | 221,650 | 214,223 |
 | First-layer target | 2.500 mm | 2.857 mm | 2.857 mm |
 | Layers in the 0.36 m wall band | 26 | 22 | 22 |
 
@@ -28,7 +28,7 @@ The revised grid uses the medium baseline’s streamwise and vertical spacing ta
 
 ![Mesh close-ups at the upwind fairing nose and the lower junction](figures/mesh-wall.png)
 
-These figures use the exported OpenFOAM points and faces. Independent checks found 224,578 convex hexahedra, one closed loop of 902 bridge faces, and all six specified fairing junctions and noses. First-layer cross-sectional area divided by wall-edge length is 2.857–2.859 mm. The largest internal face non-orthogonality from the exported coordinates is 48.55°. The launcher runs the separate OpenFOAM topology and geometry checks before starting the solver.
+These figures use the exported OpenFOAM points and faces. Independent checks found 221,650 convex hexahedra, one closed loop of 886 bridge faces, and all six specified fairing junctions and noses. First-layer cross-sectional area divided by wall-edge length is 2.857–2.859 mm. The largest internal face non-orthogonality from the exported coordinates is 47.89°. Across faces touching a first-layer cell, the largest adjacent cell-volume ratio is 1.23 or less. In the near wake (20 ≤ x ≤ 80 m and −2 ≤ z ≤ 12 m) the largest is 1.32 or less. The launcher runs the separate OpenFOAM topology and geometry checks before starting the solver.
 
 ## Run and monitor
 

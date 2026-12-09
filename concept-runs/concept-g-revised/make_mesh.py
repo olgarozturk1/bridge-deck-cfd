@@ -62,11 +62,25 @@ def panels():
                     lo=t
                 else:
                     hi=t
-            cuts=sorted([*np.linspace(0,np.pi/2,9), (lo+hi)/2])
-            for a,b in zip(cuts,cuts[1:]):
-                guide,_,box = surface(np.linspace(a,b,33),upper,side)
-                count=max(1,int(np.ceil(max(along(guide),along(box)))))
-                wall,ring,box = surface(np.linspace(a,b,count+1),upper,side)
+            # Two panels meet at the corner of the transition rectangle. Map
+            # both by arc length so neighboring wall faces have similar widths.
+            corner=(lo+hi)/2
+            for a,b in [(0.,corner),(corner,np.pi/2)]:
+                angles=np.linspace(a,b,1001)
+                arc,_,box=surface(angles,upper,side)
+                lengths=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(arc,axis=0),axis=1))]
+                count=max(1,int(np.ceil(max(along(arc),along(box)))))
+                # Match physical widths across the panel joins, even where the
+                # far-field spacing requests a different average panel density.
+                end_widths=(2*wide/(len(flat)-1), .065) if a==0 else (.065, .08)
+                idx=np.arange(count)
+                left=np.exp(-idx/3.0)
+                right=np.exp(-(count-1-idx)/3.0)
+                core=1-left-right
+                nominal=(lengths[-1]-end_widths[0]*left.sum()-end_widths[1]*right.sum())/core.sum()
+                widths=end_widths[0]*left+nominal*core+end_widths[1]*right
+                t=np.interp(np.r_[0,np.cumsum(widths)],lengths,angles)
+                wall,ring,box=surface(t,upper,side)
                 yield wall,ring,np.linspace(box[0],box[-1],count+1)
 
 
@@ -87,7 +101,19 @@ def blocks():
     for wall,ring,box in panels():
         yield strip(wall,ring,layers)
         # A common radial count gives conformal joins between all curved panels.
-        yield strip(ring,box,fractions(52,3.))
+        distance=np.linalg.norm(box-ring,axis=1)
+        first=BAND*(layers[-1]-layers[-2])*1.1
+        low=np.ones_like(distance)*0.8
+        high=np.ones_like(distance)*1.25
+        power=np.arange(52)[:,None]
+        for _ in range(40):
+            q=(low+high)/2
+            short=first*np.sum(q**power,axis=0)<distance
+            low=np.where(short,q,low)
+            high=np.where(short,high,q)
+        widths=((low+high)/2)**power
+        frac=np.vstack([np.zeros_like(distance),np.cumsum(widths,axis=0)/widths.sum(axis=0)])
+        yield ring+frac[:,:,None]*(box-ring)
         dim=0 if np.ptp(box[:,0])<1e-8 else 1
         intervals=(far_x if dim==0 else far_z)[int(np.sign(box[0,dim]))]
         for coords in intervals:
