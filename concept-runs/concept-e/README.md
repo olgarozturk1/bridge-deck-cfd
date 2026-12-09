@@ -27,4 +27,6 @@ checkMesh -allTopology -allGeometry > log.checkMesh
 decomposePar > log.decomposePar
 mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
 ```
-Average the force coefficients over the same window as the medium baseline (25–100 s).
+## Run results
+
+The case inputs and section drawing are available. Micah’s [comparison archive](../micah-comparison/) includes the geometry and cost information for E. No coefficient history, residual history or production solver log for E was located in the reviewed repository branches. If the case has been run, the files to archive are the complete `postProcessing/` directory (including all restart segments), `log.checkMesh` and `log.pimpleFoam` or the equivalent solver output. Separate drag and lift histories can then be plotted directly from the recorded coefficients.

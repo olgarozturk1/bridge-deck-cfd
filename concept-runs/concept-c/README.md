@@ -27,4 +27,21 @@ checkMesh -allTopology -allGeometry > log.checkMesh
 decomposePar > log.decomposePar
 mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
 ```
-Average the force coefficients over the same window as the medium baseline (25–100 s).
+## Recorded drag and lift
+
+The [original coefficient file](results/postProcessing/forceCoeffs/0/coefficient_0.dat) contains 66,354 time steps through 100 s. The archived [OpenFOAM outputs](results/postProcessing/) also include dimensional forces, moments, solver residuals and wall y⁺. The case inputs match those in [Micah’s source case](https://github.com/olgarozturk1/bridge-deck-cfd/tree/59c90176392c0c361a0de108a5bafad3f96147c7/micah/concept-runs/concept-c).
+
+![Concept C drag coefficient over the run and the 40–80 s detail](figures/drag-coefficient.png)
+
+![Concept C lift coefficient over the run and the 40–80 s detail](figures/lift-coefficient.png)
+
+The figures show every twentieth recorded sample and the final sample. The statistics use all samples, linear interpolation at the window boundaries and time weighting for the adaptive time step. RMS lift fluctuation is measured about each window’s own mean. Positive lift acts upward.
+
+| Averaging window | Mean Cd | Mean Cl | RMS lift fluctuation |
+| --- | ---: | ---: | ---: |
+| 25–65 s · baseline and revised Concept G comparison | 0.30575 | -2.03342 | 0.10121 |
+| 40–80 s · Micah’s comparison | 0.30580 | -2.03454 | 0.10125 |
+
+Micah’s unsuffixed `coefficient.dat` ends at 0.0031147134 s. The suffixed `coefficient_0.dat` spans the run through 100 s. Both sets are archived under their original filenames. The figures and table use the long series alone.
+
+[Micah’s original multi-concept figures and published table](../micah-comparison/) use the 40–80 s window for this concept. The full production solver log and a matching medium-mesh check log were missing from the source case. The archived solverInfo records can be used for residual plots.
