@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\usepackage{xcolor}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\newcommand{\assume}[1]{\textcolor{blue!50!black}{#1}}
+\newcommand{\Ucr}{U_{\mathrm{cr}}}
+\newcommand{\St}{\mathrm{St}}
+
+\title{Resonance (Vortex-Shedding Lock-in) Check for the 700\,m Road Bridge Deck\\[2pt]
+\large CIVE70074 CFD: Application --- supporting analysis}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Purpose and scope}
+The CFD results give the wind loading on each deck concept at the design wind speed of 25\,m/s. This note checks whether the unsteady (vortex-shedding) loading could resonate with the natural frequencies of the bridge. Because the coursework brief gives no structural data (mass, stiffness, boundary conditions), the natural frequencies and the structural properties below are \emph{engineering assumptions}, justified from the literature. The result is a screening-level check, not a structural design calculation. All assumptions are collected in Table~\ref{tab:assump} so they can be changed in one place.
+
+\section{Assumed structural properties}
+\subsection{Bridge type and natural frequencies}
+The brief states a 700\,m span road bridge. We assume a cable-stayed bridge with a main span of 700\,m, since this span is within the range typically built as cable-stayed, and is within the 200--800\,m range of the parametric study of Camara et al.\ (2014) on the fundamental modes of cable-stayed bridges~\cite{camara2014}.
+
+\textbf{Vertical bending.} A 2026 finite-element study of a 700\,m main-span cable-stayed bridge reports vertical bending frequencies of 0.0690, 0.2294 and 0.3017\,Hz for the first three vertical modes~\cite{cn700}. The lowest of these is most likely a floating-system mode with the girder and tower moving together; we therefore treat 0.2294\,Hz as the first symmetric vertical bending mode of the deck. This is an interpretation by us, not a statement in the source. Together with the empirical span formulas $110/L$, $105.3/L$ and $95.4\,L^{-0.933}$ (0.157, 0.150 and 0.211\,Hz, from Bachmann et al.\ and a compilation by Karimi et al., both quoted from secondary sources), the four estimates have a mean of 0.187\,Hz. We therefore adopt
+\[
+f_v = 0.19\ \text{Hz (central)},\qquad 0.15\text{--}0.23\ \text{Hz (range)} .
+\]
+The full derivation and the reference list are in the separate note \emph{Basis for the Assumed Natural Frequency of the Bridge Deck}. The range reflects the large scatter between bridges of similar span (stiffness of the towers, cable layout and support conditions). As a cross-check on the order of magnitude, ambient-vibration tests on the Jiangyin Yangtze River Bridge (a longer-span suspension bridge) identified a first lateral mode at 0.0536\,Hz and a first vertical mode at 0.11\,Hz~\cite{jiangyin}, so long-span bridges do lie in the 0.05--0.3\,Hz band.
+
+\textbf{Torsion.} No torsional frequency was found for a 700\,m bridge. We assume a torsion-to-vertical frequency ratio $f_t/f_v = 2.0$, giving
+\[
+f_t = 0.38\ \text{Hz} .
+\]
+For reference, the BLWT wind-tunnel report for the Indian River Inlet Bridge (a different bridge: a tied-arch proposal with a much shorter span) quotes ratios between 1.19 and 2.22 for its two sets of structural properties~\cite{blwt}. The ratio matters mostly for flutter, which this note does not assess.
+
+\textbf{Lateral (sway).} We assume $f_l = 0.10$\,Hz, consistent in order of magnitude with the lateral mode of the Jiangyin bridge above. The lateral mode is excited mainly by the drag-direction buffeting load rather than by vortex shedding, so it is not used further.
+
+\subsection{Mass, damping and dimensions}
+\begin{table}[h]
+\centering
+\caption{Assumptions used in this note.}
+\label{tab:assump}
+\begin{tabular}{llp{6.3cm}}
+\toprule
+Quantity & Value & Basis \\
+\midrule
+Design wind speed $U$ & 25\,m/s & Coursework brief \\
+Air density $\rho$ & 1.23\,kg/m$^3$ & Coursework brief \\
+Deck width $B$ & 30\,m & Coursework brief \\
+Deck depth $D$ & 9.4\,m & Base-case depth (1.4\,m + 8\,m, from the section drawing); the group's blockage check also uses 9.4\,m \\
+First vertical mode $f_v$ & \assume{0.19\,Hz (0.15--0.23)} & Assumed; Section~2.1 \\
+First torsion mode $f_t$ & \assume{0.38\,Hz} & Assumed, $f_t/f_v=2.0$ \\
+Mass per unit length $m$ & \assume{$5\times10^4$\,kg/m} & Assumed. For comparison, the Indian River Inlet deck is quoted at 45\,619\,lb/ft ($\approx 6.8\times10^4$\,kg/m) in the BLWT report~\cite{blwt}; the brief does not give the deck material \\
+Damping ratio $\zeta$ & \assume{0.5\,\%} & BLWT report uses a nominal 0.5\,\% of critical~\cite{blwt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+\textbf{Vortex-shedding frequency.} For a bluff deck the shedding frequency is
+\begin{equation}
+f_s = \frac{\St\,U}{D}, \label{eq:fs}
+\end{equation}
+where $\St$ is the Strouhal number based on the deck depth $D$. Lock-in (resonance) occurs when $f_s$ equals a natural frequency $f_n$, which defines the critical wind speed
+\begin{equation}
+\Ucr = \frac{f_n\,D}{\St}. \label{eq:ucr}
+\end{equation}
+Equivalently, resonance occurs when the reduced velocity $U/(f_nD)$ equals $1/\St$. The Strouhal number is measured from the CFD lift-coefficient history (peak frequency of $C_L(t)$, as in the validation run, where $\St=0.109$ for the small-scale Chen deck). Because our concept runs may differ strongly (Concept G showed no shedding at all), we do not fix a single value here but sweep $\St = 0.08$--$0.20$, a typical range for bluff and semi-streamlined deck sections. This range is our assumption; replace it by the values measured for each concept.
+
+\textbf{Scruton number.} The tendency to lock in is governed by the mass-damping parameter
+\begin{equation}
+\mathrm{Sc} = \frac{2\,m\,\delta}{\rho D^2},\qquad \delta = 2\pi\zeta. \label{eq:sc}
+\end{equation}
+
+\textbf{Resonant amplitude estimate.} If the shedding is perfectly tuned to a mode, a single-degree-of-freedom model gives the RMS response per unit length of
+\begin{equation}
+y_{\mathrm{rms}} \approx \kappa\,\frac{F'_{\mathrm{rms}}}{2\zeta\,m\,\omega_n^{2}},\qquad
+F'_{\mathrm{rms}} = \tfrac12\rho U^2 D\,C'_{L,\mathrm{rms}}, \label{eq:y}
+\end{equation}
+where $\kappa$ is a spanwise-correlation/mode-shape reduction factor. The 2D CFD has one cell in the span, so it implicitly assumes perfect spanwise correlation ($\kappa=1$) and therefore overestimates the load on a 700\,m deck. We assume $\kappa=0.3$. This is a rough order-of-magnitude figure only.
+
+\section{Results}
+\subsection{Critical wind speeds}
+\begin{table}[h]
+\centering
+\caption{Critical wind speed $\Ucr = f_nD/\St$ (m/s) for $D=9.4$\,m. Entries at or below the 25\,m/s design speed are shown in bold.}
+\label{tab:ucr}
+\begin{tabular}{lccccc}
+\toprule
+$\St$ & 0.08 & 0.10 & 0.12 & 0.15 & 0.20 \\
+\midrule
+Vertical, $f_v=0.15$\,Hz & \textbf{17.6} & \textbf{14.1} & \textbf{11.8} & \textbf{9.4} & \textbf{7.0} \\
+Vertical, $f_v=0.19$\,Hz & \textbf{22.3} & \textbf{17.9} & \textbf{14.9} & \textbf{11.9} & \textbf{8.9} \\
+Vertical, $f_v=0.23$\,Hz & 27.0 & \textbf{21.6} & \textbf{18.0} & \textbf{14.4} & \textbf{10.8} \\
+Torsion, $f_t=0.38$\,Hz & 44.6 & 35.7 & 29.8 & \textbf{23.8} & \textbf{17.9} \\
+\midrule
+Shedding frequency at 25\,m/s, $f_s$ (Hz) & 0.213 & 0.266 & 0.319 & 0.399 & 0.532 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+(For the bold entries, resonance is reached at a wind speed below the design wind speed, so the bridge passes through the lock-in speed as the wind increases. In the central case, $f_v=0.19$\,Hz, this holds for every $\St\ge0.08$.)
+
+Key observations:
+\begin{itemize}
+\item At the design speed the vertical mode is tuned when $\St = f_vD/U = 0.071$. For any $\St$ larger than this, the critical speed for the first vertical mode is below 25\,m/s. For typical bluff-deck values ($\St\approx0.10$--$0.20$) it lies between about 9 and 18\,m/s for the central frequency, which are plausible service winds. So vertical lock-in cannot be ruled out by frequency separation alone.
+\item The torsional mode is tuned at 25\,m/s only for $\St=0.143$; for $\St\le0.12$ the critical speed is 29.8\,m/s or higher, so torsional lock-in is less likely within the design wind speed.
+\item The reduced velocity at the design speed is $U/(f_vD) = 14.0$. A section is only safe from resonance at $U$ if $1/\St$ is well away from this value; for $\St = 0.071$ the two coincide, so concepts with $\St$ close to 0.071 are the most critical at the design speed.
+\end{itemize}
+
+\subsection{Scruton number and resonant amplitude}
+With the assumed $m$ and $\zeta$, Eq.~\eqref{eq:sc} gives $\mathrm{Sc}\approx 29$. A high value means the deck is heavy and damped relative to the air it displaces, so lock-in amplitudes are strongly limited; the assumed mass dominates this result, so Sc should be recomputed once a mass is known.
+
+Using the RMS lift fluctuations measured in the 25--65\,s window of Concept B~\cite{repo} and $f_v=0.19$\,Hz, Eq.~\eqref{eq:y} gives the order-of-magnitude amplitudes in Table~\ref{tab:amp}. These assume lock-in at the vertical mode at 25\,m/s and are \emph{upper-bound-style} estimates, because the true lock-in speed is not 25\,m/s for all $\St$.
+
+\begin{table}[h]
+\centering
+\caption{Resonant vertical response estimate ($\kappa=0.3$, $\zeta=0.5\%$, $m=5\times10^4$\,kg/m).}
+\label{tab:amp}
+\begin{tabular}{lccc}
+\toprule
+Case & $C'_{L,\mathrm{rms}}$ & $F'_{\mathrm{rms}}$ (N/m) & $y_{\mathrm{rms}}$ (m) \\
+\midrule
+Concept B, 80$^\circ$ fairing & 0.241 & 872 & 0.37 \\
+Concept B, 50$^\circ$ fairing (revised) & 0.100 & 362 & 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratio of the two amplitudes simply follows the ratio of the lift fluctuations ($\approx 2.4$): lowering the unsteady lift is the most direct way to reduce resonant response, in addition to reducing the mean drag. Concept G, which showed a steady, attached wake with no shedding, has no periodic forcing in this 2D model, so it passes this check by construction, but this should be confirmed with a 3D or aeroelastic study before it is trusted.
+
+\section{Interpretation and recommendations}
+\begin{enumerate}
+\item Report the natural frequencies as an assumed range (0.15--0.23\,Hz vertical, central 0.19\,Hz; 0.38\,Hz torsion) with the sources and the stated limitation that no structural data were provided.
+\item For each concept, take the Strouhal number from the peak of the $C_L$ spectrum and compute $\Ucr = f_nD/\St$ for the vertical and torsional modes. A concept is favoured if its $\Ucr$ is far outside the service wind range, or if it has no shedding.
+\item Treat the amplitude estimates as indicative only. A credible assessment needs a 3D model or a section-model wind-tunnel test with the actual deck mass, damping and the measured aerodynamic admittance.
+\item State clearly that flutter, buffeting and galloping were not assessed.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+\item All structural properties are assumed; the main uncertainties are $f_v$ ($\pm$ factor of 1.5), $m$ and $\zeta$.
+\item $\St$ is swept, not taken from the concept runs, because the shedding frequency of each concept was not available at the time of writing.
+\item 2D URANS (kOmegaSST) can mis-predict shedding frequency and amplitude, and the one-cell-span model imposes perfect correlation.
+\item The 700\,m cable-stayed frequency data come from a single finite-element study and the mode interpretation is ours.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{camara2014} A.~Camara, M.~A.~Astiz, A.~J.~Ye (2014). Fundamental mode estimation for modern cable-stayed bridges considering the tower flexibility. \emph{Journal of Bridge Engineering}, 19(6), 04014015. doi:10.1061/(ASCE)BE.1943-5592.0000585. (Only the abstract was read; the formulas were not used.)
+\bibitem{cn700} X.~Wu, H.~Guan, Z.~Xu, W.~Li et al.\ (2026). Numerical analysis of forced excitation and determination of boundary parameters for long-span bridges (in Chinese). \emph{Structural Engineers}, 42(2), 102--109. doi:10.15935/j.cnki.jggcs.202602.0011.
+\bibitem{jiangyin} Bayesian operational modal analysis of Jiangyin Yangtze River Bridge, University of Exeter repository. \url{https://ore.exeter.ac.uk/repository/handle/10871/32108}
+\bibitem{blwt} J.~P.~C.~King, J.~Galsworthy, P.~J.~Vickery, M.~Mikitiuk, L.~Kong (2005). \emph{A Study of Wind Effects for Indian River Inlet Bridge, Delaware, USA}, BLWT-SS31-2004. (Tied-arch proposal, used only for the torsion-to-vertical ratio, mass-per-length and damping reference values.)
+\bibitem{repo} Group results, Concept B 25--65\,s window (mean $C_d$, $C_l$ and RMS $C_L$), team repository.
+\end{thebibliography}
+
+\end{document}
