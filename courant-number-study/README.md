@@ -17,6 +17,14 @@ Olgar’s Co 1 run continued to 120 s and Micah’s Co 2 run to 100 s. Both used
 
 Mean lift showed the largest relative change among the aerodynamic quantities, about 0.13%. Co 2 therefore gave comparable loads and shedding frequency with roughly half as many steps. The runs used different processor counts (four for Co 1 and two for Co 2), so the step counts are the basis for the efficiency comparison. This supports Co 2 for the tested baseline. The comparison did not measure time-step sensitivity for the modified decks.
 
+## Drag and lift histories, 25–100 s
+
+Each plot overlays the two adaptive runs at the same physical times. The solid blue curve is Co 1 and the dashed orange curve is Co 2. For display, the coefficient records were linearly interpolated at 0.01 s intervals without smoothing or phase alignment.
+
+![Drag coefficient against simulation time for Co 1 and Co 2](drag-co1-co2.png)
+
+![Lift coefficient against simulation time for Co 1 and Co 2](lift-co1-co2.png)
+
 ## Run evidence
 
 | Run | Full coefficient history | Adaptive settings | Original case or archive |
