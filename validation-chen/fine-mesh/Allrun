@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# FTL SlurmLauncher calls this file once on the allocated node.
+set -euo pipefail
+cd "$(dirname "$0")"
+exec 9>.run.lock
+flock -n 9 || { echo "Another job is using this case." >&2; exit 1; }
+die() { echo "$*" >&2; exit 1; }
+
+mode=${1:-run}
+case "$mode" in run|mesh) ;; *) die "Usage: ./Allrun [mesh]";; esac
+if [[ $mode == run ]]; then
+    : "${SLURM_JOB_ID:?Submit Allrun through the HPC launcher}"
+    ranks=${SLURM_NTASKS:-0}
+    [[ "$ranks" =~ ^[1-9][0-9]*$ ]] && (( ranks >= 2 )) || die "Select at least two Slurm tasks."
+    [[ ! -e processor0 && -z "$(compgen -G 'processors[0-9]*' || true)" && ! -e postProcessing/deckCoeffs && ! -e log.pimpleFoam ]] ||
+        die "An earlier run exists. Use its checkpoints or extract a fresh case."
+fi
+for cmd in refineMesh checkMesh foamDictionary; do
+    command -v "$cmd" >/dev/null || die "Load the OpenCFD OpenFOAM environment ($cmd missing)."
+done
+if [[ $mode == run ]]; then
+    for cmd in decomposePar mpirun pimpleFoam python3; do command -v "$cmd" >/dev/null || die "$cmd missing"; done
+fi
+
+check_fine() {
+    checkMesh -case "$1" -time 0 > log.checkMesh 2>&1 || die "See log.checkMesh."
+    grep -qF 'Mesh OK.' log.checkMesh || die "Mesh quality check failed. See log.checkMesh."
+    grep -Eq '^[[:space:]]*cells:[[:space:]]+1077528([[:space:]]|$)' log.checkMesh ||
+        die "Expected 1,077,528 cells. See log.checkMesh."
+    grep -Eq '2 geometric .*directions[[:space:]]*\(1 1 0\)' log.checkMesh ||
+        die "Expected a two-dimensional x-y mesh. See log.checkMesh."
+}
+if [[ ! -d constant/polyMesh ]]; then
+    seed=original-mesh
+    [[ -d "$seed" ]] || seed=../bridge-deck/constant/polyMesh
+    [[ -f "$seed/boundary" ]] || die "Use the standalone archive or the full repository checkout."
+    # Work on a copy. Publish the fine mesh only after checkMesh succeeds.
+    work=$(mktemp -d .mesh-build.XXXXXX)
+    trap 'rm -rf -- "$work"' EXIT
+    mkdir -p "$work/constant/polyMesh"
+    cp -r 0 system "$work/"
+    cp constant/*Properties "$work/constant/"
+    cp "$seed/boundary" "$work/constant/polyMesh/"
+    for f in points faces owner neighbour; do
+        if [[ -f "$seed/$f" ]]; then cp "$seed/$f" "$work/constant/polyMesh/$f"
+        else gzip -dc "$seed/$f.gz" > "$work/constant/polyMesh/$f"; fi
+    done
+    # Retain small near-wall dimensions when an OpenFOAM build writes ASCII.
+    foamDictionary "$work/system/controlDict" -entry writePrecision -add 12 >/dev/null
+    refineMesh -case "$work" -all -overwrite > log.refineMesh 2>&1 || die "See log.refineMesh."
+    check_fine "$work"
+    mv "$work/constant/polyMesh" constant/polyMesh
+else
+    check_fine .
+fi
+echo "Fine mesh verified: 1,077,528 cells."
+[[ $mode == run ]] || exit 0
+foamDictionary system/decomposeParDict -entry numberOfSubdomains -set "$ranks" >/dev/null
+decomposePar > log.decomposePar 2>&1 || die "See log.decomposePar."
+mpirun -np "$ranks" pimpleFoam -parallel > log.pimpleFoam 2>&1 || die "See log.pimpleFoam."
+python3 compare-windows.py > log.window-means || die "Check the coefficient history before comparing."
+cat log.window-means

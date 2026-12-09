@@ -1,0 +1,1 @@
+mesh study, constant first cell 2.857 mm (= ms_medium), R = 1.96, 56 MPI ranks, to 80 s

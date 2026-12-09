@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+: "${SLURM_JOB_ID:?Submit this script through the FTL Launcher}"
+if [ "${SLURM_NTASKS:-56}" != 56 ]; then
+    echo 'This case requires 56 MPI ranks.' >&2
+    exit 1
+fi
+if [ -d processor0 ] || [ -f log.blockMesh ]; then
+    echo 'This case already contains a previous run. Use a fresh extraction.' >&2
+    exit 1
+fi
+blockMesh > log.blockMesh 2>&1
+checkMesh -allTopology -allGeometry > log.checkMesh 2>&1
+grep -F 'Mesh OK.' log.checkMesh
+decomposePar > log.decomposePar 2>&1
+mpirun -np 56 pimpleFoam -parallel > log.pimpleFoam 2>&1
+tail -8 log.pimpleFoam

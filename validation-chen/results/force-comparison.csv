@@ -1,0 +1,5 @@
+coefficient,start_s,end_s,cfd_time_weighted_mean,experiment_digitised,difference_percent
+Cd,0.5,1.0,1.52501676,1.3482,13.12
+Cl,0.5,1.0,1.02728127,1.4357,-28.45
+Cd,0.75,1.0,1.52532708,1.3482,13.14
+Cl,0.75,1.0,1.02802631,1.4357,-28.40

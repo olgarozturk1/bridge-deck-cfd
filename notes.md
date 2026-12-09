@@ -2,7 +2,7 @@
 
 ### 26 Nov - Zach - First Mesh and domain #11
 
-First Mesh is proposed. See baseCaseCoarse/MESH.md for the dimensions, boundry names and names
+First Mesh is proposed. See [the original mesh notes](archive/baseCaseCoarse-original/MESH.md) for the dimensions, boundry names and names
 
 
 ### 27 Nov - Olgar and Adrien - review on First Mesh and domain #11
@@ -15,7 +15,7 @@ Domain size justification:
 - Domain size is adpoted using the papers recommendations for the similar geometries
 https://www.tandfonline.com/doi/pdf/10.1080/19942060.2020.1844805?utm_source=chatgpt.com. 
 
-Can be found under baseCaseCoarse/figures/Proposed_new_domain_jpeg 
+Can be found in [the proposed domain figure](archive/baseCaseCoarse-original/figures/Proposed_new_domain.jpeg) 
 
 - Blockage check is done and found that =  Height of the deck / z domain x 100 = 9.4 / 300 x 100 = 3.13%. 
 This blockage ratio is below the 5% maximum specified for bridge virtual wind-tunnel 
@@ -33,7 +33,7 @@ The molecular kinematic viscosity of air is $\nu = 1.46 \times 10^{-5}$ m²/s.
 
 - **Inlet.** The specified mean wind speed is $U = 25$ m/s. We use $I = 5\%$ as a baseline: 
 the Indian River Inlet Bridge deck-section wind-tunnel test measured approximately 5% longitudinal and 4% vertical turbulence intensity. 
-We assume isotropy to estimate $k = 1.5(UI)^2 = 2.34375$ m²/s². [Case inlet](baseCaseCoarse/MESH.md#handoff-for-field-setup) · 
+We assume isotropy to estimate $k = 1.5(UI)^2 = 2.34375$ m²/s². [Case inlet](archive/baseCaseCoarse-original/MESH.md#handoff-for-field-setup) · 
 [Wind-tunnel report, p. xiv (PDF p. 14)](https://deldot.gov/information/projects/indian_river_bridge/pdf/rfp/new_docs/Reference_Documents/Wind_Effects/final_report_wind_effects.pdf#page=14)
 
 - **Length scale.** The baseline assumes an inlet mixing length $L = 1.0$ m.
@@ -41,11 +41,11 @@ We assume isotropy to estimate $k = 1.5(UI)^2 = 2.34375$ m²/s². [Case inlet](b
  The value of $L$ remains a modelling assumption pending site or wind-tunnel data. [OpenFOAM inlet formula](https://api.openfoam.com/2306/classFoam_1_1turbulentMixingLengthFrequencyInletFvPatchScalarField.html)
 
 - **Eddy viscosity and walls.** The initial field uses `nut = 0` m²/s; SST updates it during the run.
-The deck uses `kqRWallFunction` for $k$, `omegaWallFunction` for $\omega$ and `nutkWallFunction` for eddy viscosity. [Field files](baseCaseCoarse/0)
+The deck uses `kqRWallFunction` for $k$, `omegaWallFunction` for $\omega$ and `nutkWallFunction` for eddy viscosity. [Field files](archive/baseCaseCoarse-original/0)
 
  OpenFOAM turbulenceProperties and URANS
 
-For OpenFOAM v2606, save the [model dictionary](baseCaseCoarse/constant/Turbulence%20properties) 
+For OpenFOAM v2606, save the [model dictionary](archive/baseCaseCoarse-original/constant/turbulenceProperties) 
 as `constant/turbulenceProperties` (lowercase initial, no space). `simulationType RAS;` selects Reynolds-averaged modelling, 
 and `RASModel kOmegaSST;` selects the shear stress transport closure for `k` and `omega`. Keep `RAS` for URANS: `pimpleFoam` 
 with a transient time scheme advances the mean flow in physical time. `turbulence on;` enables the model, 
@@ -86,7 +86,7 @@ At 6 s, we will inspect $C_L(t)$ and extend the run until the lift oscillations 
 
 ### 1 Dec - Changed write intervals (how we save the sim both for the plots and general)
 
-So we have add under baseCaseCoarse/system/controlDict two main interval writers:
+So we have add under [the original coarse controlDict](archive/baseCaseCoarse-original/system/controlDict) two main interval writers:
 
 #1 The outer writeInterval = 0.1 to save the full flow fields every 0.1s. That gives 60 Snapshot for paraview and down from 600 from the old one we choose 0.01
 #2 The writeInterval 0.01 inside the both functions are write a row of force and coefficent values about every 0.01s. That gives about 600 readings for each history.
@@ -99,9 +99,9 @@ Following feedback that the 29 Nov inlet turbulence intensity was too low, we in
 
 | Field | 29 Nov value | Revised value | Where it applies |
 | --- | ---: | ---: | --- |
-| [k](baseCaseCoarse/0/k) | 2.34375 m²/s² | 9.375 m²/s² | Initial field and inlet |
-| [omega](baseCaseCoarse/0/omega) | 2.7951 s⁻¹ | 5.5902 s⁻¹ | Initial field and inlet |
-| [nut](baseCaseCoarse/0/nut) | 0 m²/s | 1.6770 m²/s | Initial internal field |
+| [k](archive/baseCaseCoarse-original/0/k) | 2.34375 m²/s² | 9.375 m²/s² | Initial field and inlet |
+| [omega](archive/baseCaseCoarse-original/0/omega) | 2.7951 s⁻¹ | 5.5902 s⁻¹ | Initial field and inlet |
+| [nut](archive/baseCaseCoarse-original/0/nut) | 0 m²/s | 1.6770 m²/s | Initial internal field |
 
 Assuming isotropic inlet turbulence, we used `k = 1.5 (U I)²` with `I = 0.10`. With mixing length `L = 1 m` and `Cμ = 0.09`, `ω = √k / (Cμ^(1/4) L)`. We initialized the internal eddy viscosity using `νt = k/ω = 9.375/5.5902 ≈ 1.6770 m²/s`. During the run, the SST model updates the eddy viscosity and the bridge patch uses `nutkWallFunction`.
 
@@ -160,7 +160,7 @@ The higher limit reproduced both the strength and frequency of lift oscillations
 
 #### Agreed baseline settings for deck comparisons
 
-The runnable [baseCaseCoarse](baseCaseCoarse/) uses Micah’s `i10_L03` settings on the 110,572-cell coarse mesh. It starts at 0 s, runs to 100 s and uses four Scotch subdomains for parallel runs. Use a fresh case directory for a new run. The [earlier 62 s setup](https://github.com/olgarozturk1/bridge-deck-cfd/tree/85645ff26fbc12b0ebf59ace08c5a940620a2df5/baseCase) is available in the repository history. Olgar’s published 120 s run used the same coarse mesh, initial and boundary fields, turbulence model, `fvSchemes` and `fvSolution` as `i10_L03`. The three changed inputs were `maxCo` (2 → 1), `endTime` (100 → 120 s) and the number of Scotch subdomains (2 → 4). [Micah’s reference dictionaries](https://github.com/olgarozturk1/bridge-deck-cfd/tree/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/sensitivity/i10_L03) · [Olgar’s archived settings](https://github.com/olgarozturk1/bridge-deck-cfd/tree/53ebfe77d5cacbb7efffacad6d08faf11729ac2d/baseCase_results_/coarse-Co1-0-to-120s/settings)
+The runnable [original coarse case](archive/baseCaseCoarse-original/) uses Micah’s `i10_L03` settings on the 110,572-cell coarse mesh. It starts at 0 s, runs to 100 s and uses four Scotch subdomains for parallel runs. Use a fresh case directory for a new run. The [earlier 62 s setup](https://github.com/olgarozturk1/bridge-deck-cfd/tree/85645ff26fbc12b0ebf59ace08c5a940620a2df5/baseCase) is available in the repository history. Olgar’s published 120 s run used the same coarse mesh, initial and boundary fields, turbulence model, `fvSchemes` and `fvSolution` as `i10_L03`. The three changed inputs were `maxCo` (2 → 1), `endTime` (100 → 120 s) and the number of Scotch subdomains (2 → 4). [Micah’s reference dictionaries](https://github.com/olgarozturk1/bridge-deck-cfd/tree/90730c47f68282609f7ce0d2e4f41d9200a433b5/micah/sensitivity/i10_L03) · [Olgar’s archived settings](https://github.com/olgarozturk1/bridge-deck-cfd/tree/53ebfe77d5cacbb7efffacad6d08faf11729ac2d/baseCase_results_/coarse-Co1-0-to-120s/settings)
 
 | Setting | Agreed value and change from the 62 s run |
 | --- | --- |

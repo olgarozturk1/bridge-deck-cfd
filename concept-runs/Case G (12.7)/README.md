@@ -18,6 +18,18 @@ The 450 × 300 × 1 m domain has one cell in the spanwise direction. A body-fitt
 
 The initial fields, turbulence model, reference quantities, time integration and four-way Scotch decomposition follow the [selected medium baseline](https://github.com/olgarozturk1/bridge-deck-cfd/tree/89916b9/baseCaseMedium-selected). The transient solver uses adjustable time steps with maxCo = 2, initial time step 0.0001 s, maximum time step 0.005 s and end time 100 s. The inlet ramps to 25 m/s. Forces, force coefficients, vorticity and yPlus are configured in system/controlDict.
 
+## Mesh views
+
+![Full computational domain for Concept G](figures/mesh-domain.png)
+
+![Deck, girder gap and near-wake mesh for Concept G](figures/mesh-deck.png)
+
+![Mesh grading downstream of the Concept G fairing](figures/mesh-wake.png)
+
+![Near-wall cells at the upwind fairing nose and lower flange junction for Concept G](figures/mesh-wall-detail.png)
+
+The views use the 418,288-cell [mesh definition](system/blockMeshDict) from this run.
+
 ## Run
 
 From the concept-g folder in an OpenFOAM v2606 shell, use a case path without spaces. The supplied dictionary is ready for blockMesh. Run python3 make_mesh.py after editing the geometry or mesh spacing.
@@ -32,3 +44,14 @@ mpirun -np 4 pimpleFoam -parallel > log.pimpleFoam 2>&1
 ## Verification
 
 OpenFOAM v2606 generated 418,288 hexahedral cells in one fluid region. The full topology and geometry check returned Mesh OK, with maximum non-orthogonality 48.60° and maximum skewness 1.052. A serial startup run in a separate copy reached 0.000437 s and wrote forces and force coefficients. The 100 s production run and mesh-sensitivity comparison are pending.
+
+
+## Flow animations
+
+ParaView animations of the 0–100 s run, frames every 5 s, viewed along the span with the wake region in frame.
+
+Velocity magnitude: [concept-g-velocity.mp4](animations/concept-g-velocity.mp4)
+
+Pressure: [concept-g-pressure.mp4](animations/concept-g-pressure.mp4)
+
+The wake stays attached and steady; no vortex shedding develops.

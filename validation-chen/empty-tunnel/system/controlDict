@@ -1,0 +1,57 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    location        "system";
+    object          controlDict;
+}
+
+application     pimpleFoam;
+
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         1;
+
+deltaT          1e-06;
+
+adjustTimeStep  yes;
+
+maxCo           0.8;
+
+maxDeltaT       2e-05;
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.1;
+
+writeFormat     binary;
+
+timePrecision   10;
+
+runTimeModifiable true;
+
+functions
+{
+    inflowProbes
+    {
+        type probes;
+        libs (sampling);
+        writeControl adjustableRunTime;
+        writeInterval 0.005;
+        fields (U k omega);
+        probeLocations ((-0.30 0.025 0.005) (0 0.025 0.005));
+    }
+}

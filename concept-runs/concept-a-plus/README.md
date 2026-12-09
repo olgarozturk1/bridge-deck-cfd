@@ -15,16 +15,47 @@ band as the baseline mesh), collapsed-hex fans round the sharp corners. Every ad
 `-allGeometry` it also flags a few cells at the fairing apex (the tip cells of the fan, small next to their
 neighbours) and a thin far-field column 140 m below it: expected for collapsed-hex fans, not an error.
 
-**Settings.** `0/`, `constant/` and `system/` (apart from `blockMeshDict`) are copied unchanged from
-[baseCaseMedium-selected](../../baseCaseMedium-selected/): k–ω SST, I = 10 %, L = 0.3 m, decayControl,
-linearUpwind for U, k and ω, maxCo 2, 2 s inlet ramp, endTime 80 s, Aref = lRef = 9.4 m.
-`decomposeParDict` is set to 4 subdomains.
+## Mesh views
 
-**Run** (OpenFOAM v2606, from this folder):
-```
-blockMesh > log.blockMesh
-checkMesh -allTopology -allGeometry > log.checkMesh
-decomposePar > log.decomposePar
-mpirun -np 4 --bind-to none pimpleFoam -parallel > log.pimpleFoam 2>&1
-```
-Average the force coefficients over the same window as the medium baseline (25–100 s).
+The four views use the vertex coordinates, cell counts and edge grading in the [A+ mesh definition](system/blockMeshDict). The completed run reported 234,555 cells and passed the standard `checkMesh` check.
+
+![Full computational domain for Concept A+](figures/mesh-domain.png)
+
+![Deck cross-section showing the noses, convex skirt and near wake](figures/mesh-deck.png)
+
+![Mesh grading downstream of the A+ deck](figures/mesh-wake.png)
+
+![Near-wall cell spacing at the upstream nose tip and lower flange](figures/mesh-wall-detail.png)
+
+## Run and results
+
+The 56-rank run produced 180,898 coefficient samples from 0.00012 to 80.0 s. The reference velocity was 25 m/s, the reference length was 9.4 m and the reference area was 9.4 m² for the 1 m span.
+
+### Post-processing results
+
+The reporting window starts at 25 s to exclude startup. The final 25 s provide a check on the effect of the averaging window.
+
+| Quantity | 25–80 s | 55–80 s |
+|---|---:|---:|
+| Mean drag coefficient, Cd | 0.48350 | 0.48366 |
+| Mean lift coefficient, Cl | −0.32161 | −0.32062 |
+| Mean pitching moment coefficient, CmPitch | 1.10609 | 1.10452 |
+| RMS lift fluctuation about the window mean | 0.17608 | 0.17556 |
+| Lift oscillation frequency (Hz) | 0.64784 | 0.64809 |
+| Strouhal number (based on deck depth) | 0.24359 | 0.24368 |
+
+The mean drag changes by 0.00017 and mean lift by 0.00099 between windows. The negative mean lift indicates downforce (+z is upward).
+
+Over the same 25–80 s, the [selected medium baseline](../../baseCaseMedium-selected/) gave mean Cd = 1.29025 and mean Cl = 1.71783. A+ reduced mean drag by 62.5% and reversed the direction of mean lift. [Baseline coefficient history](https://github.com/olgarozturk1/bridge-deck-cfd/blob/a772406c65e1638e147395754c23b6e6046bb0ce/micah/meshstudy/ms_medium/postProcessing/forceCoeffs/0/coefficient.dat)
+
+Means and RMS use trapezoidal time integration with interpolated window endpoints. Lift peaks were located on a 0.002 s grid with minimum prominence 0.1, minimum separation 0.8 s and quadratic refinement. Frequency is the number of complete peak-to-peak cycles divided by their total duration. The windows contain 34 and 15 complete cycles, respectively. Strouhal number uses deck depth and reference velocity.
+
+![A+ drag and lift throughout the 80 s run, with reporting-window means](figures/force-history.png)
+
+[Download the full coefficient history (gzip)](results/coefficient.dat.gz). The file retains all 13 columns at their original time steps.
+
+## Case setup
+
+The initial fields and numerical schemes follow the selected medium baseline. The [run controls](system/controlDict) specify an 80 s transient with a 2 s inlet ramp, k–ω SST, maximum Courant number 2 and field output every 5 s.
+
+The [four-rank decomposition](system/decomposeParDict) is supplied for local use. To reproduce the reported 56-rank run, use the [56-rank decomposition](../concept-b/concept-b-50deg-revised/system/decomposeParDict) as `system/decomposeParDict` and the [56-rank Allrun script](../concept-b/concept-b-50deg-revised/Allrun) in a fresh copy of this A+ case. Submit with 56 MPI tasks.
