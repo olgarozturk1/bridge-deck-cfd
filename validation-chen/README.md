@@ -34,6 +34,10 @@ Chen divides each force by ½ρU² times the **deck depth × tested span**. We u
 
 Chen measured the approaching wind **before installing the model**. A probe beside an installed deck would also feel the deck’s influence. We therefore ran a separate empty tunnel with the same outer dimensions and inlet fields, using a uniform 564 × 41 × 1 mesh. We sampled the undisturbed air at the position already occupied by the deck in the first run. This second run supplied the inflow comparison. All reported deck forces still come from the first run.
 
+![Empty-tunnel computational mesh with the inlet, outlet, upstream probe and deck-position probe labelled](figures/chen-empty-tunnel-probes.png)
+
+*Wind enters from the left. The orange point marks where the centre of the deck section would sit. With the deck removed, this probe samples the incoming air before it encounters the structure. The two labels show the mean energy-equivalent turbulence intensity at each location.* [Mesh definition](empty-tunnel/system/blockMeshDict) · [Probe coordinates](empty-tunnel/system/controlDict)
+
 The original inlet settings came from **GridX74**, for which Chen reports a longitudinal turbulence intensity of 10.5% and an integral length of 36.9 mm. We used its three measured component intensities to set inlet turbulent kinetic energy, k = 2.992 m²/s², and used the integral length as the SST length-scale estimate to set inlet ω = 85.58 s⁻¹. The CFD prescribes these quantities at the inlet. Chen generated turbulence with physical slats upstream.
 
 | Location | x (m) | Mean speed (m/s) | k (m²/s²) | ω (s⁻¹) | Energy-equivalent intensity |
