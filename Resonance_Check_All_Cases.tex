@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,amsmath,array,hyperref,xcolor}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\St}{\mathrm{St}}
+\title{Resonance check for all bridge-deck cases\\\large CIVE70074 CFD: Application}
+\date{}
+\begin{document}
+\maketitle
+\section{Conclusion}
+\textbf{With the assumed structural properties, no case resonates with the first vertical mode at the 25\,m/s design wind speed, and the estimated vortex-induced amplitude at lock-in stays inside a displacement limit of $0.04/f_v$ for every case we could assess. The base case (97\% of the limit) and Concept A (78\%) are marginal; every concept with a fairing or skirt of the B, C, A+ and A++ families has a wide margin (4--28\%), and Concept G and C+ have essentially no periodic shedding.} Three reservations apply:
+\begin{itemize}
+\item The base case and Concept A shed at 0.42--0.43\,Hz, within 10--13\% of the assumed torsional frequency (0.38\,Hz); their torsional critical speeds are 22--23\,m/s, close to the design speed. This rests on the weakest assumption in the study (the torsion-to-vertical ratio of 2.0) and is flagged, not quantified.
+\item The base-case damping margin is nil: the limit is reached at $\zeta=0.49\%$, almost exactly the assumed 0.5\%.
+\item Concept E has no results yet (its case is prepared, not run).
+\end{itemize}
+Shedding frequencies of all assessed cases are 1.8 to 6.1 times the vertical frequency, so the risk is lock-in at \emph{lower} wind speeds (4--14\,m/s), not resonance at 25\,m/s.
+
+\section{Inputs}
+\textbf{Structure (assumed, see the separate frequency note).} Cable-stayed bridge, $L=700$\,m, $f_v=0.19$\,Hz (range 0.15--0.23\,Hz), $f_t=0.38$\,Hz. Mass $m=5\times10^4$\,kg/m and damping ratio $\zeta=0.5\%$ are engineering assumptions. Deck depth $D=9.4$\,m, $\rho=1.23$\,kg/m$^3$, $U=25$\,m/s.
+
+\textbf{Aerodynamics (project repository).} The Strouhal number $\St=f_sD/U$ and the lift fluctuation $C'_{L,\mathrm{rms}}$ of each case are taken from the concept results table in the \texttt{micah} branch (medium-mesh runs, averaged over 40--80\,s; 40--67\,s for B 80$^\circ$). We cross-checked them by taking the spectral peak of the lift history of Concepts A, A+, B 50$^\circ$ and B 80$^\circ$ (our values 0.428, 0.648, 0.790 and 0.570\,Hz agree with the table to within 0.02\,Hz in $f_s$) and the published spectrum of A++ (0.545\,Hz). A+ is not in the table; its values come from its own README and coefficient file. The base case is the selected medium-mesh baseline ($\St=0.157$); the earlier coarse-mesh 62\,s base run gave 0.136, which would understate the lift fluctuation (0.24 against 0.46).
+
+\begin{table}[h]
+\centering\small
+\caption{Shedding frequency, Strouhal number and lift fluctuation used.}
+\begin{tabular}{lccc}
+\toprule
+Case & $f_s$ (Hz) & $\St$ & $C'_{L,\mathrm{rms}}$ \\
+\midrule
+Base (medium mesh) & 0.418 & 0.157 & 0.460 \\
+A & 0.428 & 0.161 & 0.390 \\
+A+ & 0.648 & 0.244 & 0.176 \\
+A++ & 0.543 & 0.204 & 0.133 \\
+B 80$^\circ$ & 0.564 & 0.212 & 0.241 \\
+B 50$^\circ$ & 0.790 & 0.297 & 0.100 \\
+C & 0.920 & 0.346 & 0.101 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Concept G has a steady wake: the lift fluctuation is 0.0003, so there is no periodic forcing. Concept C+ has a very small, irregular lift fluctuation ($C'_{L,\mathrm{rms}}\approx0.025$) with no stable peak, so it has no single shedding frequency; bounding $\St$ between 0.15 and 0.25 gives a peak amplitude of 0.004--0.012\,m (2--6\% of the limit). Concept E is not assessed.
+
+\section{Frequency check at the design speed}
+Resonance needs the shedding frequency to match a structural frequency. Table~\ref{tab:sep} gives $f_s/f_n$ at 25\,m/s; values within 20\% of 1 are in bold.
+
+\begin{table}[h]
+\centering\small
+\caption{Ratio of shedding frequency to structural frequency at 25\,m/s.}\label{tab:sep}
+\begin{tabular}{lcccc}
+\toprule
+Case & $f_s/f_v$ (0.15) & $f_s/f_v$ (0.19) & $f_s/f_v$ (0.23) & $f_s/f_t$ (0.38) \\
+\midrule
+Base (medium mesh) & 2.78 & 2.20 & 1.82 & \textbf{1.10} \\
+A & 2.85 & 2.25 & 1.86 & \textbf{1.13} \\
+A+ & 4.32 & 3.41 & 2.82 & 1.70 \\
+A++ & 3.62 & 2.86 & 2.36 & 1.43 \\
+B 80$^\circ$ & 3.76 & 2.97 & 2.45 & 1.48 \\
+B 50$^\circ$ & 5.27 & 4.16 & 3.43 & 2.08 \\
+C & 6.13 & 4.84 & 4.00 & 2.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No case is close to the first vertical mode over the whole assumed range. The base case and A are closest to the torsional mode (ratio 1.10--1.13). Mass moment of inertia and the moment-coefficient fluctuation needed for a torsional amplitude were not available. Higher vertical modes (a 700\,m bridge has many below 0.5\,Hz) could also coincide with $f_s$; this needs a modal analysis of the real structure.
+
+\section{Lock-in at lower wind speeds}
+Resonance with a mode of frequency $f_n$ occurs when $U_\mathrm{cr}=f_nD/\St$. All cases reach this speed below 25\,m/s for the vertical mode.
+
+\begin{table}[h]
+\centering\small
+\caption{Critical wind speed (m/s) for the first vertical mode and the torsional mode.}
+\begin{tabular}{lcccc}
+\toprule
+Case & $f_v=0.15$ & $f_v=0.19$ & $f_v=0.23$ & $f_t=0.38$ \\
+\midrule
+Base (medium mesh) & 9.0 & 11.4 & 13.8 & 22.8 \\
+A & 8.8 & 11.1 & 13.4 & 22.2 \\
+A+ & 5.8 & 7.3 & 8.9 & 14.7 \\
+A++ & 6.9 & 8.8 & 10.6 & 17.5 \\
+B 80$^\circ$ & 6.7 & 8.4 & 10.2 & 16.8 \\
+B 50$^\circ$ & 4.7 & 6.0 & 7.3 & 12.0 \\
+C & 4.1 & 5.2 & 6.2 & 10.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These are ordinary winds, so lock-in is expected during the life of the bridge. The question is whether the amplitude is acceptable.
+
+\section{Amplitude estimate and the acceptable range}
+At lock-in the rms response of a mode can be estimated as $y_\mathrm{rms}\approx\kappa F'/(2\zeta m\omega^2)$ with $F'=\tfrac12\rho U_\mathrm{cr}^2DC'_L$ and $\kappa=0.3$ (an assumed mode-shape and correlation factor). Substituting $U_\mathrm{cr}=f_vD/\St$ makes the frequency cancel:
+\[
+\frac{y_\mathrm{rms}}{D}=\frac{\kappa\,C'_{L,\mathrm{rms}}}{4\pi\,\mathrm{Sc}\,\St^{2}},\qquad
+\mathrm{Sc}=\frac{4\pi\zeta m}{\rho D^2}=28.9 .
+\]
+This has the same structure as the vortex-resonance formula in the Eurocode, which gives $y_\mathrm{max}/D\propto 1/(\St^2\,\mathrm{Sc})$ \cite{euro}. A higher $\St$, a higher Scruton number and a smaller $C'_L$ all lower the amplitude.
+
+\textbf{Acceptance criterion.} We take the allowable heaving amplitude $h_a=0.04/f_v$ metres, the formula quoted for vortex-induced vibration in a bridge design report \cite{jica}. For $f_v=0.19$\,Hz this is 0.21\,m (0.27\,m at 0.15\,Hz, 0.17\,m at 0.23\,Hz). We compare it with the peak amplitude $\sqrt2\,y_\mathrm{rms}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Estimated vertical lock-in amplitude ($f_v=0.19$\,Hz, $\zeta=0.5\%$, $m=5\times10^4$\,kg/m).}
+\begin{tabular}{lcccc}
+\toprule
+Case & $y_\mathrm{rms}$ (m) & $y_\mathrm{peak}$ (m) & share of limit $h_a$ & $\zeta$ at the limit \\
+\midrule
+Base (medium mesh) & 0.145 & 0.205 & \textbf{97\%} & 0.49\% \\
+A & 0.117 & 0.165 & \textbf{78\%} & 0.39\% \\
+A+ & 0.023 & 0.033 & 15\% & 0.08\% \\
+A++ & 0.025 & 0.035 & 17\% & 0.08\% \\
+B 80$^\circ$ & 0.042 & 0.059 & 28\% & 0.14\% \\
+B 50$^\circ$ & 0.009 & 0.012 & 6\% & 0.03\% \\
+C & 0.007 & 0.009 & 4\% & 0.02\% \\
+G, C+ & $\approx0$ & $<0.012$ & $<6\%$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The last column is the damping ratio at which the case would just reach the limit; with less damping the case would exceed it.
+
+\textbf{Reading the table.} Ranked from best to worst: G, C+, C, B 50$^\circ$, A+, A++, B 80$^\circ$, A, base. The base case uses 97\% of the allowance and A uses 78\%; with any damping below about 0.5\% they would exceed the limit. The concepts with a fairing or skirt reduce the estimate by raising $\St$ and lowering $C'_L$, so they are the safer choice for resonance. The 2D simulation has one cell across the span and therefore perfectly correlated forcing, which overestimates the real load; this makes the estimate conservative.
+
+\section{Limitations}
+\begin{itemize}
+\item All structural properties are assumed. The estimate scales as $1/(\zeta m)$, so a factor of 2 in either changes the result by a factor of 2.
+\item $\kappa=0.3$ is an assumed factor, and the formula treats lock-in as a single-degree-of-freedom response with a constant lift coefficient. The true amplitude depends on motion-induced forces that the fixed-deck CFD does not contain, and on $\St$ changing with Reynolds number at lower wind speeds.
+\item $C'_{L,\mathrm{rms}}$ depends on the sampling window and mesh; cases use different durations and some use different meshes.
+\item The allowable amplitude $0.04/f_v$ comes from one bridge design report; a different code would give a different limit. Torsional and higher-mode resonance are not quantified.
+\item Concept E is missing, and A+ is not in the same results table as the others.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{euro} Framework for a simulation-based aerodynamic shape optimization of bridge decks for different limit state phenomena. arXiv:2203.14414 (quotes the Eurocode relation $h_\mathrm{max}/D=\tfrac{1}{\St^2}\tfrac{1}{\mathrm{Sc}}K K_w c_\mathrm{lat}$).
+\bibitem{jica} JICA, Bago Bridge design report (allowable vortex-induced amplitude $h_a=0.04/f_h$ for heaving). \url{https://openjicareport.jica.go.jp/pdf/12304770.pdf}
+\bibitem{freq} Basis for the assumed natural frequency of the bridge deck (separate note; Bachmann et al.\ 1995, Karimi et al.\ 2022, Wu et al.\ 2026).
+\bibitem{repo} Project repository \texttt{olgarozturk1/bridge-deck-cfd}: \texttt{micah} branch (concept results table and force coefficient files), \texttt{main} branch (A+, A++, B, G and base-case results).
+\end{thebibliography}
+\end{document}
