@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 bridge_postprocess_updated.py . --start 25 --end 65 --out results-25-65s > log.postprocess 2>&1
+echo "Comparison window processed. See results-25-65s/summary.csv and metadata.json."

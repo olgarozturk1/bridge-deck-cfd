@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+die() { echo "$*" >&2; exit 1; }
+: "${SLURM_JOB_ID:?Submit Allrun once through the OpenFOAM HPC launcher}"
+ranks=${SLURM_NTASKS:-0}
+[[ $ranks =~ ^[1-9][0-9]*$ ]] && (( ranks >= 2 )) || die "Allocate at least two MPI tasks."
+exec 9>.run.lock
+flock -n 9 || die "Another job is using this case."
+shopt -s nullglob
+previous=(processor[0-9]* processors[0-9]*)
+(( ${#previous[@]} == 0 )) && [[ ! -e log.pimpleFoam && ! -d postProcessing ]] ||
+    die "Previous solver output exists. Extract a fresh directory for a new run."
+for cmd in checkMesh foamDictionary decomposePar mpirun pimpleFoam; do
+    command -v "$cmd" >/dev/null || die "$cmd missing. Select OpenFOAM v2606."
+done
+# Download archive contains this exact mesh. A Git checkout can generate it locally.
+if [[ ! -d constant/polyMesh ]]; then
+    python3 make_mesh.py > log.make_mesh 2>&1 || die "Mesh generation failed. See log.make_mesh (Python 3 and NumPy required)."
+fi
+checkMesh -allTopology -allGeometry > log.checkMesh 2>&1 || die "See log.checkMesh."
+grep -qF 'Mesh OK.' log.checkMesh || die "Mesh check failed. See log.checkMesh."
+grep -Eq '^[[:space:]]*cells:[[:space:]]+224578([[:space:]]|$)' log.checkMesh || die "Expected the 224578-cell revised G mesh."
+grep -Eq '2 geometric .*directions[[:space:]]*\(1 0 1\)' log.checkMesh || die "Expected a 2D x-z mesh."
+foamDictionary system/decomposeParDict -entry numberOfSubdomains -set "$ranks" >/dev/null
+decomposePar > log.decomposePar 2>&1 || die "See log.decomposePar."
+mpirun -np "$ranks" pimpleFoam -parallel > log.pimpleFoam 2>&1 || die "See log.pimpleFoam."
+echo "Solver completed. Coefficients: postProcessing/forceCoeffs/0/coefficient.dat"
+if python3 -c 'import numpy, pandas, matplotlib' >/dev/null 2>&1; then
+    ./Postprocess || { echo "Solver output is saved. Review log.postprocess and rerun ./Postprocess."; exit 1; }
+else
+    echo "To create comparison CSVs and plots, run ./Postprocess with Python, NumPy, pandas and Matplotlib."
+fi
