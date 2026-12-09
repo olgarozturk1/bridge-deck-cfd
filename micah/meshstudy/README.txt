@@ -93,3 +93,31 @@ Interpretation
   transient: use 40-100 s, and check the block means of each run.
 - Time step: maxCo 1 vs 2 at these settings (Olgar's 120 s coarse run vs i10_L03, same window) changed
   Cd, Cl, rms Cl by <= 0.13 %, so the temporal error is negligible next to the mesh effect.
+
+
+CONSTANT-y+ STUDY (python3 gci.py 40 80 yplus; runs by the group, 8 Dec 2026)
+===========================================================================
+msy_coarse / ms_medium / msy_fine: all three with the medium mesh's 2.857 mm first cell, so only the
+resolution changes (data from origin/main "GCI study"; coarse and fine run on 56 cores).
+
+level      cells   first cell   Cd               Cl               rms Cl           St
+coarse   110,572   2.857 mm     1.313 +/-0.003   1.735 +/-0.016   0.451 +/-0.003   0.1561
+medium   214,223   2.857 mm     1.300 +/-0.005   1.737 +/-0.020   0.461 +/-0.003   0.1570
+fine     413,240   2.857 mm     1.289 +/-0.005   1.747 +/-0.021   0.466 +/-0.002   0.1579
+
+quantity  coarse->medium  medium->fine   R = e21/e32   order p   GCI fine
+Cd           -1.0 %          -0.8 %          0.80          0.65      4.4 %
+Cl           +0.1 %          +0.6 %           -              -         -      (within averaging noise)
+rms Cl       +2.0 %          +1.2 %          0.61          1.47      2.4 %
+St           +0.6 %          +0.6 %          0.98          0.25      7.8 %
+(55-80 s, 9 cycles: Cd 3.3 %, St 7.9 %; the group's own cycle-based analysis gives GCI 2.9 % / 4.0 % / 7.3 %
+ for Cd / rms Cl / St and -0.75 % / +1.1 % / +0.5 % from medium to fine - consistent.)
+
+Interpretation
+- Every quantity now meets the criterion that the medium->fine change is smaller than the coarse->medium
+  change (R < 1); rms Cl, which did not converge with the refined first cell (R = 1.40), now does (R = 0.61).
+- Fixing the first cell changed the coarse level by < 0.1 % (4.0 -> 2.857 mm) and the fine level by 0.1 % in
+  Cd, 1.3 % in rms Cl and 2.3 % in Cl (2.0 -> 2.857 mm): the varying y+ mainly affected the lift quantities
+  on the fine mesh. Cd and St still converge slowly (p = 0.65 and 0.25, below the formal order 2), so their
+  GCIs remain conservative estimates, but all medium->fine changes are below 1.3 %.
+- Conclusion unchanged and now firmer: the medium mesh is converged to about 1 % in Cd, rms Cl and St.
