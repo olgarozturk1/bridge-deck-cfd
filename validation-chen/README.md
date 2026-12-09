@@ -62,7 +62,32 @@ The original inlet settings came from **GridX74**, for which Chen reports a long
 
 *Both probes were at y = 0.025 m, z = 0.005 m. They sampled every 0.005 s. The table reports time-weighted means from 0.50 to 1.00 s.* [Probe summary](results/empty-tunnel-probes.csv) · [Raw probe histories](empty-tunnel/postProcessing/inflowProbes/0/)
 
-**Why compare 7.69% in CFD with a series labelled 8.7% in the paper?** The paper labels its series by the fluctuations **along the wind**, Iu. OpenFOAM’s modelled k describes energy in **all three velocity components**. To compare the same quantity, we calculated the energy-equivalent intensity √(2k/3)/U in CFD and combined Chen’s three measured components as √[(Iu² + Iv² + Iw²)/3].
+### How we calculated turbulence intensity at the deck
+
+Chen labels each test by its **longitudinal intensity** $I_u$, which describes fluctuations along the wind. Our SST model provides the turbulent kinetic energy per unit mass, $k$, which includes fluctuations in all three directions. We used an energy-equivalent intensity to compare the two on the same basis.
+
+**CFD calculation.** Let $u',v',w'$ be the three velocity fluctuations and $U$ the local mean wind speed. The overbar denotes an average. From the definition of $k$,
+
+$$
+k=\tfrac12\left(\overline{u'^2}+\overline{v'^2}+\overline{w'^2}\right).
+$$
+
+Thus $2k$ is the sum of the three mean-square fluctuations. Dividing by three and taking the square root gives an RMS fluctuation speed. Dividing that speed by $U$ gives the energy-equivalent intensity as a fraction. Using the rounded deck-probe values gives
+
+$$
+I_{\mathrm{CFD}}=\frac{\sqrt{2k/3}}{U}
+\approx\frac{\sqrt{2(1.995)/3}}{15}
+=\frac{1.153\,\mathrm{m/s}}{15\,\mathrm{m/s}}\approx 0.0769=7.69\%.
+$$
+
+For the reported value, the script evaluated the intensity at each probe sample and then took its time-weighted mean over 0.50–1.00 s. The calculation above reproduces the rounded result. [Probe results](results/empty-tunnel-probes.csv) · [Calculation script](compare.py)
+
+**Experimental calculation.** For GridX94, Chen’s Table 1 gives $I_u=8.7\%$, $I_v/I_u=0.82$ and $I_w/I_u=0.85$. The lateral intensity is therefore $0.82\times8.7\%=7.13\%$, and the vertical intensity is $0.85\times8.7\%=7.40\%$. Taking the RMS across the three components gives
+
+$$
+I_{\mathrm{Chen}}=\sqrt{\frac{I_u^2+I_v^2+I_w^2}{3}}
+=8.7\%\sqrt{\frac{1+0.82^2+0.85^2}{3}}\approx 7.77\%.
+$$
 
 | Chen Table 1 condition | Grid distance upstream | Longitudinal intensity Iu | Energy-equivalent intensity |
 | --- | ---: | ---: | ---: |
@@ -70,7 +95,7 @@ The original inlet settings came from **GridX74**, for which Chen reports a long
 | GridX74 | 0.74 m | 10.5% | 9.41% |
 | GridX54 | 0.54 m | 13.9% | 12.55% |
 
-For GridX94 the calculation is 8.7% × √[(1 + 0.82² + 0.85²)/3] = **7.77%**. That is the closest of the three to the simulated **7.69%** at the deck, a difference of about **0.08 percentage points**. This is why we selected GridX94 before comparing forces. The match is limited to turbulence energy at one CFD probe. Chen averaged across multiple measurement positions. The individual fluctuations, spectrum and GridX94 integral length (44.1 mm) remain unverified at the CFD deck location.
+**Why we used GridX94 for the force comparison.** The prescribed inlet intensity was 9.41%. Turbulence decayed along the empty tunnel, giving **7.69% at the deck position**. GridX94 was the closest experimental condition at **7.77%**, a difference of **0.08 percentage points**. We selected the reference using the inflow measurement before comparing drag and lift. Chen’s nominal values average 15 measurement positions and several wind speeds, whereas our CFD value comes from one deck-position probe at 15 m/s. The agreement concerns turbulence energy. The individual component intensities, spectrum and GridX94 integral length (44.1 mm) remain unverified at the CFD deck location.
 
 ## 4. How to read the two experimental values
 
