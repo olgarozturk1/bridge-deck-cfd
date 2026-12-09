@@ -2,6 +2,29 @@
 
 This is the 214,223-cell baseline used for deck-design comparisons. The figures show the geometry and graded cell spacing from this case’s [blockMeshDict](system/blockMeshDict).
 
+## Drag and lift history
+
+Micah’s [medium mesh-study run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/605a3f7ddc7e5337c9b23b796641d130218c14dd/micah/meshstudy/ms_medium) used the same 214,223-cell mesh and inlet turbulence settings as this baseline. Its [full OpenFOAM coefficient history](results/coefficient.dat) contains 86,710 samples through 80 s, including total drag, lift and pitching moment. Positive drag acts downstream (+x) and positive lift acts upward (+z).
+
+![Drag and lift coefficients from startup to 80 s on the selected medium mesh](figures/medium-load-history.png)
+
+The shaded interval covers nine complete lift cycles. Dashed lines show the time-weighted means over those cycles. The 25–65 s row uses the same interval as the [Concept B comparison](../concept-runs/concept-b/#post-processing-results). RMS lift fluctuation is measured about each window’s own mean.
+
+| Averaging window | Mean Cd | Mean Cl | RMS lift fluctuation |
+| --- | ---: | ---: | ---: |
+| 25–65 s · concept comparison | 1.28871 | 1.70145 | 0.46521 |
+| 56.0043–77.5526 s · nine-cycle GCI window | 1.29807 | 1.74296 | 0.45968 |
+
+The Strouhal number over the nine-cycle window is 0.15704. [Three-mesh window statistics](../GCI%20study/window_statistics.csv)
+
+### Solver residuals
+
+The archived 80 s medium run contains the coefficient history only. The residuals below belong to Micah’s [earlier 30 s run](https://github.com/olgarozturk1/bridge-deck-cfd/tree/605a3f7ddc7e5337c9b23b796641d130218c14dd/micah/sstMedium) on the same mesh. That run used different inlet turbulence values and upwind transport for the turbulence equations. Use this plot only to assess the earlier run.
+
+![Initial and final residual ranges for Ux, Uz, k, omega and pressure in the earlier 30 s medium-mesh run](figures/earlier-medium-residuals.png)
+
+[Download all 35,159 residual records for the earlier run](results/earlier-sstMedium-30s/solverInfo.dat).
+
 ## Deck and near-wake mesh
 
 The side view marks the gap between the two girders (A) and the wake downstream of the deck (B).
