@@ -55,3 +55,36 @@ The figures show every twentieth recorded sample and the final sample. The stati
 | 40–80 s · Micah’s comparison | 1.16653 | 1.57856 | 0.38975 |
 
 [Micah’s original multi-concept figures and published table](../micah-comparison/) use the 40–80 s window for this concept. The full production solver log and a matching medium-mesh check log were missing from the source case. The archived solverInfo records can be used for residual plots.
+
+## Run and results
+
+Run by Micah on a local PC (WSL, OpenFOAM v2312), to 80 s. The force coefficients use the
+settings of this folder (U = 25 m/s, l_ref = 9.4 m, A_ref = 9.4 m² for the 1 m span, whole `bridge` patch).
+
+| Quantity (40–80 s) | Value |
+|---|---:|
+| Mean drag coefficient, C_D | 1.1665 ± 0.0045 |
+| Mean lift coefficient, C_L | +1.5785 ± 0.0176 |
+| RMS lift fluctuation about the mean | 0.3897 |
+| Mean pitching moment, CmPitch (about (0, 0, 0)) | +2.9233 |
+| Strouhal number (deck depth) | 0.161 (16 cycles; f = 0.427 Hz) |
+
+Against the medium baseline over the same window (C_D = 1.300, C_L = +1.737), Concept A
+changes the mean drag by **-10.3 %**; C_L < 0 is downforce.
+
+The window starts at 40 s, after the start-up has gone (10 s block means below); ± is the standard error of five
+8 s batch means. Signals are resampled to 0.01 s before averaging. St is from the mean period between upward zero
+crossings of the lift, band-passed to 0.08 < St < 0.4 (same method as the base case and the other concepts).
+
+| Block | mean C_D | mean C_L |
+|---|---:|---:|
+| 40–50 s | 1.1605 | +1.5880 |
+| 50–60 s | 1.1634 | +1.5673 |
+| 60–70 s | 1.1752 | +1.5560 |
+| 70–80 s | 1.1670 | +1.6028 |
+
+![Concept A drag and lift over the whole run](figures/force-history.png)
+
+[Full coefficient history (gzip)](results/coefficient.dat.gz): 179,866 samples, all 13 columns of OpenFOAM's
+`forceCoeffs` output (Time, Cd, Cd(f), Cd(r), Cl, Cl(f), Cl(r), CmPitch, CmRoll, CmYaw, Cs, Cs(f), Cs(r)) at every
+time step, from `postProcessing/forceCoeffs/0/coefficient.dat`.

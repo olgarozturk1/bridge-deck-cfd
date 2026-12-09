@@ -42,3 +42,36 @@ These side views reconstruct the 236,771-cell medium mesh from this case’s [bl
 ## Run results
 
 The case inputs and section drawing are available. Micah’s [comparison archive](../micah-comparison/) includes the geometry and cost information for E. No coefficient history, residual history or production solver log for E was located in the reviewed repository branches. If the case has been run, the files to archive are the complete `postProcessing/` directory (including all restart segments), `log.checkMesh` and `log.pimpleFoam` or the equivalent solver output. Separate drag and lift histories can then be plotted directly from the recorded coefficients.
+
+## Run and results
+
+Run by Micah on a local PC (WSL, OpenFOAM v2312), to 80 s. The force coefficients use the
+settings of this folder (U = 25 m/s, l_ref = 9.4 m, A_ref = 9.4 m² for the 1 m span, whole `bridge` patch).
+
+| Quantity (40–80 s) | Value |
+|---|---:|
+| Mean drag coefficient, C_D | 1.0392 ± 0.0043 |
+| Mean lift coefficient, C_L | +0.3903 ± 0.0259 |
+| RMS lift fluctuation about the mean | 0.5141 |
+| Mean pitching moment, CmPitch (about (0, 0, 0)) | +1.4971 |
+| Strouhal number (deck depth) | 0.167 (17 cycles; f = 0.443 Hz) |
+
+Against the medium baseline over the same window (C_D = 1.300, C_L = +1.737), Concept E
+changes the mean drag by **-20.1 %**; C_L < 0 is downforce.
+
+The window starts at 40 s, after the start-up has gone (10 s block means below); ± is the standard error of five
+8 s batch means. Signals are resampled to 0.01 s before averaging. St is from the mean period between upward zero
+crossings of the lift, band-passed to 0.08 < St < 0.4 (same method as the base case and the other concepts).
+
+| Block | mean C_D | mean C_L |
+|---|---:|---:|
+| 40–50 s | 1.0320 | +0.4316 |
+| 50–60 s | 1.0478 | +0.3420 |
+| 60–70 s | 1.0366 | +0.3997 |
+| 70–80 s | 1.0403 | +0.3877 |
+
+![Concept E drag and lift over the whole run](figures/force-history.png)
+
+[Full coefficient history (gzip)](results/coefficient.dat.gz): 63,569 samples, all 13 columns of OpenFOAM's
+`forceCoeffs` output (Time, Cd, Cd(f), Cd(r), Cl, Cl(f), Cl(r), CmPitch, CmRoll, CmYaw, Cs, Cs(f), Cs(r)) at every
+time step, from `postProcessing/forceCoeffs/0/coefficient.dat`.

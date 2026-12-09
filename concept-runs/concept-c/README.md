@@ -57,3 +57,36 @@ The figures show every twentieth recorded sample and the final sample. The stati
 Micah’s unsuffixed `coefficient.dat` ends at 0.0031147134 s. The suffixed `coefficient_0.dat` spans the run through 100 s. Both sets are archived under their original filenames. The figures and table use the long series alone.
 
 [Micah’s original multi-concept figures and published table](../micah-comparison/) use the 40–80 s window for this concept. The full production solver log and a matching medium-mesh check log were missing from the source case. The archived solverInfo records can be used for residual plots.
+
+## Run and results
+
+Run by Micah on a local PC (WSL, OpenFOAM v2312), to 100 s. The force coefficients use the
+settings of this folder (U = 25 m/s, l_ref = 9.4 m, A_ref = 9.4 m² for the 1 m span, whole `bridge` patch).
+
+| Quantity (40–80 s) | Value |
+|---|---:|
+| Mean drag coefficient, C_D | 0.3058 ± 0.0002 |
+| Mean lift coefficient, C_L | -2.0346 ± 0.0020 |
+| RMS lift fluctuation about the mean | 0.1012 |
+| Mean pitching moment, CmPitch (about (0, 0, 0)) | -0.9063 |
+| Strouhal number (deck depth) | 0.346 (36 cycles; f = 0.922 Hz) |
+
+Against the medium baseline over the same window (C_D = 1.300, C_L = +1.737), Concept C
+changes the mean drag by **-76.5 %**; C_L < 0 is downforce.
+
+The window starts at 40 s, after the start-up has gone (10 s block means below); ± is the standard error of five
+8 s batch means. Signals are resampled to 0.01 s before averaging. St is from the mean period between upward zero
+crossings of the lift, band-passed to 0.08 < St < 0.4 (same method as the base case and the other concepts).
+
+| Block | mean C_D | mean C_L |
+|---|---:|---:|
+| 40–50 s | 0.3061 | -2.0361 |
+| 50–60 s | 0.3060 | -2.0367 |
+| 60–70 s | 0.3056 | -2.0340 |
+| 70–80 s | 0.3056 | -2.0314 |
+
+![Concept C drag and lift over the whole run](figures/force-history.png)
+
+[Full coefficient history (gzip)](results/coefficient.dat.gz): 66,354 samples, all 13 columns of OpenFOAM's
+`forceCoeffs` output (Time, Cd, Cd(f), Cd(r), Cl, Cl(f), Cl(r), CmPitch, CmRoll, CmYaw, Cs, Cs(f), Cs(r)) at every
+time step, from `postProcessing/forceCoeffs/0/coefficient_0.dat`.
