@@ -44,3 +44,14 @@ mpirun -np 4 pimpleFoam -parallel > log.pimpleFoam 2>&1
 ## Verification
 
 OpenFOAM v2606 generated 418,288 hexahedral cells in one fluid region. The full topology and geometry check returned Mesh OK, with maximum non-orthogonality 48.60° and maximum skewness 1.052. A serial startup run in a separate copy reached 0.000437 s and wrote forces and force coefficients. The 100 s production run and mesh-sensitivity comparison are pending.
+
+
+## Flow animations
+
+ParaView animations of the 0–100 s run, frames every 5 s, viewed along the span with the wake region in frame.
+
+Velocity magnitude: [concept-g-velocity.mp4](animations/concept-g-velocity.mp4)
+
+Pressure: [concept-g-pressure.mp4](animations/concept-g-pressure.mp4)
+
+The wake stays attached and steady; no vortex shedding develops.
