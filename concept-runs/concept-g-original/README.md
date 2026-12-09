@@ -2,6 +2,23 @@
 
 The external wall follows Figure 3 and §3.4 of the [team design drawing](https://github.com/olgarozturk1/bridge-deck-cfd/blob/89916b9/concept-runs/concept-b/Concept_v2.pdf). On the right, two quarter ellipses connect (15, 9.4) and (11.5, 0) to the nose at (20, 5.6) m. The left side mirrors the right. The deck top, exposed lower flanges and bottom closure form flat surfaces. The dimensions describe the external skin, giving a 40 m wide, 9.4 m deep closed section. All exposed surfaces belong to the bridge force patch.
 
+## Results
+
+The original 418,288-cell run reached 100 s. The table uses the settled **65–100 s** window at a wind speed of 25 m/s. The coefficients use the 9.4 m deck depth as the reference length and 9.4 m² as the reference area for a 1 m span.
+
+| Quantity | Original Concept G |
+| --- | ---: |
+| Mean drag coefficient, Cd | 0.1238 |
+| Mean lift coefficient, Cl (negative is downforce) | −1.406 |
+| RMS lift fluctuation about the window mean | ≈ 0.00008 |
+| RMS drag fluctuation about the window mean | ≈ 0.000003 |
+| Mean pitching moment coefficient, CmPitch | 0.1331 |
+| Strouhal number, St | Undetermined |
+
+The lift settled to nearly constant downforce. The force history showed no identifiable periodic shedding frequency from which to calculate St. The revised medium-mesh run produced oscillating lift for the same geometry. [Revised G results](../concept-g-revised/#force-results-through-160-s)
+
+[Detailed results](RESULTS.md) · [Coefficient history sampled every 0.5 s (CSV)](results/forceCoeffs_every_0.5s.csv)
+
 ## Geometry
 
 ![Concept G cross-section showing the wind direction, deck slab, girders, curved fairings and bottom closure plate](figures/concept_g_cross_section.png)
@@ -43,7 +60,7 @@ mpirun -np 4 pimpleFoam -parallel > log.pimpleFoam 2>&1
 
 ## Verification
 
-OpenFOAM v2606 generated 418,288 hexahedral cells in one fluid region. The full topology and geometry check returned Mesh OK, with maximum non-orthogonality 48.60° and maximum skewness 1.052. A serial startup run in a separate copy reached 0.000437 s and wrote forces and force coefficients. The 100 s production run and mesh-sensitivity comparison are pending.
+OpenFOAM v2606 generated 418,288 hexahedral cells in one fluid region. The full topology and geometry check returned Mesh OK, with maximum non-orthogonality 48.60° and maximum skewness 1.052. A serial startup run in a separate copy reached 0.000437 s and wrote forces and force coefficients. The production run reached 100 s.
 
 
 ## Flow animations
