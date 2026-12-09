@@ -15,7 +15,7 @@ for i,(n,st) in enumerate(cases):
     ax.text(u(.23)+0.4,i+0.17,f"{u(.19):.1f}",va="center",fontsize=9,color=V)
 ax.axvline(25,color="#A32D2D",ls="--",lw=2)
 ax.text(25.4,-0.75,"design U = 25 m/s",color="#A32D2D",fontsize=9.5,va="center")
-ax.set_yticks(range(len(cases)));ax.set_yticklabels([c[0] for c in cases]);ax.set_ylim(len(cases)-0.4,-1.1)
+ax.set_yticks(range(len(cases)));ax.set_yticklabels([f"{c[0]}\nf$_s$ {c[1]*25/D:.2f} Hz" for c in cases],fontsize=9);ax.set_ylabel("Case and shedding frequency f$_s$ at 25 m/s");ax.set_ylim(len(cases)-0.4,-1.1)
 ax.set_xlim(0,32);ax.set_xlabel("Wind speed U (m/s)")
 ax.set_title("Wind speed at which each case reaches resonance (shedding frequency = natural frequency)",loc="left",fontsize=11.5)
 for s in("top","right"):ax.spines[s].set_visible(False)

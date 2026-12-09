@@ -19,8 +19,8 @@ a.axvline(100,color="#A32D2D",lw=1.6,ls="--");a.text(102,-0.55,"limit 0.04/f$_v$
 for i,v in enumerate(vals):
     lab=f"{v:.0f}%" if i<len(rows) else ("no stable\nshedding (<6%)" if names[i]=="C+" else "no shedding")
     a.text((v-2) if v>90 else v+2,i,lab,va="center",ha=("right" if v>90 else "left"),color=("white" if v>90 else "black"),fontsize=9)
-a.set_yticks(list(y));a.set_yticklabels(names)
-a.set_xlim(0,125);a.set_ylim(len(names)-0.4,-1.0);a.set_xlabel("Estimated peak lock-in amplitude, % of allowable amplitude")
+a.set_yticks(list(y));a.set_yticklabels([f"{r[0]}\n{r[1]:.2f} Hz" for r in rows]+["C+\n–","G\n–"],fontsize=9)
+a.set_xlim(0,125);a.set_ylim(len(names)-0.4,-1.0);a.set_xlabel("Estimated peak lock-in amplitude, % of allowable amplitude");a.set_ylabel("Case and shedding frequency f$_s$ at 25 m/s")
 a.set_title("Lock-in amplitude (f$_v$=0.19 Hz, ζ=0.5%)",fontsize=11,loc="left")
 for s in("top","right"):a.spines[s].set_visible(False)
 b=ax[1]
