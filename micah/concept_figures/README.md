@@ -2,8 +2,8 @@
 
 All runs: 2D URANS k-ω SST (pimpleFoam), I = 10 %, L = 0.3 m, decayControl, medium mesh level, maxCo 2,
 U = 25 m/s, coefficients on the deck depth D = 9.4 m (A = 9.4 m² per metre). Averaged over 40–80 s
-(G: 60–100 s, it settles later). Base = `meshstudy/ms_medium`. Done so far: Base, A++, B (50°), B 80° (group, own mesh, to 67 s), C, C+, G.
-A is running; A+ and B still to run. Regenerate with `compare_concepts.py` and `concept_extra_plots.py`
+(G: 60–100 s, it settles later). Base = `meshstudy/ms_medium`. Done so far: Base, A, A++, B (50°), B 80° (group, own mesh, to 67 s), C, C+, G.
+A+ still to run. Regenerate with `compare_concepts.py` and `concept_extra_plots.py`
 in `concept-runs/`, then copy here.
 
 | File | Shows |
