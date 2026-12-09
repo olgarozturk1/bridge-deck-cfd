@@ -1,4 +1,4 @@
-# Case G (12.7): aerofoil-type fairing, 2D URANS result
+# Original Concept G aerofoil fairing
 
 Geometry, mesh and solver setup are described in `README.md` in this folder. This file records the finished 100 s run and how it compares with the estimates in the team design document (`Concept_v2`, §3.4 and §4).
 
