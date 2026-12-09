@@ -1,43 +1,96 @@
-# Chen bridge-deck validation
+# Chen wind-tunnel comparison · stationary open bridge deck
 
-This case compares OpenFOAM with the stationary open-section bridge deck tested by Chen, Mannini, Bartoli and Thiele (2019). At zero incidence and a deck-depth Reynolds number of 60,000, the simulation overpredicts mean drag by approximately **13%** and underpredicts mean lift by approximately **28%**. The empty-tunnel check reproduces the experimental turbulence energy at the deck location to within **0.08 percentage points**.
+**Can our two-dimensional OpenFOAM model reproduce the mean wind loads measured on Chen’s deck?** At zero incidence and a depth-based Reynolds number of 60,000, the model predicts **13% more drag** and **28% less upward lift** than the experimental condition closest to the simulated incoming turbulence. Drag agrees more closely than lift. These results give a measured discrepancy for this section and flow condition. The baseline bridge and Concept B have different geometries.
 
-![Empty-tunnel turbulence intensity and mean bridge loads compared with the GridX94 experiment](figures/chen-validation-comparison.png)
+## 1. From the wind-tunnel model to the CFD mesh
 
-## Mean deck loads
+![Chen Figure 1. The finite-span model between end plates, its dimensioned open cross section and the wind-tunnel installation](figures/chen-fig1-tunnel-model.png)
 
-| Coefficient | CFD, 0.50–1.00 s | CFD, 0.75–1.00 s | GridX94 experiment | Difference, 0.50–1.00 s |
-| --- | ---: | ---: | ---: | ---: |
-| Mean drag, Cd | 1.525 | 1.525 | ≈1.35 | +13% |
-| Mean lift, Cl | 1.027 | 1.028 | ≈1.44 | −28% |
+*Chen et al. (2019), Figure 1. Panel (a) shows the 1.30 m model, internal ribs and end plates. Panel (b) supplied the dimensions used for the CFD section. Panel (c) shows the turbulence-generating grid upstream of the model.*
 
-The experimental values are digitised from the 8.7% diamond markers at 0° in Figure 8(a,b). The CFD means use trapezoidal integration of the total coefficients over physical time, with interpolation at the window boundaries. Percentage differences use the digitised experimental values before rounding. The second averaging window gives a sensitivity check. The load-history figure separately highlights 13 complete lift cycles. The table uses the fixed windows shown in its headings. The principal discrepancy is the magnitude of the upward mean lift.
+We built the **cross section in panel (b)** at tunnel scale. It is 120 mm wide and 60 mm deep, with a 90 mm opening, two 15 mm top flanges and walls inclined 15° from vertical. The CFD geometry uses 1 mm top flanges and a 1.5 mm base. We assumed 1.5 mm inclined walls meeting the flange centrelines and sharp inner bottom corners because the drawing gives no inner bend radius. Air can enter through the opening and circulate inside the cavity. The finite span, ribs, end plates and mounting tubes are omitted in the 2D section.
 
-The 2D deck mesh contains 269,382 cells with one cell across the span. The case uses the k–ω SST model and a reference speed of 15 m/s, deck depth of 0.06 m, modelled span of 0.01 m, reference area of 0.0006 m² and kinematic viscosity of 1.5 × 10⁻⁵ m²/s. Drag acts along +x and positive lift along +y in this case. The experimental Strouhal values in Figure 8(c) were obtained at a different Reynolds number of 20,000.
+![Three views of the saved mesh showing the whole tunnel, the open deck with cells in its cavity, and a close-up of the windward flange](figures/chen-computational-mesh.png)
 
-[Force comparison CSV](results/force-comparison.csv) · [Full coefficient history, 50,500 samples](bridge-deck/postProcessing/deckCoeffs/0/coefficient.dat.gz) · [Load history figure](figures/chen-load-history.png) · [Deck geometry and mesh](figures/chen-mesh-geometry.png)
+*Three views of the actual 269,382-cell deck mesh, drawn from the saved OpenFOAM points and faces. The orange box in A locates B, and the box in B locates C. The thin fluid cells around the flange are visible at full image size.* [Deck mesh files](bridge-deck/constant/polyMesh/) · [Dimensioned CFD geometry](figures/chen-mesh-geometry.png)
 
-## Empty-tunnel inflow check
+The Chen domain extends from −0.96 to +1.86 m streamwise and from −0.57 to +0.63 m vertically. The deck centreline is at x = 0. Its depth occupies 5% of the 1.20 m tunnel height. One 10 mm cell spans the third direction, with OpenFOAM `empty` front and back boundaries. The floor and ceiling use slip velocity conditions. Both Chen runs use these outer dimensions.
 
-The empty-tunnel run uses the same inlet velocity and turbulence fields as the deck case. Two probes sampled velocity U, turbulent kinetic energy k and specific dissipation rate ω every 0.005 s. Values below are time-weighted over 0.50–1.00 s. Both probes were at y = 0.025 m and z = 0.005 m.
+## 2. First run · put the deck in the flow and record its loads
 
-| Location | x (m) | Speed (m/s) | k (m²/s²) | ω (s⁻¹) | Energy-equivalent intensity |
+![Chen Figure 4. Incoming velocity points right, drag is downstream and positive lift points up](figures/chen-fig4-force-directions.png)
+
+*Chen et al. (2019), Figure 4. The tilt illustrates the angle convention. Our stationary deck was level at α = 0°, with horizontal wind entering from the left.*
+
+We ran unsteady RANS with `pimpleFoam` and the k–ω SST turbulence model to **1.00 s**. At 15 m/s, a depth of 0.060 m and a kinematic viscosity of 1.5 × 10⁻⁵ m²/s give Re = Ud/ν = 60,000. OpenFOAM integrated the pressure and viscous forces on the deck wall at each time step. Drag is the downstream component (+x) and lift is the upward component (+y).
+
+Chen divides each force by ½ρU² times the **deck depth × tested span**. We used the same convention with our represented span, giving a reference area of 0.060 × 0.010 = **0.0006 m²** and a reference density of 1.2 kg/m³. This makes the resulting dimensionless coefficients comparable across the two spans.
+
+![Time histories of computed drag and lift with the complete lift cycles marked](figures/chen-load-history.png)
+
+*The lift oscillates as the wake sheds. The figure marks 13 complete cycles between about 0.509 and 0.988 s. For the comparison below, we used a fixed 0.50–1.00 s window and weighted each interval by its simulated duration because the solver adjusts its time step. Chen’s experimental means use 100 s of measurements.*
+
+## 3. Second run · measure the incoming turbulence where the deck sits
+
+Chen measured the approaching wind **before installing the model**. A probe beside an installed deck would also feel the deck’s influence. We therefore ran a separate empty tunnel with the same outer dimensions and inlet fields, using a uniform 564 × 41 × 1 mesh. We sampled the undisturbed air at the position already occupied by the deck in the first run. This second run supplied the inflow comparison. All reported deck forces still come from the first run.
+
+The original inlet settings came from **GridX74**, for which Chen reports a longitudinal turbulence intensity of 10.5% and an integral length of 36.9 mm. We used its three measured component intensities to set inlet turbulent kinetic energy, k = 2.992 m²/s², and used the integral length as the SST length-scale estimate to set inlet ω = 85.58 s⁻¹. The CFD prescribes these quantities at the inlet. Chen generated turbulence with physical slats upstream.
+
+| Location | x (m) | Mean speed (m/s) | k (m²/s²) | ω (s⁻¹) | Energy-equivalent intensity |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Upstream probe | −0.30 | 15.00 | 2.23054 | 65.3928 | 8.13% |
-| Deck-position probe | 0.00 | 15.00 | 1.99532 | 59.0542 | 7.69% |
+| CFD inlet, prescribed | −0.96 | 15.00 | 2.992 | 85.58 | 9.41% |
+| Empty-tunnel upstream probe | −0.30 | 15.00 | 2.231 | 65.39 | 8.13% |
+| Empty-tunnel deck-position probe | 0.00 | 15.00 | 1.995 | 59.05 | **7.69%** |
 
-The inlet value of k corresponds to 9.41% using I = √(2k/3)/U. Chen’s Table 1 reports a longitudinal intensity of 8.7% for GridX94, with lateral and vertical intensity ratios of 0.82 and 0.85. Combining the three components gives 8.7% × √[(1 + 0.82² + 0.85²)/3] = **7.77%**. The corresponding modelled value is **7.69%**. This agreement concerns the total turbulence energy at the deck position. The probes do not establish a match in the individual fluctuation components or the turbulence spectrum.
+*Both probes were at y = 0.025 m, z = 0.005 m. They sampled every 0.005 s. The table reports time-weighted means from 0.50 to 1.00 s.* [Probe summary](results/empty-tunnel-probes.csv) · [Raw probe histories](empty-tunnel/postProcessing/inflowProbes/0/)
 
-[Probe summary CSV](results/empty-tunnel-probes.csv) · [Raw time histories](empty-tunnel/postProcessing/inflowProbes/0/) · [Upstream turbulence figure from the deck case](figures/chen-upstream-turbulence.png)
+**Why compare 7.69% in CFD with a series labelled 8.7% in the paper?** The paper labels its series by the fluctuations **along the wind**, Iu. OpenFOAM’s modelled k describes energy in **all three velocity components**. To compare the same quantity, we calculated the energy-equivalent intensity √(2k/3)/U in CFD and combined Chen’s three measured components as √[(Iu² + Iv² + Iw²)/3].
 
-To regenerate both CSVs, run `python3 compare.py` from this folder with NumPy installed. [Post-processing script](compare.py).
+| Chen Table 1 condition | Grid distance upstream | Longitudinal intensity Iu | Energy-equivalent intensity |
+| --- | ---: | ---: | ---: |
+| GridX94 | 0.94 m | 8.7% | **7.77%** |
+| GridX74 | 0.74 m | 10.5% | 9.41% |
+| GridX54 | 0.54 m | 13.9% | 12.55% |
 
-## OpenFOAM case files
+For GridX94 the calculation is 8.7% × √[(1 + 0.82² + 0.85²)/3] = **7.77%**. That is the closest of the three to the simulated **7.69%** at the deck, a difference of about **0.08 percentage points**. This is why we selected GridX94 before comparing forces. The match is limited to turbulence energy at one CFD probe. Chen averaged across multiple measurement positions. The individual fluctuations, spectrum and GridX94 integral length (44.1 mm) remain unverified at the CFD deck location.
 
-- [Bridge deck](bridge-deck/) contains the initial and boundary conditions, transport and turbulence settings, solver controls, supplied mesh in `constant/polyMesh/`, final fields at 1 s and the coefficient history. The supplied field export contains the 1 s snapshot. The coefficient history covers the full run.
-- [Empty tunnel](empty-tunnel/) contains the initial fields, mesh generator dictionary, solver settings, launch script and probe histories. The mesh is generated with `blockMesh` in this case.
-- Large mesh files, final fields and the coefficient record are losslessly gzip-compressed. After cloning, to expand them in place from this folder, run `find bridge-deck -type f -name '*.gz' -exec gunzip -- {} +`.
+## 4. How to read the two experimental values
 
-## Experimental reference
+![Chen Figure 8a and 8b. Orange rings mark the 8.7 percent open diamonds at zero degrees for drag and lift](figures/chen-fig8-zero-incidence.png)
 
-Chen, C., Mannini, C., Bartoli, G. and Thiele, K. (2019). *Wind tunnel test on the galloping instability of a bridge deck with open cross section*. 16th D-A-CH conference of the Windtechnologische Gesellschaft. Table 1 gives the turbulence characteristics. Figure 8(a,b) gives the mean loads at Re = 60,000. [Full paper, University of Florence](https://flore.unifi.it/bitstream/2158/1175463/1/WtG2019_Full-text_CongChen_TU-Braunschweig.pdf).
+*Chen et al. (2019), Figure 8(a,b), with orange rings added around the two markers used here. Each marker is already an experimental mean at one angle.*
+
+1. Use **panel (a)** for mean drag and **panel (b)** for mean lift. Both panels report Re = 60,000. Panels (c,d) report shedding quantities at Re = 20,000 and require a different CFD condition.
+2. Find **α = 0°** on the horizontal axis of each panel. Read the **open diamond** at that angle. The legend identifies this symbol as GridX94, Iu = 8.7%. The crosses are the original inlet target of 10.5%.
+3. Read the height of each diamond against **its own panel’s vertical axis**. The drag diamond gives **Cd ≈ 1.35** and the lift diamond gives **Cl ≈ 1.44**. These are digitised estimates of plotted marker centres. We used one point per panel because the CFD has only one incidence angle.
+
+## 5. What the comparison shows
+
+| Quantity | Chen, GridX94 at 0° | CFD mean, 0.50–1.00 s | CFD mean, 0.75–1.00 s | Difference using 0.50–1.00 s |
+| --- | ---: | ---: | ---: | ---: |
+| Mean drag coefficient | ≈1.35 | 1.525 | 1.525 | **+13%** |
+| Mean lift coefficient | ≈1.44 | 1.027 | 1.028 | **−28%** |
+
+Difference = 100 × (CFD − experiment)/experiment, calculated before rounding the digitised values. Both lift values are positive. The minus sign on the difference means the simulation underpredicts the **magnitude of upward lift**. Changing to the last quarter-second shifts each mean by less than 0.001. The observed sensitivity to the averaging window is small compared with the load discrepancies. [Comparison CSV](results/force-comparison.csv) · [Full history, 50,500 samples](bridge-deck/postProcessing/deckCoeffs/0/coefficient.dat.gz)
+
+![Comparison of turbulence intensity at the deck position and the two mean force coefficients](figures/chen-validation-comparison.png)
+
+### What can a 2D comparison establish?
+
+Chen’s finite-span model between end plates provides a **sectional force benchmark**. Both methods measure mean force per reference area on the same nominal cross section. Our 2D calculation cannot resolve flow that varies along the span or the effects of the ribs and end plates. The two load differences alone cannot tell us how much comes from that simplification, geometry details, inflow, mesh or turbulence modelling. Published bridge-deck studies have also compared 2D URANS with wind-tunnel data and found the outcome depends on the mesh, turbulence model and quantity examined. [Mannini et al., applicability of URANS and DES to bridge sections](https://flore.unifi.it/handle/2158/1007529)
+
+There is **no universal percentage allowance for using 2D CFD**. A formal accuracy claim needs an intended use, a tolerance for each quantity and estimates of experimental, numerical and input uncertainty. Here we can report the two observed discrepancies. Absolute mean-lift accuracy for the project bridge remains unestablished, and this single stationary test does not establish accuracy for shedding at another Reynolds number or for galloping. [Interpretation of ASME V&V 20](https://www.marin.nl/en/publications/on-the-interpretation-and-scope-of-the-vv-20-standard-for-verification-and-validation-in-computational-fluid-dynamics-and-heat-transfer)
+
+### Recommended next check
+
+1. **Inspect the existing deck-wall resolution.** The run notes report final deck y⁺ from 0.14 to 227 (mean 36.9). Map it along the flange tips, inclined walls and base to locate the extremes. Record the wall functions and first-cell heights used there.
+2. **Run one systematically finer Chen deck mesh.** Resolve the flanges, cavity and near wake more finely while keeping geometry, inflow, wall-treatment strategy and force definitions fixed. Compare both means over equivalent settled windows and check time-step sensitivity separately. This tests whether the loads depend on resolution. A finer mesh can move either coefficient towards or away from experiment. Use three systematically related deck meshes if a grid-convergence uncertainty estimate is needed.
+3. **Use the result to choose the next expense.** If the means still change appreciably with refinement, establish numerical convergence first. If they stabilise and lift remains low, check the inflow length scale and corner geometry. A controlled 3D spanwise sensitivity study can then test how much the 2D assumption affects lift. To reproduce the initially intended GridX74 specifically, first recover its target turbulence at the deck position in an empty tunnel, then rerun the deck with those verified inlet conditions.
+
+## Reproduce the comparison
+
+- [Deck case](bridge-deck/) includes the supplied mesh, boundary conditions, solver controls, 1 s fields and full load history. It uses Euler time integration, upwind transport of k and ω, a maximum Courant number of 0.8 and a maximum time step of 2 × 10⁻⁵ s. These settings define the scope of the comparison.
+- [Empty-tunnel case](empty-tunnel/) includes the blockMesh dictionary, inlet fields, launch script and probe histories. The [upstream turbulence plot from the deck run](figures/chen-upstream-turbulence.png) is a separate diagnostic taken with the deck present.
+- Run `python3 compare.py` in this folder with NumPy installed to regenerate the comparison and probe CSVs. The script reads the compressed coefficient record directly. To expand all supplied deck files in place, use `find bridge-deck -type f -name '*.gz' -exec gunzip -- {} +`. [Post-processing script](compare.py)
+
+**Experimental source.** C. Chen, C. Mannini, G. Bartoli and K. Thiele (2019), *Wind tunnel test on the galloping instability of a bridge deck with open cross section*, 16th D-A-CH conference of the Windtechnologische Gesellschaft. Figures 1 and 4 describe the model and force axes, Table 1 gives inflow conditions, and Figure 8(a,b) supplies the force comparison. [Full paper](https://flore.unifi.it/bitstream/2158/1175463/1/WtG2019_Full-text_CongChen_TU-Braunschweig.pdf)
