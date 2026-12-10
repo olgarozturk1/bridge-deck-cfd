@@ -1,6 +1,6 @@
 # Chen wind-tunnel comparison · stationary open bridge deck
 
-**Can our two-dimensional OpenFOAM model reproduce the mean wind loads measured on Chen’s deck?** At zero incidence and a depth-based Reynolds number of 60,000, the model predicts **13% more drag** and **28% less upward lift** than the experimental condition closest to the simulated incoming turbulence. Drag agrees more closely than lift. These results give a measured discrepancy for this section and flow condition. The baseline bridge and Concept B have different geometries.
+**Can our two-dimensional OpenFOAM model reproduce the mean wind loads measured on Chen’s deck?** At zero incidence and a depth-based Reynolds number of 60,000, the model predicts **13% more drag** and **28% less upward lift** than the experimental condition closest to the simulated incoming turbulence. Tilting the deck from 0° to +4° increased drag and reduced upward lift in both CFD and experiment. The CFD captured about 29% of the measured lift reduction. These results give a measured discrepancy for this section and flow condition. The baseline bridge and Concept B have different geometries.
 
 ## 1. From the wind-tunnel model to the CFD mesh
 
@@ -14,7 +14,7 @@ We built the **cross section in panel (b)** at tunnel scale. It is 120 mm wide a
 
 *Three views of the actual 269,382-cell deck mesh, drawn from the saved OpenFOAM points and faces. The orange box in A locates B, and the box in B locates C. The thin fluid cells around the flange are visible at full image size.* [Deck mesh files](bridge-deck/constant/polyMesh/) · [Dimensioned CFD geometry](figures/chen-mesh-geometry.png)
 
-The Chen domain extends from −0.96 to +1.86 m streamwise and from −0.57 to +0.63 m vertically. The deck centreline is at x = 0. Its depth occupies 5% of the 1.20 m tunnel height. One 10 mm cell spans the third direction, with OpenFOAM `empty` front and back boundaries. The floor and ceiling use slip velocity conditions. Both Chen runs use these outer dimensions.
+The Chen domain extends from −0.96 to +1.86 m streamwise and from −0.57 to +0.63 m vertically. The deck centreline is at x = 0. Its depth occupies 5% of the 1.20 m tunnel height. One 10 mm cell spans the third direction, with OpenFOAM `empty` front and back boundaries. The floor and ceiling use slip velocity conditions. The level-deck, tilted-deck and empty-tunnel runs use these outer dimensions.
 
 ### Domain size relative to the main bridge
 
@@ -46,7 +46,7 @@ Chen divides each force by ½ρU² times the **deck depth × tested span**. We u
 
 ## 3. Second run · measure the incoming turbulence where the deck sits
 
-Chen measured the approaching wind **before installing the model**. A probe beside an installed deck would also feel the deck’s influence. We therefore ran a separate empty tunnel with the same outer dimensions and inlet fields, using a uniform 564 × 41 × 1 mesh. We sampled the undisturbed air at the position already occupied by the deck in the first run. This second run supplied the inflow comparison. All reported deck forces still come from the first run.
+Chen measured the approaching wind **before installing the model**. A probe beside an installed deck would also feel the deck’s influence. We therefore ran a separate empty tunnel with the same outer dimensions and inlet fields, using a uniform 564 × 41 × 1 mesh. We sampled the undisturbed air at the position already occupied by the deck in the first run. This second run supplied the inflow comparison. The 0° and +4° force coefficients come from their respective deck runs.
 
 ![Empty-tunnel computational mesh with the inlet, outlet, upstream probe and deck-position probe labelled](figures/chen-empty-tunnel-probes.png)
 
@@ -105,7 +105,7 @@ $$
 
 1. Use **panel (a)** for mean drag and **panel (b)** for mean lift. Both panels report Re = 60,000. Panels (c,d) report shedding quantities at Re = 20,000 and require a different CFD condition.
 2. Find **α = 0°** on the horizontal axis of each panel. Read the **open diamond** at that angle. The legend identifies this symbol as GridX94, Iu = 8.7%. The crosses are the original inlet target of 10.5%.
-3. Read the height of each diamond against **its own panel’s vertical axis**. The drag diamond gives **Cd ≈ 1.35** and the lift diamond gives **Cl ≈ 1.44**. These are digitised estimates of plotted marker centres. We used one point per panel because the CFD has only one incidence angle.
+3. Read the height of each diamond against **its own panel’s vertical axis**. The drag diamond gives **Cd ≈ 1.35** and the lift diamond gives **Cl ≈ 1.44**. These are digitised estimates of plotted marker centres. For the +4° comparison, read the same open-diamond series at +4° in each panel.
 
 ## 5. What the comparison shows
 
@@ -118,11 +118,24 @@ Difference = 100 × (CFD − experiment)/experiment, calculated before rounding 
 
 ![Comparison of turbulence intensity at the deck position and the two mean force coefficients](figures/chen-validation-comparison.png)
 
+### Angle-of-attack check from 0° to +4°
+
+We raised the upstream lip of the stationary deck by rotating the section nose-up to +4°. The inlet wind stayed horizontal at 15 m/s. For both angles we used the same force directions, depth-based Reynolds number (60,000) and time-weighted CFD averaging window (0.50–1.00 s). Chen’s experimental values are approximate readings of the GridX94 open diamonds in Figure 8(a,b).
+
+| Mean coefficient | Chen at 0° | Chen at +4° | Chen change | CFD at 0° | CFD at +4° | CFD change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Drag | 1.348 | 1.470 | +0.122 | 1.525 | 1.702 | +0.177 |
+| Lift | 1.436 | 0.643 | −0.793 | 1.027 | 0.795 | −0.232 |
+
+**Drag increased and upward lift decreased in both the experiment and the simulation.** The CFD overpredicted the rise in drag and captured about **29% of the measured drop in lift** (0.232 / 0.793). Lift remained upward at both angles. At +4°, CFD drag was 15.8% above experiment and lift was 23.6% above experiment. These two angles establish the direction of change over this interval.
+
+The +4° run reached 1.00 s. Between 0.517 and 0.992 s, mean lift per complete cycle ranged from 0.8075 to 0.8080 across 12 cycles. The 0.50–1.00 s mean of 0.795 includes partial cycles at the ends. We retained the fixed window to compare both CFD runs on the same basis.
+
 ### What can a 2D comparison establish?
 
 Chen’s finite-span model between end plates provides a **sectional force benchmark**. Both methods measure mean force per reference area on the same nominal cross section. Our 2D calculation cannot resolve flow that varies along the span or the effects of the ribs and end plates. The two load differences alone cannot tell us how much comes from that simplification, geometry details, inflow, mesh or turbulence modelling. Published bridge-deck studies have also compared 2D URANS with wind-tunnel data and found the outcome depends on the mesh, turbulence model and quantity examined. [Mannini et al., applicability of URANS and DES to bridge sections](https://flore.unifi.it/handle/2158/1007529)
 
-There is **no universal percentage allowance for using 2D CFD**. A formal accuracy claim needs an intended use, a tolerance for each quantity and estimates of experimental, numerical and input uncertainty. Here we can report the two observed discrepancies. Absolute mean-lift accuracy for the project bridge remains unestablished, and this single stationary test does not establish accuracy for shedding at another Reynolds number or for galloping. [Interpretation of ASME V&V 20](https://www.marin.nl/en/publications/on-the-interpretation-and-scope-of-the-vv-20-standard-for-verification-and-validation-in-computational-fluid-dynamics-and-heat-transfer)
+There is **no universal percentage allowance for using 2D CFD**. A formal accuracy claim needs an intended use, a tolerance for each quantity and estimates of experimental, numerical and input uncertainty. Here we can report the two observed discrepancies. Absolute mean-lift accuracy for the project bridge remains unestablished, and these two stationary angles do not establish accuracy for shedding at another Reynolds number or for galloping. [Interpretation of ASME V&V 20](https://www.marin.nl/en/publications/on-the-interpretation-and-scope-of-the-vv-20-standard-for-verification-and-validation-in-computational-fluid-dynamics-and-heat-transfer)
 
 ### Recommended next check
 
@@ -134,6 +147,6 @@ There is **no universal percentage allowance for using 2D CFD**. A formal accura
 
 - [Deck case](bridge-deck/) includes the supplied mesh, boundary conditions, solver controls, 1 s fields and full load history. It uses Euler time integration, upwind transport of k and ω, a maximum Courant number of 0.8 and a maximum time step of 2 × 10⁻⁵ s. These settings define the scope of the comparison.
 - [Empty-tunnel case](empty-tunnel/) includes the blockMesh dictionary, inlet fields, launch script and probe histories. The [upstream turbulence plot from the deck run](figures/chen-upstream-turbulence.png) is a separate diagnostic taken with the deck present.
-- Run `python3 compare.py` in this folder with NumPy installed to regenerate the comparison and probe CSVs. The script reads the compressed coefficient record directly. To expand all supplied deck files in place, use `find bridge-deck -type f -name '*.gz' -exec gunzip -- {} +`. [Post-processing script](compare.py)
+- Run `python3 compare.py` in this folder with NumPy installed to regenerate the 0° comparison and probe CSVs. The script reads the compressed coefficient record directly. To expand all supplied deck files in place, use `find bridge-deck -type f -name '*.gz' -exec gunzip -- {} +`. [Post-processing script](compare.py)
 
 **Experimental source.** C. Chen, C. Mannini, G. Bartoli and K. Thiele (2019), *Wind tunnel test on the galloping instability of a bridge deck with open cross section*, 16th D-A-CH conference of the Windtechnologische Gesellschaft. Figures 1 and 4 describe the model and force axes, Table 1 gives inflow conditions, and Figure 8(a,b) supplies the force comparison. [Full paper](https://flore.unifi.it/bitstream/2158/1175463/1/WtG2019_Full-text_CongChen_TU-Braunschweig.pdf)
