@@ -31,6 +31,8 @@ The four views use the vertex coordinates, cell counts and edge grading in the [
 
 The 56-rank run produced 180,898 coefficient samples from 0.00012 to 80.0 s. The reference velocity was 25 m/s, the reference length was 9.4 m and the reference area was 9.4 m² for the 1 m span.
 
+[Download the Concept A+ ParaView animation (AVI, 16 s)](figures/concept-a-plus-animation.avi).
+
 ### Post-processing results
 
 The reporting window starts at 25 s to exclude startup. The final 25 s provide a check on the effect of the averaging window.
